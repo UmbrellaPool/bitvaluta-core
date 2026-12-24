@@ -105,6 +105,7 @@ BOOST_AUTO_TEST_CASE(bitvalutachain_test)
 
     CBlock blk;
     blk.nVersion = BITVALUTA_BLOCK_VERSION;
+    blk.SetAlgo(ALGO_SCRYPT);
     blk.nTime = 1487406900;
 
     CMutableTransaction txn;

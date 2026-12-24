@@ -157,8 +157,11 @@ struct Params {
     BIP9Deployment vDeployments[MAX_VERSION_BITS_DEPLOYMENTS];
     /** Proof of work parameters */
     uint256 powLimit;
+    std::map<int, uint256> initialTarget;
     bool fPowAllowMinDifficultyBlocks;
+    bool fEasyPow;
     bool fPowNoRetargeting;
+    bool fRbfEnabled;
     int64_t nPowTargetSpacing;
     int64_t nPowTargetTimespan;
     std::chrono::seconds PowTargetSpacing() const
@@ -166,6 +169,45 @@ struct Params {
         return std::chrono::seconds{nPowTargetSpacing};
     }
     int64_t DifficultyAdjustmentInterval() const { return nPowTargetTimespan / nPowTargetSpacing; }
+
+    // DigiByte MultiShield difficulty adjustment parameters
+    int64_t nTargetTimespan;
+    int64_t nTargetSpacing;
+    int64_t nInterval;
+    int64_t nDiffChangeTarget;
+    int64_t nTargetTimespanRe;
+    int64_t nTargetSpacingRe;
+    int64_t nIntervalRe;
+    int64_t patchBlockRewardDuration;
+    int64_t patchBlockRewardDuration2;
+
+    int64_t nAveragingInterval;
+    int64_t multiAlgoTargetSpacing;
+    int64_t multiAlgoTargetSpacingV4;
+    int64_t nAveragingTargetTimespan;
+    int64_t nAveragingTargetTimespanV4;
+
+    int64_t nMaxAdjustDown;
+    int64_t nMaxAdjustUp;
+    int64_t nMaxAdjustDownV3;
+    int64_t nMaxAdjustUpV3;
+    int64_t nMaxAdjustDownV4;
+    int64_t nMaxAdjustUpV4;
+
+    int64_t nMinActualTimespan;
+    int64_t nMaxActualTimespan;
+    int64_t nMinActualTimespanV3;
+    int64_t nMaxActualTimespanV3;
+    int64_t nMinActualTimespanV4;
+    int64_t nMaxActualTimespanV4;
+
+    int64_t nLocalTargetAdjustment;
+    int64_t nLocalDifficultyAdjustment;
+
+    int64_t multiAlgoDiffChangeTarget;
+    int64_t alwaysUpdateDiffChangeTarget;
+    int64_t workComputationChangeTarget;
+    int64_t algoSwapChangeTarget;
     /** The best chain should have at least this much work */
     uint256 nMinimumChainWork;
     /** By default assume that the signatures in ancestors of this block are valid */

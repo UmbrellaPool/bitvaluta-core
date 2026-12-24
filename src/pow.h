@@ -7,21 +7,31 @@
 #define BITCOIN_POW_H
 
 #include <consensus/params.h>
+#include <primitives/block.h>
 
+#include <array>
 #include <stdint.h>
 
 class CBlockHeader;
 class CBlockIndex;
 class uint256;
 
-unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&);
+/** The latest eligible ancestor of each algorithm, or nullptr if none exists. */
+using PreviousAlgoBlocks = std::array<const CBlockIndex*, NUM_ALGOS_IMPL>;
+
+unsigned int InitialDifficulty(const Consensus::Params& params, int algo);
+unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&, int algo);
+unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader* pblock, const Consensus::Params&, int algo, const PreviousAlgoBlocks& previous_algos);
+unsigned int GetNextWorkRequiredv1(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&, int algo);
+unsigned int GetNextWorkRequiredv2(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&, int algo);
+unsigned int GetNextWorkRequiredv3(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&, int algo);
+unsigned int GetNextWorkRequiredv4(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&, int algo);
 unsigned int CalculateNextWorkRequired(const CBlockIndex* pindexLast, int64_t nFirstBlockTime, const Consensus::Params&);
 
 /** Check whether a block hash satisfies the proof-of-work requirement specified by nBits */
 bool CheckProofOfWork(uint256 hash, unsigned int nBits, const Consensus::Params&);
-
-bool CheckProofOfWork(uint256 hash, unsigned int nBits, const Consensus::Params& params,
-    int nBlockHeight, int nLastImportHeight);
+const CBlockIndex* GetLastBlockIndexForAlgo(const CBlockIndex* pindex, const Consensus::Params&, int algo);
+uint256 GetPoWAlgoHash(const CBlockHeader& block);
 
 /**
  * Return false if the proof-of-work requirement specified by new_nbits at a

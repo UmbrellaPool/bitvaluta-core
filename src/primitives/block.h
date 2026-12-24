@@ -11,13 +11,40 @@
 #include <uint256.h>
 #include <util/time.h>
 
-/** Nodes collect new transactions into a block, hash them into a hash tree,
- * and scan through nonce values to make the block's hash satisfy proof-of-work
- * requirements.  When they solve the proof-of-work, they broadcast the block
- * to everyone and the block is added to the block chain.  The first transaction
- * in the block is a special one that creates a new coin owned by the creator
- * of the block.
- */
+namespace Consensus { struct Params; }
+
+enum {
+    ALGO_UNKNOWN = -1,
+    ALGO_SHA256D  = 0,
+    ALGO_SCRYPT   = 1,
+    NUM_ALGOS_IMPL = 2 };
+
+const int NUM_ALGOS = 2;
+
+enum {
+    BLOCK_VERSION_DEFAULT        = 2,
+    BLOCK_VERSION_ALGO           = (15 << 8),
+    BLOCK_VERSION_SCRYPT         = (0 << 8),
+    BLOCK_VERSION_SHA256D        = (2 << 8),
+};
+
+std::string GetAlgoName(int Algo);
+int GetAlgoByName(std::string strAlgo, int fallback);
+
+inline int GetVersionForAlgo(int algo)
+{
+    switch(algo)
+    {
+        case ALGO_SHA256D:
+            return BLOCK_VERSION_SHA256D;
+        case ALGO_SCRYPT:
+            return BLOCK_VERSION_SCRYPT;
+        default:
+            assert(false);
+            return 0;
+    }
+}
+
 class CBlockHeader
 {
 public:
@@ -59,7 +86,17 @@ public:
         return (nBits == 0);
     }
 
+    // Set Algo to use
+    inline void SetAlgo(int algo)
+    {
+        nVersion |= GetVersionForAlgo(algo);
+    }
+    
+    int GetAlgo() const;
+
     uint256 GetHash() const;
+
+    uint256 GetPoWAlgoHash(const Consensus::Params& params) const;
 
     NodeSeconds Time() const
     {
@@ -73,7 +110,7 @@ public:
 
     bool IsBitvalutaVersion() const
     {
-        return nVersion == BITVALUTA_BLOCK_VERSION;
+        return (nVersion & ~BLOCK_VERSION_ALGO) == BITVALUTA_BLOCK_VERSION;
     }
 };
 
@@ -130,7 +167,7 @@ public:
     SERIALIZE_METHODS(CBlock, obj)
     {
         READWRITE(AsBase<CBlockHeader>(obj), obj.vtx);
-        if (obj.nVersion == BITVALUTA_BLOCK_VERSION) {
+        if (obj.IsBitvalutaVersion()) {
             READWRITE(obj.vchBlockSig);
         }
     }

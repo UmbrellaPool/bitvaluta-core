@@ -11,6 +11,7 @@
 #include <flatfile.h>
 #include <kernel/cs_main.h>
 #include <primitives/block.h>
+#include <pow.h>
 #include <serialize.h>
 #include <sync.h>
 #include <uint256.h>
@@ -268,6 +269,16 @@ public:
         return *phashBlock;
     }
 
+    //! Bitvaluta: Get block PoW hash based on algorithm
+    uint256 GetBlockPoWHash() const
+    {
+        CBlockHeader block = GetBlockHeader();
+        return GetPoWAlgoHash(block);
+    }
+
+    //! Bitvaluta: Get mining algorithm for this block
+    int GetAlgo() const;
+
     /**
      * Check whether this block and all previous blocks back to the genesis block or an assumeutxo snapshot block have
      * reached VALID_TRANSACTIONS and had transactions downloaded (and stored to disk) at some point.
@@ -302,7 +313,7 @@ public:
 
     bool IsBitvalutaVersion() const
     {
-        return nVersion == BITVALUTA_BLOCK_VERSION;
+        return (nVersion & ~BLOCK_VERSION_ALGO) == BITVALUTA_BLOCK_VERSION;
     }
 
     bool IsProofOfStake() const
@@ -388,6 +399,8 @@ protected:
 arith_uint256 GetBlockProof(const CBlockIndex& block);
 /** Return the time it would take to redo the work difference between from and to, assuming the current hashrate corresponds to the difficulty at tip, in seconds. */
 int64_t GetBlockProofEquivalentTime(const CBlockIndex& to, const CBlockIndex& from, const CBlockIndex& tip, const Consensus::Params&);
+/** Bitvaluta: Get mining algorithm for a block using consensus parameters */
+int GetAlgoForBlockIndex(const CBlockIndex* blockindex, const Consensus::Params& consensus);
 /** Find the forking point between two chain tips. */
 const CBlockIndex* LastCommonAncestor(const CBlockIndex* pa, const CBlockIndex* pb);
 
@@ -439,7 +452,7 @@ public:
         READWRITE(obj.nVersion);
         READWRITE(obj.hashPrev);
         READWRITE(obj.hashMerkleRoot);
-        if (obj.nVersion == BITVALUTA_BLOCK_VERSION) {
+        if (obj.IsBitvalutaVersion()) {
             READWRITE(obj.hashWitnessMerkleRoot);
         }
         READWRITE(obj.nTime);

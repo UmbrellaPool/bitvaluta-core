@@ -705,6 +705,9 @@ crypto_libbitvaluta_crypto_base_la_SOURCES = \
   crypto/sha512.h \
   crypto/siphash.cpp \
   crypto/siphash.h \
+  crypto/scrypt.cpp \
+  crypto/scrypt.h \
+  crypto/scrypt-sse2.cpp \
   support/cleanse.cpp
 
 # See explanation for -static in crypto_libbitcoin_crypto_base_la's LDFLAGS and

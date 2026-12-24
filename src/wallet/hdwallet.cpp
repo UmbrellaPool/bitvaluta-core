@@ -13914,6 +13914,7 @@ bool CHDWallet::SignBlock(node::CBlockTemplate *pblocktemplate, int nHeight, int
 
     CKey key;
     pblock->nVersion = BITVALUTA_BLOCK_VERSION;
+    pblock->SetAlgo(ALGO_SCRYPT);
     pblock->nBits = bitvaluta::GetNextTargetRequired(pindexPrev, consensusParams);
     if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
         WalletLogPrintf("%s, nBits %d\n", __func__, pblock->nBits);

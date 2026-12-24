@@ -169,6 +169,49 @@ public:
         consensus.fPowNoRetargeting = false;
         consensus.nRuleChangeActivationThreshold = 1815; // 90% of 2016
         consensus.nMinerConfirmationWindow = 2016;
+
+        // DigiByte MultiShield multi-algo parameters
+        consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.fEasyPow = false;
+
+        consensus.nTargetTimespan = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacing = 10 * 60;
+        consensus.nInterval = consensus.nPowTargetTimespan / consensus.nPowTargetSpacing;
+        consensus.nDiffChangeTarget = 0;
+        consensus.nTargetTimespanRe = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacingRe = 10 * 60;
+        consensus.nIntervalRe = consensus.nTargetTimespanRe / consensus.nTargetSpacingRe;
+        consensus.patchBlockRewardDuration = 0;
+        consensus.patchBlockRewardDuration2 = 0;
+
+        consensus.nAveragingInterval = 10;
+        consensus.multiAlgoTargetSpacing = 60;
+        consensus.multiAlgoTargetSpacingV4 = 60;
+        consensus.nAveragingTargetTimespan = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacing;
+        consensus.nAveragingTargetTimespanV4 = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacingV4;
+
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
+        consensus.nMaxAdjustDownV3 = 50;
+        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDownV4 = 50;
+        consensus.nMaxAdjustUpV4 = 100;
+
+        consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
+        consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
+
+        consensus.nLocalTargetAdjustment = 6;
+        consensus.nLocalDifficultyAdjustment = 6;
+
+        consensus.multiAlgoDiffChangeTarget = 0;
+        consensus.alwaysUpdateDiffChangeTarget = 100;
+        consensus.workComputationChangeTarget = 2000;
+        consensus.algoSwapChangeTarget = 0;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
@@ -289,6 +332,49 @@ public:
         consensus.fPowNoRetargeting = false;
         consensus.nRuleChangeActivationThreshold = 1512;
         consensus.nMinerConfirmationWindow = 2016;
+
+        // DigiByte MultiShield multi-algo parameters
+        consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.fEasyPow = false;
+
+        consensus.nTargetTimespan = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacing = 10 * 60;
+        consensus.nInterval = consensus.nPowTargetTimespan / consensus.nPowTargetSpacing;
+        consensus.nDiffChangeTarget = 0;
+        consensus.nTargetTimespanRe = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacingRe = 10 * 60;
+        consensus.nIntervalRe = consensus.nTargetTimespanRe / consensus.nTargetSpacingRe;
+        consensus.patchBlockRewardDuration = 0;
+        consensus.patchBlockRewardDuration2 = 0;
+
+        consensus.nAveragingInterval = 10;
+        consensus.multiAlgoTargetSpacing = 60;
+        consensus.multiAlgoTargetSpacingV4 = 60;
+        consensus.nAveragingTargetTimespan = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacing;
+        consensus.nAveragingTargetTimespanV4 = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacingV4;
+
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
+        consensus.nMaxAdjustDownV3 = 50;
+        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDownV4 = 50;
+        consensus.nMaxAdjustUpV4 = 100;
+
+        consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
+        consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
+
+        consensus.nLocalTargetAdjustment = 6;
+        consensus.nLocalDifficultyAdjustment = 6;
+
+        consensus.multiAlgoDiffChangeTarget = 0;
+        consensus.alwaysUpdateDiffChangeTarget = 100;
+        consensus.workComputationChangeTarget = 2000;
+        consensus.algoSwapChangeTarget = 0;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
@@ -418,6 +504,49 @@ public:
         consensus.nMinerConfirmationWindow = 2016;
         consensus.MinBIP9WarningHeight = 0;
         consensus.powLimit = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
+
+        // DigiByte MultiShield multi-algo parameters
+        consensus.initialTarget[ALGO_SHA256D] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
+        consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
+        consensus.fEasyPow = false;
+
+        consensus.nTargetTimespan = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacing = 10 * 60;
+        consensus.nInterval = consensus.nPowTargetTimespan / consensus.nPowTargetSpacing;
+        consensus.nDiffChangeTarget = 0;
+        consensus.nTargetTimespanRe = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacingRe = 10 * 60;
+        consensus.nIntervalRe = consensus.nTargetTimespanRe / consensus.nTargetSpacingRe;
+        consensus.patchBlockRewardDuration = 0;
+        consensus.patchBlockRewardDuration2 = 0;
+
+        consensus.nAveragingInterval = 10;
+        consensus.multiAlgoTargetSpacing = 60;
+        consensus.multiAlgoTargetSpacingV4 = 60;
+        consensus.nAveragingTargetTimespan = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacing;
+        consensus.nAveragingTargetTimespanV4 = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacingV4;
+
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
+        consensus.nMaxAdjustDownV3 = 50;
+        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDownV4 = 50;
+        consensus.nMaxAdjustUpV4 = 100;
+
+        consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
+        consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
+
+        consensus.nLocalTargetAdjustment = 6;
+        consensus.nLocalDifficultyAdjustment = 6;
+
+        consensus.multiAlgoDiffChangeTarget = 0;
+        consensus.alwaysUpdateDiffChangeTarget = 100;
+        consensus.workComputationChangeTarget = 2000;
+        consensus.algoSwapChangeTarget = 0;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
@@ -497,6 +626,49 @@ public:
         consensus.fPowNoRetargeting = true;
         consensus.nRuleChangeActivationThreshold = 108;
         consensus.nMinerConfirmationWindow = 144;
+
+        // DigiByte MultiShield multi-algo parameters
+        consensus.initialTarget[ALGO_SHA256D] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_SCRYPT] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.fEasyPow = true;
+
+        consensus.nTargetTimespan = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacing = 10 * 60;
+        consensus.nInterval = consensus.nPowTargetTimespan / consensus.nPowTargetSpacing;
+        consensus.nDiffChangeTarget = 0;
+        consensus.nTargetTimespanRe = 14 * 24 * 60 * 60;
+        consensus.nTargetSpacingRe = 10 * 60;
+        consensus.nIntervalRe = consensus.nTargetTimespanRe / consensus.nTargetSpacingRe;
+        consensus.patchBlockRewardDuration = 0;
+        consensus.patchBlockRewardDuration2 = 0;
+
+        consensus.nAveragingInterval = 10;
+        consensus.multiAlgoTargetSpacing = 60;
+        consensus.multiAlgoTargetSpacingV4 = 60;
+        consensus.nAveragingTargetTimespan = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacing;
+        consensus.nAveragingTargetTimespanV4 = consensus.nAveragingInterval * consensus.multiAlgoTargetSpacingV4;
+
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
+        consensus.nMaxAdjustDownV3 = 50;
+        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDownV4 = 50;
+        consensus.nMaxAdjustUpV4 = 100;
+
+        consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
+        consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
+
+        consensus.nLocalTargetAdjustment = 6;
+        consensus.nLocalDifficultyAdjustment = 6;
+
+        consensus.multiAlgoDiffChangeTarget = 0;
+        consensus.alwaysUpdateDiffChangeTarget = 100;
+        consensus.workComputationChangeTarget = 2000;
+        consensus.algoSwapChangeTarget = 0;
 
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = 0;

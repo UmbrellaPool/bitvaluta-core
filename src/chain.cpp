@@ -4,6 +4,8 @@
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <chain.h>
+#include <logging.h>
+#include <pow.h>
 #include <tinyformat.h>
 #include <util/time.h>
 
@@ -16,6 +18,38 @@ std::string CBlockIndex::ToString() const
 {
     return strprintf("CBlockIndex(pprev=%p, nHeight=%d, merkle=%s, hashBlock=%s)",
                      pprev, nHeight, hashMerkleRoot.ToString(), GetBlockHash().ToString());
+}
+
+/**
+ * Return the mining algorithm named in this block's version bits.
+ */
+int CBlockIndex::GetAlgo() const
+{
+    switch (nVersion & BLOCK_VERSION_ALGO) {
+        case BLOCK_VERSION_SCRYPT:   return ALGO_SCRYPT;
+        case BLOCK_VERSION_SHA256D:  return ALGO_SHA256D;
+    }
+    return ALGO_UNKNOWN;
+}
+
+int GetAlgoForBlockIndex(const CBlockIndex* blockindex, const Consensus::Params& consensus)
+{
+    if (!blockindex) {
+        return ALGO_SCRYPT;
+    }
+
+    // For blocks below the multi-algo height, always return ALGO_SCRYPT
+    if (blockindex->nHeight < consensus.multiAlgoDiffChangeTarget) {
+        return ALGO_SCRYPT;
+    }
+
+    switch (blockindex->nVersion & BLOCK_VERSION_ALGO) {
+        case BLOCK_VERSION_SCRYPT:   return ALGO_SCRYPT;
+        case BLOCK_VERSION_SHA256D:  return ALGO_SHA256D;
+    }
+
+    LogPrintf("Warning: block at height=%d has unrecognized nVersion=0x%08x\n", blockindex->nHeight, blockindex->nVersion);
+    return ALGO_UNKNOWN;
 }
 
 void CChain::SetTip(CBlockIndex& block)
