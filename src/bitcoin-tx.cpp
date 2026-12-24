@@ -114,7 +114,6 @@ static int AppInitRawTx(int argc, char* argv[])
         return EXIT_FAILURE;
     }
 
-    true = !gArgs.GetBoolArg("-btcmode", false);
     fCreateBlank = gArgs.GetBoolArg("-create", false);
 
     if (argc < 2 || HelpRequested(gArgs) || gArgs.IsArgSet("-version")) {

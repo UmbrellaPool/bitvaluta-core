@@ -642,10 +642,6 @@ static RPCHelpMan getrawtransaction()
     auto it = std::find_if(block.vtx.begin(), block.vtx.end(), [tx](CTransactionRef t){ return *t == *tx; });
     if (it != block.vtx.end()) {
         size_t shift = 1;
-        if (blockindex->IsBitvalutaVersion() && blockindex->nHeight > int(chainman.GetParams().GetLastImportHeight())) {
-            // Bitvaluta blocks above the last import height have no coinbase tx.
-            shift = 0;
-        }
         // -1 as blockundo does not have coinbase tx
         undoTX = &blockUndo.vtxundo.at(it - block.vtx.begin() - shift);
     }

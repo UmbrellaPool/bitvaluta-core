@@ -178,16 +178,9 @@ bool BlockTreeDB::LoadBlockIndexGuts(const Consensus::Params& consensusParams, s
                     return false;
                 }
 
-                if (true) {
-                    // only CheckProofOfWork for genesis blocks
-                    if (diskindex.hashPrev.IsNull() && !CheckProofOfWork(pindexNew->GetBlockHash(),
-                        pindexNew->nBits, Params().GetConsensus(), 0, Params().GetLastImportHeight())) {
-                        LogError("%s: CheckProofOfWork failed: %s", __func__, pindexNew->ToString());
-                        return false;
-                    }
-                } else
-                if (!CheckProofOfWork(pindexNew->GetBlockHash(), pindexNew->nBits, consensusParams)) {
-                    LogError("%s: CheckProofOfWork failed: %s\n", __func__, pindexNew->ToString());
+                if (diskindex.hashPrev.IsNull() && !CheckProofOfWork(pindexNew->GetBlockHash(),
+                    pindexNew->nBits, Params().GetConsensus())) {
+                    LogError("%s: CheckProofOfWork failed: %s", __func__, pindexNew->ToString());
                     return false;
                 }
 

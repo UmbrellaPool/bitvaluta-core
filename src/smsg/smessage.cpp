@@ -25,6 +25,7 @@ Notes:
 #include <config/bitcoin-config.h> // IWYU pragma: keep
 
 #include <smsg/smessage.h>
+#include <common/system.h>
 
 #include <chain.h>
 #include <common/args.h>

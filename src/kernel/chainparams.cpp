@@ -9,7 +9,7 @@
 #include <consensus/amount.h>
 #include <consensus/merkle.h>
 #include <consensus/params.h>
-#include <hash.h>
+#include <key/keyutil.h>
 #include <kernel/messagestartchars.h>
 #include <logging.h>
 #include <primitives/block.h>
@@ -578,7 +578,7 @@ std::unique_ptr<CChainParams> CChainParams::SigNet(const SigNetOptions& options)
 
 std::unique_ptr<CChainParams> CChainParams::RegTest(const RegTestOptions& options)
 {
-    return std::make_unique<CRegTestParams>(opts);
+    return std::make_unique<CRegTestParams>(options);
 }
 
 std::unique_ptr<CChainParams> CChainParams::Main()

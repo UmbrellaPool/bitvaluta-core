@@ -2150,7 +2150,6 @@ bool ChainstateManager::IsInitialBlockDownload() const
     if (m_options.signals) {
         m_options.signals->LeavingIBD();
     }
-    WakeAllThreadStakeMiner();
     return false;
 }
 
@@ -2706,19 +2705,6 @@ static unsigned int GetBlockScriptFlags(const CBlockIndex& block_index, const Ch
 {
     const Consensus::Params& consensusparams = chainman.GetConsensus();
 
-    unsigned int flags = SCRIPT_VERIFY_P2SH;
-    flags |= SCRIPT_VERIFY_DERSIG;
-    flags |= SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY;
-    flags |= SCRIPT_VERIFY_CHECKSEQUENCEVERIFY;
-    flags |= SCRIPT_VERIFY_WITNESS;
-    flags |= SCRIPT_VERIFY_NULLDUMMY;
-
-    if (block_index.nTime >= consensusparams.m_taproot_time) {
-        flags |= SCRIPT_VERIFY_TAPROOT;
-    }
-
-    return flags;
-
     // BIP16 didn't become active until Apr 1 2012 (on mainnet, and
     // retroactively applied to testnet)
     // However, only one historical block violated the P2SH rules (on both
@@ -2751,6 +2737,11 @@ static unsigned int GetBlockScriptFlags(const CBlockIndex& block_index, const Ch
     // Enforce BIP147 NULLDUMMY (activated simultaneously with segwit)
     if (DeploymentActiveAt(block_index, chainman, Consensus::DEPLOYMENT_SEGWIT)) {
         flags |= SCRIPT_VERIFY_NULLDUMMY;
+    }
+
+    // Enforce TAPROOT
+    if (block_index.nTime >= consensusparams.m_taproot_time) {
+        flags |= SCRIPT_VERIFY_TAPROOT;
     }
 
     return flags;
@@ -5095,7 +5086,7 @@ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& stat
             }
         } else {
             bool fCheckPOW = true; // TODO: pass properly
-            if (fCheckPOW && !CheckProofOfWork(block.GetHash(), block.nBits, params.GetConsensus(), nHeight, params.GetLastImportHeight()))
+            if (fCheckPOW && !CheckProofOfWork(block.GetHash(), block.nBits, params.GetConsensus()))
                 return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "high-hash", "proof of work failed");
 
             // Enforce rule that the coinbase ends with serialized block height
@@ -5113,23 +5104,9 @@ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& stat
             return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-missing", "first tx is not coinstake");
         }
 
-        if (nHeight > 0 &&  // skip genesis
-            params.GetLastImportHeight() >= uint32_t(nHeight)) {
-            // 2nd txn must be coinbase
-            if (block.vtx.size() < 2 || !block.vtx[1]->IsCoinBase()) {
-                return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb", "Second txn of import block must be coinbase");
-            }
-
-            // Check hash of genesis import txn matches expected hash.
-            uint256 txnHash = block.vtx[1]->GetHash();
-            if (!params.CheckImportCoinbase(nHeight, txnHash)) {
-                return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb", "Incorrect outputs hash.");
-            }
-        } else {
-            // 2nd txn can't be coinbase if block height > GetLastImportHeight
-            if (block.vtx.size() > 1 && block.vtx[1]->IsCoinBase()) {
-                return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-multiple", "unexpected coinbase");
-            }
+        // 2nd txn can't be coinbase if block height > GetLastImportHeight
+        if (block.vtx.size() > 1 && block.vtx[1]->IsCoinBase()) {
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-multiple", "unexpected coinbase");
         }
     } else {
         // Enforce rule that the coinbase starts with serialized block height
@@ -7927,21 +7904,8 @@ unsigned int GetNextTargetRequired(const CBlockIndex *pindexLast, const Consensu
     unsigned int nProofOfWorkLimit;
     int nHeight = pindexLast ? pindexLast->nHeight+1 : 0;
 
-    if (nHeight < int(Params().GetLastImportHeight())) {
-        if (nHeight == 0) {
-            return UintToArith256(uint256S("00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff")).GetCompact();
-        }
-        int nLastImportHeight = int(Params().GetLastImportHeight());
-        arith_uint256 nMaxProofOfWorkLimit{UintToArith256(uint256S("000000000008ffffffffffffffffffffffffffffffffffffffffffffffffffff"))};
-        arith_uint256 nMinProofOfWorkLimit{UintToArith256(consensus.powLimit)};
-        arith_uint256 nStep = (nMaxProofOfWorkLimit - nMinProofOfWorkLimit) / nLastImportHeight;
-
-        bnProofOfWorkLimit = nMaxProofOfWorkLimit - (nStep * nHeight);
-        nProofOfWorkLimit = bnProofOfWorkLimit.GetCompact();
-    } else {
-        bnProofOfWorkLimit = UintToArith256(consensus.powLimit);
-        nProofOfWorkLimit = bnProofOfWorkLimit.GetCompact();
-    }
+    bnProofOfWorkLimit = UintToArith256(consensus.powLimit);
+    nProofOfWorkLimit = bnProofOfWorkLimit.GetCompact();
 
     if (pindexLast == nullptr) {
         return nProofOfWorkLimit; // Genesis block
