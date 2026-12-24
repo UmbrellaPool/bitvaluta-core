@@ -130,10 +130,10 @@ int main(int argc, char* argv[])
     cache_sizes.coins = (450 << 20) - (2 << 20) - (2 << 22);
     node::ChainstateLoadOptions options;
     node::ChainstateLoadArgs csl_args;
-    csl_args.address_index = gArgs.GetBoolArg("-addressindex", particl::DEFAULT_ADDRESSINDEX);
-    csl_args.spent_index = gArgs.GetBoolArg("-spentindex", particl::DEFAULT_SPENTINDEX);
-    csl_args.timestamp_index = gArgs.GetBoolArg("-timestampindex", particl::DEFAULT_TIMESTAMPINDEX);
-    csl_args.balances_index = gArgs.GetBoolArg("-balancesindex", particl::DEFAULT_BALANCESINDEX);
+    csl_args.address_index = gArgs.GetBoolArg("-addressindex", bitvaluta::DEFAULT_ADDRESSINDEX);
+    csl_args.spent_index = gArgs.GetBoolArg("-spentindex", bitvaluta::DEFAULT_SPENTINDEX);
+    csl_args.timestamp_index = gArgs.GetBoolArg("-timestampindex", bitvaluta::DEFAULT_TIMESTAMPINDEX);
+    csl_args.balances_index = gArgs.GetBoolArg("-balancesindex", bitvaluta::DEFAULT_BALANCESINDEX);
     options.args = csl_args;
 
     auto [status, error] = node::LoadChainstate(chainman, cache_sizes, options);

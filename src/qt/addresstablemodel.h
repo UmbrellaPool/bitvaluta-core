@@ -51,7 +51,7 @@ public:
         DUPLICATE_ADDRESS,      /**< Address already in address book */
         WALLET_UNLOCK_FAILURE,  /**< Wallet could not be unlocked to create new receiving address */
         KEY_GENERATION_FAILURE, /**< Generating a new public key for a receiving address failed */
-        RPC_ERROR               /**< Particl: Error was raised from rpc function */
+        RPC_ERROR               /**< Bitvaluta: Error was raised from rpc function */
     };
 
     enum AddrType {

@@ -136,7 +136,7 @@ bool IsStandard(const CScript& scriptPubKey, const std::optional<unsigned>& max_
 // adapting relay policy by bumping TX_MAX_STANDARD_VERSION, and then later
 // allowing the new transaction version in the wallet/RPC.
 static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION{3};
-static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION_PARTICL{0xA1};
+static constexpr decltype(CTransaction::version) TX_MAX_STANDARD_VERSION_BITVALUTA{0xA1};
 
 /**
 * Check for standard transaction types
@@ -173,9 +173,9 @@ static inline int64_t GetVirtualTransactionInputSize(const CTxIn& tx)
     return GetVirtualTransactionInputSize(tx, 0, 0);
 }
 
-namespace particl {
+namespace bitvaluta {
 CAmount GetDustThreshold(const CTxOutStandard *txout, const CFeeRate& dustRelayFeeIn);
 bool IsDust(const CTxOutBase *txout, const CFeeRate& dustRelayFee);
-} // namespace particl
+} // namespace bitvaluta
 
 #endif // BITCOIN_POLICY_POLICY_H

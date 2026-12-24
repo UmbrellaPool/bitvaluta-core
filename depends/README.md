@@ -124,7 +124,7 @@ The following can be set when running make: `make FOO=bar`
   of build error. After successful build log files are moved along with package archives
 - `LTO`: Enable options needed for LTO. Does not add `-flto` related options to *FLAGS.
 - `NO_HARDEN=1`: Don't use hardening options when building packages
-- `PROTOBUF`: build protobuf (required for Particl usb device support)
+- `PROTOBUF`: build protobuf (required for Bitvaluta usb device support)
 
 If some packages are not built, for example `make NO_WALLET=1`, the appropriate
 options will be passed to bitcoin's configure. In this case, `--disable-wallet`.

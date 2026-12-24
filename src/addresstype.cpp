@@ -197,7 +197,7 @@ public:
     bool operator()(const WitnessV1Taproot& dest) const { return true; }
     bool operator()(const WitnessUnknown& dest) const { return true; }
 
-    // Particl
+    // Bitvaluta
     bool operator()(const CStealthAddress& dest) const { return true; }
     bool operator()(const CExtPubKey& dest) const { return true; }
     bool operator()(const CKeyID256& dest) const { return true; }

@@ -1,10 +1,10 @@
-# Bootstrappable Particl Core Builds
+# Bootstrappable Bitvaluta Core Builds
 
 
     export VERSION=22.0.1.0rc1
     export GUIX_SIGS_REPO=PATH_TO_guix.sigs
     export DETACHED_SIGS_REPO=PATH_TO_detached-sigs
-    export BUILD_REPO_DIR=PATH_TO_particl_core_repo
+    export BUILD_REPO_DIR=PATH_TO_bitvaluta_core_repo
     export SOURCES_PATH=PATH_TO_guix/sources
     export BASE_CACHE=PATH_TO_guix/cache
     export SDK_PATH=PATH_TO_osx_sdk
@@ -16,16 +16,16 @@
     git reset --hard v$VERSION;
 
     unset V
-    export PARTICL_CONFIG_FLAGS="--enable-usbdevice"
-    export DISTNAME=particl-${VERSION}
+    export BITVALUTA_CONFIG_FLAGS="--enable-usbdevice"
+    export DISTNAME=bitvaluta-${VERSION}
     unset NO_USB
     export HOSTS="x86_64-linux-gnu x86_64-w64-mingw32 i686-w64-mingw32 x86_64-apple-darwin18"
     ./contrib/guix/guix-build
 
 
     cd ${BUILD_REPO_DIR}/guix-build-${VERSION}/output/x86_64-w64-mingw32/
-    tar xf particl-win-unsigned.tar.gz
-    ./detached-sig-create.sh -key /mnt/nfs/theta/work/Particl/keys/comodoCodesign2021/particl.key
+    tar xf bitvaluta-win-unsigned.tar.gz
+    ./detached-sig-create.sh -key /mnt/nfs/theta/work/Bitvaluta/keys/comodoCodesign2021/bitvaluta.key
 
     Enter the passphrase for the key when prompted
     signature-win.tar.gz will be created
@@ -51,8 +51,8 @@
     mv guix-build-${VERSION}/output/x86_64-linux-gnu guix-build-${VERSION}/output/x86_64-linux-gnu_usb
     rm -rf guix-build-${VERSION}/distsrc-${VERSION}-x86_64-linux-gnu
 
-    unset PARTICL_CONFIG_FLAGS
-    export DISTNAME=particl-${VERSION}_nousb
+    unset BITVALUTA_CONFIG_FLAGS
+    export DISTNAME=bitvaluta-${VERSION}_nousb
     export NO_USB=1
     export HOSTS="x86_64-linux-gnu arm-linux-gnueabihf aarch64-linux-gnu"
     ./contrib/guix/guix-build

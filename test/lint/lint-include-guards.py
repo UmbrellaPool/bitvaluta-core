@@ -15,7 +15,7 @@ from subprocess import check_output
 from lint_ignore_dirs import SHARED_EXCLUDED_SUBTREES
 
 
-HEADER_ID_PREFIX = '(BITCOIN_|PARTICL_)'
+HEADER_ID_PREFIX = '(BITCOIN_|BITVALUTA_)'
 HEADER_ID_SUFFIX = '_H'
 
 EXCLUDE_FILES_WITH_PREFIX = ['contrib/devtools/bitcoin-tidy',

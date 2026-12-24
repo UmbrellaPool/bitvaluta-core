@@ -236,7 +236,7 @@ public:
 
     DbTxn* txn() const { return activeTxn; }
 
-    //Particl
+    //Bitvaluta
     int ReadAtCursor2(Dbc* pcursor, DataStream& ssKey, DataStream& ssValue, bool setRange = false);
 };
 

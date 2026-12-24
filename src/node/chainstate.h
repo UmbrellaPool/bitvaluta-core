@@ -80,10 +80,10 @@ using ChainstateLoadResult = std::tuple<ChainstateLoadStatus, bilingual_str>;
 ChainstateLoadResult LoadChainstate(ChainstateManager& chainman, const CacheSizes& cache_sizes,
                                     const ChainstateLoadOptions& options);
 ChainstateLoadResult VerifyLoadedChainstate(ChainstateManager& chainman, const ChainstateLoadOptions& options);
-namespace particl {
+namespace bitvaluta {
 /** Returns true if the block index needs to be reindexed. */
 bool ShouldAutoReindex(ChainstateManager &chainman, const CacheSizes& cache_sizes, const ChainstateLoadOptions& options);
-} // namespace particl
+} // namespace bitvaluta
 } // namespace node
 
 #endif // BITCOIN_NODE_CHAINSTATE_H

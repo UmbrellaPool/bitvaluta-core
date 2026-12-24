@@ -178,7 +178,7 @@ bool BlockTreeDB::LoadBlockIndexGuts(const Consensus::Params& consensusParams, s
                     return false;
                 }
 
-                if (fParticlMode) {
+                if (true) {
                     // only CheckProofOfWork for genesis blocks
                     if (diskindex.hashPrev.IsNull() && !CheckProofOfWork(pindexNew->GetBlockHash(),
                         pindexNew->nBits, Params().GetConsensus(), 0, Params().GetLastImportHeight())) {
@@ -204,7 +204,7 @@ bool BlockTreeDB::LoadBlockIndexGuts(const Consensus::Params& consensusParams, s
     return true;
 }
 
-// Particl / Insight / Indices
+// Bitvaluta / Insight / Indices
 bool BlockTreeDB::ReadSpentIndex(const CSpentIndexKey &key, CSpentIndexValue &value) {
     return Read(std::make_pair(DB_SPENTINDEX, key), value);
 }
@@ -360,7 +360,7 @@ bool BlockTreeDB::ReadBlockBalancesIndex(const uint256 &key, BlockBalances &valu
     return Read(std::make_pair(DB_BALANCESINDEX, key), value);
 }
 
-// Particl
+// Bitvaluta
 size_t BlockTreeDB::CountBlockIndex()
 {
     std::unique_ptr<CDBIterator> pcursor(NewIterator());
@@ -1423,7 +1423,7 @@ bool BlockManager::WriteUndoDataForBlock(const CBlockUndo& blockundo, BlockValid
             LogError("ConnectBlock(): FindUndoPos failed\n");
             return false;
         }
-        uint256 prev_hash; // Particl genesis block txns are valid
+        uint256 prev_hash; // Bitvaluta genesis block txns are valid
         if (block.pprev) {
             prev_hash = block.pprev->GetBlockHash();
         }
@@ -1476,14 +1476,6 @@ bool BlockManager::ReadBlockFromDisk(CBlock& block, const FlatFilePos& pos) cons
     }
 
     // Check the header
-    if (GetConsensus().m_particl_mode) {
-        // Only run CheckProofOfWork for genesis blocks
-        if (block.hashPrevBlock.IsNull() &&
-            !CheckProofOfWork(block.GetHash(), block.nBits, GetConsensus(), 0, GetConsensus().nLastImportHeight)) {
-            LogError("ReadBlockFromDisk: Errors in block header at %s\n", pos.ToString());
-            return false;
-        }
-    } else
     if (!CheckProofOfWork(block.GetHash(), block.nBits, GetConsensus())) {
         LogError("ReadBlockFromDisk: Errors in block header at %s\n", pos.ToString());
         return false;
@@ -1634,7 +1626,7 @@ public:
 void ImportBlocks(ChainstateManager& chainman, std::vector<fs::path> vImportFiles)
 {
     ImportingNow imp{chainman.m_blockman.m_importing};
-    particl::fBusyImporting = true;
+    bitvaluta::fBusyImporting = true;
     // -reindex
     if (!chainman.m_blockman.m_blockfiles_indexed) {
         int nFile = 0;
@@ -1690,13 +1682,13 @@ void ImportBlocks(ChainstateManager& chainman, std::vector<fs::path> vImportFile
         state.m_chainman = &chainman;
         if (!chainstate->ActivateBestChain(state, nullptr)) {
             chainman.GetNotifications().fatalError(strprintf(_("Failed to connect best block (%s)."), state.ToString()));
-            // Particl - Don't exit.  May be missing PoS info for valid blocks.
+            // Bitvaluta - Don't exit.  May be missing PoS info for valid blocks.
             //chainman.GetNotifications().fatalError(strprintf(_("Failed to connect best block (%s)."), state.ToString()));
             //return;
         }
     }
     // End scope of ImportingNow
-    particl::fBusyImporting = false;
+    bitvaluta::fBusyImporting = false;
 }
 
 std::ostream& operator<<(std::ostream& os, const BlockfileType& type) {

@@ -2,8 +2,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file license.txt or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_BLIND_H
-#define PARTICL_BLIND_H
+#ifndef BITVALUTA_BLIND_H
+#define BITVALUTA_BLIND_H
 
 #include <consensus/amount.h>
 #include <consensus/params.h>
@@ -32,9 +32,9 @@ bool IsFrozenBlindOutput(const uint256 &txid);  // tainted && !whitelisted
 bool IsBlacklistedAnonOutput(int64_t anon_index);
 bool IsWhitelistedAnonOutput(int64_t anon_index, int64_t time, const Consensus::Params &consensus_params);
 
-namespace particl {
+namespace bitvaluta {
 void ECC_Start_Blinding();
 void ECC_Stop_Blinding();
-} // namespace particl
+} // namespace bitvaluta
 
-#endif // PARTICL_BLIND_H
+#endif // BITVALUTA_BLIND_H

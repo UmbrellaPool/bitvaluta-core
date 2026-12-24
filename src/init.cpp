@@ -135,7 +135,7 @@
 #include <zmq/zmqrpc.h>
 #endif
 
-// Particl
+// Bitvaluta
 #include <insight/insight.h>
 
 using common::AmountErrMsg;
@@ -198,7 +198,7 @@ LRESULT APIENTRY MainWndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 int CreateMessageWindow(node::NodeContext& node)
 {
-    // Create a message-only window to intercept WM_CLOSE events from particld
+    // Create a message-only window to intercept WM_CLOSE events from bitvalutad
     stored_node = interfaces::MakeNode(node);
 
     WNDCLASSEX WindowClassEx;
@@ -246,7 +246,7 @@ static const char* DEFAULT_ASMAP_FILENAME="ip_asn.map";
 /**
  * The PID file facilities.
  */
-static const char* BITCOIN_PID_FILENAME = "particl.pid";
+static const char* BITCOIN_PID_FILENAME = "bitvaluta.pid";
 /**
  * True if this process has created a PID file.
  * Used to determine whether we should remove the PID file on shutdown.
@@ -326,7 +326,7 @@ bool ShutdownRequested(node::NodeContext& node)
 bool ShutdownRequestedMainThread(node::NodeContext& node)
 {
 #ifdef WIN32
-    // Only particld will create a hidden window to receive messages
+    // Only bitvalutad will create a hidden window to receive messages
     while (winHwnd && PeekMessage(&winMsg, 0, 0, 0, PM_REMOVE)) {
         TranslateMessage(&winMsg);
         DispatchMessage(&winMsg);
@@ -624,34 +624,34 @@ void SetupServerArgs(ArgsManager& argsman)
                  " If <type> is not supplied or if <type> = 1, indexes for all known types are enabled.",
                  ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
 
-    // Particl specific
-    argsman.AddArg("-addressindex", strprintf("Maintain a full address index, used to query for the balance, txids and unspent outputs for addresses (default: %u)", particl::DEFAULT_ADDRESSINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-timestampindex", strprintf("Maintain a timestamp index for block hashes, used to query blocks hashes by a range of timestamps (default: %u)", particl::DEFAULT_TIMESTAMPINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-spentindex", strprintf("Maintain a full spent index, used to query the spending txid and input index for an outpoint (default: %u)", particl::DEFAULT_SPENTINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-balancesindex", strprintf("Maintain a balances index per block (default: %u)", particl::DEFAULT_BALANCESINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-csindex", strprintf("Maintain an index of outputs by coldstaking address (default: %u)", particl::DEFAULT_CSINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    // Bitvaluta specific
+    argsman.AddArg("-addressindex", strprintf("Maintain a full address index, used to query for the balance, txids and unspent outputs for addresses (default: %u)", bitvaluta::DEFAULT_ADDRESSINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-timestampindex", strprintf("Maintain a timestamp index for block hashes, used to query blocks hashes by a range of timestamps (default: %u)", bitvaluta::DEFAULT_TIMESTAMPINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-spentindex", strprintf("Maintain a full spent index, used to query the spending txid and input index for an outpoint (default: %u)", bitvaluta::DEFAULT_SPENTINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-balancesindex", strprintf("Maintain a balances index per block (default: %u)", bitvaluta::DEFAULT_BALANCESINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-csindex", strprintf("Maintain an index of outputs by coldstaking address (default: %u)", bitvaluta::DEFAULT_CSINDEX), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
     argsman.AddArg("-cswhitelist", strprintf("Only index coldstaked outputs with matching stake address. Can be specified multiple times."), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
 
-    argsman.AddArg("-dbmaxopenfiles", strprintf("Maximum number of open files parameter passed to level-db for the blocktree db (default: %u)", particl::DEFAULT_BLOCKTREE_DB_MAX_OPEN_FILES), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-dbcompression", strprintf("Database compression parameter passed to level-db for the blocktree db (default: %s)", particl::DEFAULT_BLOCKTREE_DB_COMPRESSION ? "true" : "false"), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-dbmaxopenfiles", strprintf("Maximum number of open files parameter passed to level-db for the blocktree db (default: %u)", bitvaluta::DEFAULT_BLOCKTREE_DB_MAX_OPEN_FILES), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-dbcompression", strprintf("Database compression parameter passed to level-db for the blocktree db (default: %s)", bitvaluta::DEFAULT_BLOCKTREE_DB_COMPRESSION ? "true" : "false"), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
 
     argsman.AddArg("-findpeers", "Node will search for peers (default: 1)", ArgsManager::ALLOW_ANY, OptionsCategory::CONNECTION);
 
     argsman.AddArg("-displaylocaltime", "Display human readable time strings in local timezone (default: false)", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
     argsman.AddArg("-displayutctime", "Display human readable time strings in UTC (default: false)", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
     argsman.AddArg("-rebuildrollingindices", "Force rebuild of rolling indices (default: false)", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
-    argsman.AddArg("-acceptanontxn", strprintf("Relay and mine \"anon\" transactions (default: %u)", particl::DEFAULT_ACCEPT_ANON_TX), ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
-    argsman.AddArg("-acceptblindtxn", strprintf("Relay and mine \"anon\" transactions (default: %u)", particl::DEFAULT_ACCEPT_BLIND_TX), ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
+    argsman.AddArg("-acceptanontxn", strprintf("Relay and mine \"anon\" transactions (default: %u)", bitvaluta::DEFAULT_ACCEPT_ANON_TX), ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
+    argsman.AddArg("-acceptblindtxn", strprintf("Relay and mine \"anon\" transactions (default: %u)", bitvaluta::DEFAULT_ACCEPT_BLIND_TX), ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
     argsman.AddArg("-checkpeerheight", "Consider peer height for initial-block-download status (default: true)", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
     argsman.AddArg("-skiprangeproofverify", "Skip verifying rangeproofs when reindexing or importing (default: false)", ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
-    argsman.AddArg("-rpccorsdomain=<domain>", "Allow JSON-RPC connections from specified domain (e.g. http://localhost:4200 or \"*\"). This needs to be set if you are using the Particl GUI in a browser.", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
-    argsman.AddArg("-automaticbans", strprintf("Whether to automatically ban misbehaving nodes. (default: %u)", particl::DEFAULT_AUTOMATIC_BANS), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-rpccorsdomain=<domain>", "Allow JSON-RPC connections from specified domain (e.g. http://localhost:4200 or \"*\"). This needs to be set if you are using the Bitvaluta GUI in a browser.", ArgsManager::ALLOW_ANY, OptionsCategory::RPC);
+    argsman.AddArg("-automaticbans", strprintf("Whether to automatically ban misbehaving nodes. (default: %u)", bitvaluta::DEFAULT_AUTOMATIC_BANS), ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
     argsman.AddArg("-banscore=<n>", strprintf("Threshold for disconnecting misbehaving peers (default: %u)", DISCOURAGEMENT_THRESHOLD), ArgsManager::ALLOW_ANY, OptionsCategory::CONNECTION);
 
     hidden_args.emplace_back("-btcmode");
     hidden_args.emplace_back("-btcmode_mainnet");
     hidden_args.emplace_back("-debugdevice");  // Disable to allow usbdevices in regtest mode
-    // end Particl specific
+    // end Bitvaluta specific
 
     argsman.AddArg("-addnode=<ip>", strprintf("Add a node to connect to and attempt to keep the connection open (see the addnode RPC help for more info). This option can be specified multiple times to add multiple nodes; connections are limited to %u at a time and are counted separately from the -maxconnections limit.", MAX_ADDNODE_CONNECTIONS), ArgsManager::ALLOW_ANY | ArgsManager::NETWORK_ONLY, OptionsCategory::CONNECTION);
     argsman.AddArg("-asmap=<file>", strprintf("Specify asn mapping used for bucketing of the peers (default: %s). Relative paths will be prefixed by the net-specific datadir location.", DEFAULT_ASMAP_FILENAME), ArgsManager::ALLOW_ANY, OptionsCategory::CONNECTION);
@@ -721,7 +721,7 @@ void SetupServerArgs(ArgsManager& argsman)
 
     g_wallet_init_interface.AddWalletOptions(argsman);
 #ifdef ENABLE_WALLET
-    if (fParticlMode) {
+    if (true) {
         CHDWallet::AddOptions(argsman);
     }
 #endif
@@ -738,7 +738,7 @@ void SetupServerArgs(ArgsManager& argsman)
     argsman.AddArg("-zmqpubrawtxhwm=<n>", strprintf("Set publish raw transaction outbound message high water mark (default: %d)", CZMQAbstractNotifier::DEFAULT_ZMQ_SNDHWM), ArgsManager::ALLOW_ANY, OptionsCategory::ZMQ);
     argsman.AddArg("-zmqpubsequencehwm=<n>", strprintf("Set publish hash sequence message high water mark (default: %d)", CZMQAbstractNotifier::DEFAULT_ZMQ_SNDHWM), ArgsManager::ALLOW_ANY, OptionsCategory::ZMQ);
 
-    // Particl
+    // Bitvaluta
     argsman.AddArg("-zmqpubhashwtx=<address>", "Enable publish hash transaction received by wallets in <address>", ArgsManager::ALLOW_ANY, OptionsCategory::ZMQ);
     argsman.AddArg("-zmqpubsmsg=<address>", "Enable publish secure message in <address>", ArgsManager::ALLOW_ANY, OptionsCategory::ZMQ);
     argsman.AddArg("-serverkeyzmq=<secret_key>", "Base64 encoded string of the z85 encoded secret key for CurveZMQ.", ArgsManager::ALLOW_ANY, OptionsCategory::ZMQ);
@@ -756,7 +756,7 @@ void SetupServerArgs(ArgsManager& argsman)
     hidden_args.emplace_back("-zmqpubrawtxhwm=<n>");
     hidden_args.emplace_back("-zmqpubsequencehwm=<n>");
 
-    // Particl
+    // Bitvaluta
     hidden_args.emplace_back("-zmqpubhashwtx=<address>");
     hidden_args.emplace_back("-zmqpubsmsg=<address>");
     hidden_args.emplace_back("-serverkeyzmq=<secret_key>");
@@ -1047,21 +1047,7 @@ bool AppInitBasicSetup(const ArgsManager& args, std::atomic<int>& exit_status)
 
 bool AppInitParameterInteraction(const ArgsManager& args)
 {
-    fParticlMode = !args.GetBoolArg("-btcmode", false); // qa tests
-    if (!fParticlMode) {
-        WITNESS_SCALE_FACTOR = WITNESS_SCALE_FACTOR_BTC;
-        if (args.GetChainType() == ChainType::REGTEST ||
-            args.GetChainType() == ChainType::TESTNET) {
-            ResetParams(args.GetChainType(), fParticlMode);
-        } else
-        if (args.GetBoolArg("-btcmode_mainnet", false)) {
-            ResetParams(args.GetChainType(), fParticlMode);
-        }
-    } else {
-        MIN_BLOCKS_TO_KEEP = 1024;
-        NODE_NETWORK_LIMITED_MIN_BLOCKS = MIN_BLOCKS_TO_KEEP;
-        assert(MAX_REORG_DEPTH <= MIN_BLOCKS_TO_KEEP);
-    }
+    SelectParams(args.GetChainType());
 
     const CChainParams& chainparams = Params();
     // ********************************************************* Step 2: parameter interactions
@@ -1136,10 +1122,10 @@ bool AppInitParameterInteraction(const ArgsManager& args)
         #define CHECK_ARG_FOR_PRUNE_MODE(name, default_mode)                                \
         if (gArgs.GetBoolArg(name, default_mode)) {                                         \
             return InitError(_("Prune mode is incompatible with " name ".")); }
-        CHECK_ARG_FOR_PRUNE_MODE("-addressindex", particl::DEFAULT_ADDRESSINDEX)
-        CHECK_ARG_FOR_PRUNE_MODE("-timestampindex", particl::DEFAULT_TIMESTAMPINDEX)
-        CHECK_ARG_FOR_PRUNE_MODE("-spentindex", particl::DEFAULT_SPENTINDEX)
-        CHECK_ARG_FOR_PRUNE_MODE("-csindex", particl::DEFAULT_CSINDEX)
+        CHECK_ARG_FOR_PRUNE_MODE("-addressindex", bitvaluta::DEFAULT_ADDRESSINDEX)
+        CHECK_ARG_FOR_PRUNE_MODE("-timestampindex", bitvaluta::DEFAULT_TIMESTAMPINDEX)
+        CHECK_ARG_FOR_PRUNE_MODE("-spentindex", bitvaluta::DEFAULT_SPENTINDEX)
+        CHECK_ARG_FOR_PRUNE_MODE("-csindex", bitvaluta::DEFAULT_CSINDEX)
         #undef CHECK_ARG_FOR_PRUNE_MODE
     }
 
@@ -1691,7 +1677,7 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
     smsgModule.m_node = &node;
     node.notifications = std::make_unique<KernelNotifications>(*Assert(node.shutdown), node.exit_status, *Assert(node.warnings));
     ReadNotificationArgs(args, *node.notifications);
-    particl::fSkipRangeproof = args.GetBoolArg("-skiprangeproofverify", false);
+    bitvaluta::fSkipRangeproof = args.GetBoolArg("-skiprangeproofverify", false);
     ChainstateManager::Options chainman_opts{
         .chainparams = chainparams,
         .datadir = args.GetDataDirNet(),
@@ -1707,10 +1693,10 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
     };
     blockman_opts.checkpeerheight = args.GetBoolArg("-checkpeerheight", true);
     blockman_opts.smsgscanincoming = args.GetBoolArg("-smsgscanincoming", false);
-    blockman_opts.addressindex = args.GetBoolArg("-addressindex", particl::DEFAULT_ADDRESSINDEX);
-    blockman_opts.timestampindex = args.GetBoolArg("-timestampindex", particl::DEFAULT_TIMESTAMPINDEX);
-    blockman_opts.spentindex = args.GetBoolArg("-spentindex", particl::DEFAULT_SPENTINDEX);
-    blockman_opts.balancesindex = args.GetBoolArg("-balancesindex", particl::DEFAULT_BALANCESINDEX);
+    blockman_opts.addressindex = args.GetBoolArg("-addressindex", bitvaluta::DEFAULT_ADDRESSINDEX);
+    blockman_opts.timestampindex = args.GetBoolArg("-timestampindex", bitvaluta::DEFAULT_TIMESTAMPINDEX);
+    blockman_opts.spentindex = args.GetBoolArg("-spentindex", bitvaluta::DEFAULT_SPENTINDEX);
+    blockman_opts.balancesindex = args.GetBoolArg("-balancesindex", bitvaluta::DEFAULT_BALANCESINDEX);
     blockman_opts.rebuildrollingindices = args.GetBoolArg("-rebuildrollingindices", false);
     Assert(ApplyArgsManOptions(args, blockman_opts)); // no error can happen, already checked in AppInitParameterInteraction
 
@@ -1729,8 +1715,8 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
     LogPrintf("* Using %.1f MiB for chain state database\n", cache_sizes.coins_db * (1.0 / 1024 / 1024));
 
     // block tree db settings
-    cache_sizes.max_open_files = gArgs.GetIntArg("-dbmaxopenfiles", particl::DEFAULT_BLOCKTREE_DB_MAX_OPEN_FILES);
-    cache_sizes.compression = gArgs.GetBoolArg("-dbcompression", particl::DEFAULT_BLOCKTREE_DB_COMPRESSION);
+    cache_sizes.max_open_files = gArgs.GetIntArg("-dbmaxopenfiles", bitvaluta::DEFAULT_BLOCKTREE_DB_MAX_OPEN_FILES);
+    cache_sizes.compression = gArgs.GetBoolArg("-dbcompression", bitvaluta::DEFAULT_BLOCKTREE_DB_COMPRESSION);
 
     LogPrintf("Block index database configuration:\n");
     LogPrintf("* Using %d max open files\n", cache_sizes.max_open_files);
@@ -1793,10 +1779,10 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
         options.check_level = args.GetIntArg("-checklevel", DEFAULT_CHECKLEVEL);
         options.require_full_verification = args.IsArgSet("-checkblocks") || args.IsArgSet("-checklevel");
         node::ChainstateLoadArgs csl_args;
-        csl_args.address_index = args.GetBoolArg("-addressindex", particl::DEFAULT_ADDRESSINDEX);
-        csl_args.spent_index = args.GetBoolArg("-spentindex", particl::DEFAULT_SPENTINDEX);
-        csl_args.timestamp_index = args.GetBoolArg("-timestampindex", particl::DEFAULT_TIMESTAMPINDEX);
-        csl_args.balances_index = args.GetBoolArg("-balancesindex", particl::DEFAULT_BALANCESINDEX);
+        csl_args.address_index = args.GetBoolArg("-addressindex", bitvaluta::DEFAULT_ADDRESSINDEX);
+        csl_args.spent_index = args.GetBoolArg("-spentindex", bitvaluta::DEFAULT_SPENTINDEX);
+        csl_args.timestamp_index = args.GetBoolArg("-timestampindex", bitvaluta::DEFAULT_TIMESTAMPINDEX);
+        csl_args.balances_index = args.GetBoolArg("-balancesindex", bitvaluta::DEFAULT_BALANCESINDEX);
         options.args = csl_args;
 
         options.coins_error_cb = [] {
@@ -1815,7 +1801,7 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
                 return std::make_tuple(node::ChainstateLoadStatus::FAILURE, _("Error opening block database"));
             }
         };
-        auto [status, error] = catch_exceptions([&]{ bool should_reindex = node::particl::ShouldAutoReindex(chainman, cache_sizes, options);
+        auto [status, error] = catch_exceptions([&]{ bool should_reindex = node::bitvaluta::ShouldAutoReindex(chainman, cache_sizes, options);
                                                      do_reindex = do_reindex || should_reindex;
                                                      do_reindex_chainstate = do_reindex_chainstate || should_reindex;
                                                      options.wipe_block_tree_db = options.wipe_block_tree_db || should_reindex;
@@ -1882,7 +1868,7 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
 
     if (args.GetBoolArg("-txindex", DEFAULT_TXINDEX)) {
         g_txindex = std::make_unique<TxIndex>(interfaces::MakeChain(node), cache_sizes.tx_index, false, do_reindex);
-        if (gArgs.GetBoolArg("-csindex", particl::DEFAULT_CSINDEX)) {
+        if (gArgs.GetBoolArg("-csindex", bitvaluta::DEFAULT_CSINDEX)) {
             g_txindex->m_cs_index = true;
             for (const auto &addr : gArgs.GetArgs("-cswhitelist")) {
                 g_txindex->AppendCSAddress(addr);
@@ -2027,7 +2013,7 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
     // ********************************************************* Step 11.1: start secure messaging
 
     bool start_smsg_without_wallet = true;
-    if (fParticlMode && gArgs.GetBoolArg("-smsg", true)) { // SMSG breaks functional tests with services flag, see version msg
+    if (true && gArgs.GetBoolArg("-smsg", true)) { // SMSG breaks functional tests with services flag, see version msg
 #ifdef ENABLE_WALLET
         if (node.wallet_loader && node.wallet_loader->context()) {
             auto vpwallets = GetWallets(*node.wallet_loader->context());
@@ -2220,7 +2206,7 @@ bool AppInitMain(NodeContext& node, interfaces::BlockAndHeaderTipInfo* tip_info)
 
     // ********************************************************* Step 12.5: start staking
 #ifdef ENABLE_WALLET
-    if (fParticlMode) {
+    if (true) {
         // Must recheck num_wallets as smsg may be disabled.
         size_t num_wallets = 0;
         if (node.wallet_loader && node.wallet_loader->context()) {

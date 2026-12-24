@@ -146,7 +146,7 @@ static std::shared_ptr<CHDWallet> CreateTestWallet(wallet::WalletContext& wallet
 
 static void AddTx(benchmark::Bench& bench, const std::string from, const std::string to, const bool owned)
 {
-    TestingSetup test_setup{ChainType::REGTEST, {}, true, true, /*fParticlMode*/true};
+    TestingSetup test_setup{ChainType::REGTEST, {}, true, true, /*true*/true};
     const auto context = util::AnyPtr<node::NodeContext>(&test_setup.m_node);
 
     std::unique_ptr<interfaces::Chain> chain = interfaces::MakeChain(test_setup.m_node);
@@ -243,44 +243,44 @@ static void AddTx(benchmark::Bench& bench, const std::string from, const std::st
     pwallet_b.reset();
 }
 
-static void ParticlAddTxPlainPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "plain", false); }
-static void ParticlAddTxPlainPlainOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "plain", true); }
-static void ParticlAddTxPlainBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "blind", false); }
-static void ParticlAddTxPlainBlindOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "blind", true); }
-// static void ParticlAddTxPlainAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "anon", false); }
-// static void ParticlAddTxPlainAnonOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "anon", true); }
+static void BitvalutaAddTxPlainPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "plain", false); }
+static void BitvalutaAddTxPlainPlainOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "plain", true); }
+static void BitvalutaAddTxPlainBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "blind", false); }
+static void BitvalutaAddTxPlainBlindOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "blind", true); }
+// static void BitvalutaAddTxPlainAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "anon", false); }
+// static void BitvalutaAddTxPlainAnonOwned(benchmark::Bench& bench) { AddTx(bench, "plain", "anon", true); }
 
-static void ParticlAddTxBlindPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "plain", false); }
-static void ParticlAddTxBlindPlainOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "plain", true); }
-static void ParticlAddTxBlindBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "blind", false); }
-static void ParticlAddTxBlindBlindOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "blind", true); }
-static void ParticlAddTxBlindAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "anon", false); }
-static void ParticlAddTxBlindAnonOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "anon", true); }
+static void BitvalutaAddTxBlindPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "plain", false); }
+static void BitvalutaAddTxBlindPlainOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "plain", true); }
+static void BitvalutaAddTxBlindBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "blind", false); }
+static void BitvalutaAddTxBlindBlindOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "blind", true); }
+static void BitvalutaAddTxBlindAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "anon", false); }
+static void BitvalutaAddTxBlindAnonOwned(benchmark::Bench& bench) { AddTx(bench, "blind", "anon", true); }
 
-static void ParticlAddTxAnonPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "plain", false); }
-static void ParticlAddTxAnonPlainOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "plain", true); }
-static void ParticlAddTxAnonBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "blind", false); }
-static void ParticlAddTxAnonBlindOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "blind", true); }
-static void ParticlAddTxAnonAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "anon", false); }
-static void ParticlAddTxAnonAnonOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "anon", true); }
+static void BitvalutaAddTxAnonPlainNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "plain", false); }
+static void BitvalutaAddTxAnonPlainOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "plain", true); }
+static void BitvalutaAddTxAnonBlindNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "blind", false); }
+static void BitvalutaAddTxAnonBlindOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "blind", true); }
+static void BitvalutaAddTxAnonAnonNotOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "anon", false); }
+static void BitvalutaAddTxAnonAnonOwned(benchmark::Bench& bench) { AddTx(bench, "anon", "anon", true); }
 
-BENCHMARK(ParticlAddTxPlainPlainNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxPlainPlainOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxPlainBlindNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxPlainBlindOwned, benchmark::PriorityLevel::HIGH);
-// BENCHMARK(ParticlAddTxPlainAnonNotOwned, benchmark::PriorityLevel::HIGH);
-// BENCHMARK(ParticlAddTxPlainAnonOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxPlainPlainNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxPlainPlainOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxPlainBlindNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxPlainBlindOwned, benchmark::PriorityLevel::HIGH);
+// BENCHMARK(BitvalutaAddTxPlainAnonNotOwned, benchmark::PriorityLevel::HIGH);
+// BENCHMARK(BitvalutaAddTxPlainAnonOwned, benchmark::PriorityLevel::HIGH);
 
-BENCHMARK(ParticlAddTxBlindPlainNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxBlindPlainOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxBlindBlindNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxBlindBlindOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxBlindAnonNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxBlindAnonOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindPlainNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindPlainOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindBlindNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindBlindOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindAnonNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxBlindAnonOwned, benchmark::PriorityLevel::HIGH);
 
-BENCHMARK(ParticlAddTxAnonPlainNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxAnonPlainOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxAnonBlindNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxAnonBlindOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxAnonAnonNotOwned, benchmark::PriorityLevel::HIGH);
-BENCHMARK(ParticlAddTxAnonAnonOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonPlainNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonPlainOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonBlindNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonBlindOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonAnonNotOwned, benchmark::PriorityLevel::HIGH);
+BENCHMARK(BitvalutaAddTxAnonAnonOwned, benchmark::PriorityLevel::HIGH);

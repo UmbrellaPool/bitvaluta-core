@@ -2,8 +2,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_SMSG_MANAGER_H
-#define PARTICL_SMSG_MANAGER_H
+#ifndef BITVALUTA_SMSG_MANAGER_H
+#define BITVALUTA_SMSG_MANAGER_H
 
 #include <kernel/cs_main.h>
 #include <smsg/types.h>
@@ -31,4 +31,4 @@ public:
     virtual bool IsEnabled() = 0;
 };
 
-#endif // PARTICL_SMSG_MANAGER_H
+#endif // BITVALUTA_SMSG_MANAGER_H

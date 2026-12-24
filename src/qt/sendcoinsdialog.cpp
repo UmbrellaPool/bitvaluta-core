@@ -358,7 +358,7 @@ bool SendCoinsDialog::PrepareSendText(QString& question_string, QString& informa
             sCommand += ",\"subfee\":true";
 
         if (!rcp.narration.isEmpty())
-            sCommand += ",\"narr\":\"" + GUIUtil::particl::escapeQString(GUIUtil::particl::escapeQString(rcp.narration)) + "\"";
+            sCommand += ",\"narr\":\"" + GUIUtil::bitvaluta::escapeQString(GUIUtil::bitvaluta::escapeQString(rcp.narration)) + "\"";
         sCommand += "}";
 
         nRecipient++;
@@ -1304,7 +1304,7 @@ void SendCoinsDialog::coinControlChangeEdited(const QString& text)
         }
         else if (!IsValidDestination(dest)) // Invalid address
         {
-            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid Particl address"));
+            ui->labelCoinControlChangeLabel->setText(tr("Warning: Invalid Bitvaluta address"));
         }
         else // Valid address
         {

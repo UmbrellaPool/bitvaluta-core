@@ -5,12 +5,12 @@
 
 from decimal import Decimal
 
-from test_framework.test_particl import ParticlTestFramework, isclose
+from test_framework.test_bitvaluta import BitvalutaTestFramework, isclose
 from test_framework.util import satoshi_round
 from test_framework.authproxy import JSONRPCException
 
 
-class MultiSigTest(ParticlTestFramework):
+class MultiSigTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3

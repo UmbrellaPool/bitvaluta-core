@@ -353,7 +353,7 @@ void RandAddStaticEnv(CSHA512& hasher)
 #endif
 
     // Memory locations
-    uintptr_t malloc_offset = (uintptr_t) &malloc; // Particl: Avoid "internal compiler error" in i686-w64-mingw32 (~11.2.0)
+    uintptr_t malloc_offset = (uintptr_t) &malloc; // Bitvaluta: Avoid "internal compiler error" in i686-w64-mingw32 (~11.2.0)
     hasher << &hasher << &RandAddStaticEnv << malloc_offset << &errno << &environ;
 
     // Hostname

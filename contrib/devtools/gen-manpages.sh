@@ -11,12 +11,12 @@ BUILDDIR=${BUILDDIR:-$TOPDIR}
 BINDIR=${BINDIR:-$BUILDDIR/src}
 MANDIR=${MANDIR:-$TOPDIR/doc/man}
 
-BITCOIND=${BITCOIND:-$SRCDIR/particld}
-BITCOINCLI=${BITCOINCLI:-$SRCDIR/particl-cli}
-BITCOINTX=${BITCOINTX:-$SRCDIR/particl-tx}
-WALLET_TOOL=${WALLET_TOOL:-$SRCDIR/particl-wallet}
-BITCOINUTIL=${BITCOINUTIL:-$SRCDIR/particl-util}
-BITCOINQT=${BITCOINQT:-$SRCDIR/qt/particl-qt}
+BITCOIND=${BITCOIND:-$SRCDIR/bitvalutad}
+BITCOINCLI=${BITCOINCLI:-$SRCDIR/bitvaluta-cli}
+BITCOINTX=${BITCOINTX:-$SRCDIR/bitvaluta-tx}
+WALLET_TOOL=${WALLET_TOOL:-$SRCDIR/bitvaluta-wallet}
+BITCOINUTIL=${BITCOINUTIL:-$SRCDIR/bitvaluta-util}
+BITCOINQT=${BITCOINQT:-$SRCDIR/qt/bitvaluta-qt}
 
 [ ! -x "$BITCOIND" ] && echo "$BITCOIND not found or not executable." && exit 1
 

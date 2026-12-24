@@ -86,55 +86,6 @@ static RPCHelpMan setmocktime()
     };
 }
 
-static RPCHelpMan pushtreasuryfundsetting()
-{
-    return RPCHelpMan{"pushtreasuryfundsetting",
-        "\nAdd a treasury fund setting.\n",
-        {
-            {"setting", RPCArg::Type::OBJ, RPCArg::Optional::NO, "JSON with treasury fund setting\n",
-                {
-                    {"timefrom", RPCArg::Type::NUM, RPCArg::Optional::NO, "Block time setting will apply from"},
-                    {"fundaddress", RPCArg::Type::STR, RPCArg::Optional::NO, "Address accumulated treasury fund coin is paid out to"},
-                    {"minstakepercent", RPCArg::Type::NUM, RPCArg::Optional::NO, "Minimum percentage of the block reward allocated to treasury fund"},
-                    {"outputperiod", RPCArg::Type::NUM, RPCArg::Optional::NO, "Blocks between treasury fund outputs"},
-                    {"minpayoutvalue", RPCArg::Type::AMOUNT, RPCArg::Default{0}, "Minimum payment output value.  Skip payment if treasury amount is less than."},
-                },
-            },
-        },
-        RPCResult{RPCResult::Type::NONE, "", ""},
-        RPCExamples{
-            HelpExampleCli("pushtreasuryfundsetting", "") + HelpExampleRpc("pushtreasuryfundsetting", "")},
-        [&](const RPCHelpMan& self, const JSONRPCRequest& request) -> UniValue {
-    if (!Params().IsMockableChain()) {
-        throw std::runtime_error("pushtreasuryfundsetting is for regression testing (-regtest mode) only");
-    }
-    const UniValue &options = request.params[0].get_obj();
-    RPCTypeCheckObj(options,
-        {
-            {"timefrom", UniValueType(UniValue::VNUM)},
-            {"fundaddress", UniValueType(UniValue::VSTR)},
-            {"minstakepercent", UniValueType(UniValue::VNUM)},
-            {"outputperiod", UniValueType(UniValue::VNUM)},
-        }, false /* allow null */, false /* strict */);
-
-    LOCK(cs_main);
-
-    CAmount minpayoutvalue{0};
-    if (options.exists("minpayoutvalue")) {
-        minpayoutvalue = AmountFromValue(options["minpayoutvalue"]);
-    }
-
-    particl::TreasuryFundSettings settings(options["fundaddress"].get_str(), options["minstakepercent"].getInt<int>(), options["outputperiod"].getInt<int>(), minpayoutvalue);
-    RegtestParams().PushTreasuryFundSettings(options["timefrom"].getInt<int>(), settings);
-
-    LogPrintf("Added treasury fund setting from %d: (%s, %d, %d, %d)\n",
-        options["timefrom"].getInt<int>(), options["fundaddress"].get_str(), options["minstakepercent"].getInt<int>(), options["outputperiod"].getInt<int>(), minpayoutvalue);
-
-    return NullUniValue;
-},
-    };
-}
-
 static RPCHelpMan mockscheduler()
 {
     return RPCHelpMan{"mockscheduler",
@@ -338,7 +289,7 @@ static RPCHelpMan echo(const std::string& name)
                 "\nSimply echo back the input arguments. This command is for testing.\n"
                 "\nIt will return an internal bug report when arg9='trigger_internal_bug' is passed.\n"
                 "\nThe difference between echo and echojson is that echojson has argument conversion enabled in the client-side table in "
-                "particl-cli and the GUI. There is no server-side difference.",
+                "bitvaluta-cli and the GUI. There is no server-side difference.",
         {
             {"arg0", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "", RPCArgOptions{.skip_type_check = true}},
             {"arg1", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "", RPCArgOptions{.skip_type_check = true}},
@@ -389,7 +340,7 @@ static RPCHelpMan echoipc()
                 // and spawn bitcoin-echo below instead of bitcoin-node. But
                 // using bitcoin-node avoids the need to build and install a
                 // new executable just for this one test.
-                auto init = ipc->spawnProcess("particl-node");
+                auto init = ipc->spawnProcess("bitvaluta-node");
                 echo = init->makeEcho();
                 ipc->addCleanup(*echo, [init = init.release()] { delete init; });
             } else {
@@ -536,7 +487,6 @@ void RegisterNodeRPCCommands(CRPCTable& t)
         {"hidden", &echojson},
         {"hidden", &echoipc},
         {"hidden", &runstrings},
-        {"hidden", &pushtreasuryfundsetting},
     };
     for (const auto& c : commands) {
         t.appendCommand(c.name, &c);

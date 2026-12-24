@@ -18,7 +18,7 @@ import os
 import shutil
 
 from test_framework.blocktools import COINBASE_MATURITY
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.descriptors import descsum_create
 
 from test_framework.util import (
@@ -27,7 +27,7 @@ from test_framework.util import (
 )
 
 
-class BackwardsCompatibilityTest(ParticlTestFramework):
+class BackwardsCompatibilityTest(BitvalutaTestFramework):
     def add_options(self, parser):
         self.add_wallet_options(parser)
 

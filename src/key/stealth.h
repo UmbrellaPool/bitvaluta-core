@@ -3,8 +3,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file license.txt or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_KEY_STEALTH_H
-#define PARTICL_KEY_STEALTH_H
+#ifndef BITVALUTA_KEY_STEALTH_H
+#define BITVALUTA_KEY_STEALTH_H
 
 #include <key.h>
 #include <key/types.h>
@@ -152,11 +152,11 @@ int MakeStealthData(const std::string &sNarration, stealth_prefix prefix, const 
 int PrepareStealthOutput(const CStealthAddress &sx, const std::string &sNarration,
     CScript &scriptPubKey, std::vector<uint8_t> &vData, std::string &sError);
 
-namespace particl {
+namespace bitvaluta {
 void ECC_Start_Stealth();
 void ECC_Stop_Stealth();
-} // namespace particl
+} // namespace bitvaluta
 
 
-#endif // PARTICL_KEY_STEALTH_H
+#endif // BITVALUTA_KEY_STEALTH_H
 

@@ -32,7 +32,7 @@ void WalletTxToJSON(const CWallet& wallet, const CWalletTx& wtx, UniValue& entry
         entry.pushKV("blockindex", conf->position_in_block);
         int64_t block_time;
         CHECK_NONFATAL(chain.findBlock(conf->confirmed_block_hash, FoundBlock().time(block_time)));
-        particl::PushTime(entry, "blocktime", block_time);
+        bitvaluta::PushTime(entry, "blocktime", block_time);
     } else {
         entry.pushKV("trusted", CachedTxIsTrusted(wallet, wtx));
     }
@@ -43,8 +43,8 @@ void WalletTxToJSON(const CWallet& wallet, const CWalletTx& wtx, UniValue& entry
     for (const uint256& conflict : wallet.GetTxConflicts(wtx))
         conflicts.push_back(conflict.GetHex());
     entry.pushKV("walletconflicts", std::move(conflicts));
-    particl::PushTime(entry, "time", wtx.GetTxTime());
-    particl::PushTime(entry, "timereceived", wtx.nTimeReceived);
+    bitvaluta::PushTime(entry, "time", wtx.GetTxTime());
+    bitvaluta::PushTime(entry, "timereceived", wtx.nTimeReceived);
 
     // Add opt-in RBF status
     std::string rbfStatus = "no";
@@ -202,7 +202,7 @@ static void ListRecord(const CHDWallet *phdw, const uint256 &hash, const CTransa
             if (confirms > 0) {
                 entry.pushKV("blockhash", rtx.blockHash.GetHex());
                 entry.pushKV("blockindex", rtx.nIndex);
-                particl::PushTime(entry, "blocktime", rtx.nBlockTime);
+                bitvaluta::PushTime(entry, "blocktime", rtx.nBlockTime);
             } else {
                 entry.pushKV("trusted", phdw->IsTrusted(hash, rtx));
             }
@@ -217,7 +217,7 @@ static void ListRecord(const CHDWallet *phdw, const uint256 &hash, const CTransa
             }
             entry.pushKV("walletconflicts", conflicts);
 
-            particl::PushTime(entry, "time", rtx.GetTxTime());
+            bitvaluta::PushTime(entry, "time", rtx.GetTxTime());
             entry.pushKV("abandoned", rtx.IsAbandoned());
         }
 
@@ -244,7 +244,7 @@ void RecordTxToJSON(interfaces::Chain& chain, const CHDWallet *phdw, const uint2
     if (confirms > 0) {
         entry.pushKV("blockhash", rtx.blockHash.GetHex());
         entry.pushKV("blockindex", rtx.nIndex);
-        particl::PushTime(entry, "blocktime", rtx.nBlockTime);
+        bitvaluta::PushTime(entry, "blocktime", rtx.nBlockTime);
     } else {
         entry.pushKV("trusted", phdw->IsTrusted(hash, rtx));
     }
@@ -255,8 +255,8 @@ void RecordTxToJSON(interfaces::Chain& chain, const CHDWallet *phdw, const uint2
         conflicts.push_back(conflict.GetHex());
     }
     entry.pushKV("walletconflicts", conflicts);
-    particl::PushTime(entry, "time", rtx.GetTxTime());
-    particl::PushTime(entry, "timereceived", rtx.nTimeReceived);
+    bitvaluta::PushTime(entry, "time", rtx.GetTxTime());
+    bitvaluta::PushTime(entry, "timereceived", rtx.nTimeReceived);
 
     for (const auto &item : rtx.mapValue) {
         if (item.first == RTXVT_COMMENT) {
@@ -697,11 +697,11 @@ static void ListTransactions(const CWallet& wallet, const CWalletTx& wtx, int nM
                 entry.pushKV("involvesWatchonly", true);
             }
 
-            if (wallet.IsParticlWallet() &&
+            if (wallet.IsBitvalutaWallet() &&
                 r.destination.index() == DI::_PKHash) {
                 CStealthAddress sx;
                 CKeyID idK = ToKeyID(std::get<PKHash>(r.destination));
-                if (GetParticlWallet(&wallet)->GetStealthLinked(idK, sx)) {
+                if (GetBitvalutaWallet(&wallet)->GetStealthLinked(idK, sx)) {
                     entry.pushKV("stealth_address", sx.Encoded());
                 }
             }
@@ -711,7 +711,7 @@ static void ListTransactions(const CWallet& wallet, const CWalletTx& wtx, int nM
                 entry.pushKV("coldstake_address", EncodeDestination(r.destStake));
             }
             const CScript *ps = nullptr;
-            if (wallet.IsParticlWallet()) {
+            if (wallet.IsBitvalutaWallet()) {
                 ps = wtx.tx->vpout.at(r.vout)->GetPScriptPubKey();
             } else {
                 ps = &wtx.tx->vout.at(r.vout).scriptPubKey;
@@ -725,7 +725,7 @@ static void ListTransactions(const CWallet& wallet, const CWalletTx& wtx, int nM
                 } else if (wallet.IsTxImmatureCoinBase(wtx)) {
                     entry.pushKV("category", "immature");
                 } else {
-                    entry.pushKV("category", (fParticlMode ? "coinbase" : "generate"));
+                    entry.pushKV("category", ("coinbase"));
                 }
             } else {
                 entry.pushKV("category", "receive");
@@ -846,7 +846,7 @@ RPCHelpMan listtransactions()
                         {RPCResult::Type::OBJ, "", "", Cat(Cat<std::vector<RPCResult>>(
                         {
                             {RPCResult::Type::BOOL, "involvesWatchonly", /*optional=*/true, "Only returns true if imported addresses were involved in transaction."},
-                            {RPCResult::Type::STR, "address", /*optional=*/true, "The particl address of the transaction (not returned if the output does not have an address, e.g. OP_RETURN null data)."},
+                            {RPCResult::Type::STR, "address", /*optional=*/true, "The bitvaluta address of the transaction (not returned if the output does not have an address, e.g. OP_RETURN null data)."},
                             {RPCResult::Type::STR, "stealth_address", /*optional=*/true, "The stealth address the transaction was received on."},
                             {RPCResult::Type::STR, "coldstake_address", /*optional=*/true, "The address the transaction is staking on."},
                             {RPCResult::Type::STR, "type", /*optional=*/true, "anon/blind/standard."},
@@ -936,8 +936,8 @@ RPCHelpMan listtransactions()
         result.push_back(ret[i]);
     }
 
-    if (pwallet->IsParticlWallet()) {
-        const CHDWallet *phdw = GetParticlWallet(pwallet.get());
+    if (pwallet->IsBitvalutaWallet()) {
+        const CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
         LOCK(phdw->cs_wallet);
         const RtxOrdered_t &txOrdered = phdw->rtxOrdered;
 
@@ -1005,7 +1005,7 @@ RPCHelpMan listsinceblock()
                             {RPCResult::Type::OBJ, "", "", Cat(Cat<std::vector<RPCResult>>(
                             {
                                 {RPCResult::Type::BOOL, "involvesWatchonly", /*optional=*/true, "Only returns true if imported addresses were involved in transaction."},
-                                {RPCResult::Type::STR, "address", /*optional=*/true, "The particl address of the transaction (not returned if the output does not have an address, e.g. OP_RETURN null data)."},
+                                {RPCResult::Type::STR, "address", /*optional=*/true, "The bitvaluta address of the transaction (not returned if the output does not have an address, e.g. OP_RETURN null data)."},
                                 {RPCResult::Type::STR, "account", /*optional=*/true, "Alias of label."},
                                 {RPCResult::Type::STR, "stealth_address", /*optional=*/true, "The stealth address the transaction was received on."},
                                 {RPCResult::Type::STR, "coldstake_address", /*optional=*/true, "The address the transaction is staking on."},
@@ -1098,8 +1098,8 @@ RPCHelpMan listsinceblock()
         }
     }
 
-    if (IsParticlWallet(&wallet)) {
-        const CHDWallet *phdw = GetParticlWallet(&wallet);
+    if (IsBitvalutaWallet(&wallet)) {
+        const CHDWallet *phdw = GetBitvalutaWallet(&wallet);
         LOCK_ASSERTION(phdw->cs_wallet);
 
         for (const auto &ri : phdw->mapRecords) {
@@ -1127,8 +1127,8 @@ RPCHelpMan listsinceblock()
                 // even negative confirmation ones, hence the big negative.
                 ListTransactions(wallet, it->second, -100000000, true, removed, filter, filter_label, include_change);
             } else
-            if (IsParticlWallet(&wallet)) {
-                const CHDWallet *phdw = GetParticlWallet(&wallet);
+            if (IsBitvalutaWallet(&wallet)) {
+                const CHDWallet *phdw = GetBitvalutaWallet(&wallet);
                 LOCK_ASSERTION(phdw->cs_wallet);
                 const uint256 &txhash = tx->GetHash();
                 MapRecords_t::const_iterator mri = phdw->mapRecords.find(txhash);
@@ -1182,7 +1182,7 @@ RPCHelpMan gettransaction()
                             {RPCResult::Type::OBJ, "", "",
                             {
                                 {RPCResult::Type::BOOL, "involvesWatchonly", /*optional=*/true, "Only returns true if imported addresses were involved in transaction."},
-                                {RPCResult::Type::STR, "address", /*optional=*/true, "The particl address involved in the transaction."},
+                                {RPCResult::Type::STR, "address", /*optional=*/true, "The bitvaluta address involved in the transaction."},
                                 {RPCResult::Type::STR, "stealth_address", /*optional=*/true, "The stealth address the transaction was received on."},
                                 {RPCResult::Type::STR, "coldstake_address", /*optional=*/true, "The address the transaction is staking on."},
                                 {RPCResult::Type::STR, "category", "The transaction category.\n"
@@ -1256,8 +1256,8 @@ const std::shared_ptr<const CWallet> pwallet = GetWalletForJSONRPCRequest(reques
     UniValue entry(UniValue::VOBJ);
     auto it = pwallet->mapWallet.find(hash);
     if (it == pwallet->mapWallet.end()) {
-        if (IsParticlWallet(pwallet.get())) {
-            const CHDWallet *phdw = GetParticlWallet(pwallet.get());
+        if (IsBitvalutaWallet(pwallet.get())) {
+            const CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
             LOCK_ASSERTION(phdw->cs_wallet);
             MapRecords_t::const_iterator mri = phdw->mapRecords.find(hash);
 
@@ -1335,10 +1335,10 @@ RPCHelpMan abandontransaction()
     uint256 hash(ParseHashV(request.params[0], "txid"));
 
     if (!pwallet->mapWallet.count(hash)) {
-        if (!IsParticlWallet(pwallet.get())) {
+        if (!IsBitvalutaWallet(pwallet.get())) {
             throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid or non-wallet transaction id");
         }
-        CHDWallet *phdw = GetParticlWallet(pwallet.get());
+        CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
         if (!phdw) {
             throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid or non-wallet transaction id");
         }

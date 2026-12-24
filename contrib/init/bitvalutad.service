@@ -1,11 +1,11 @@
 [Unit]
-Description=Particl daemon
+Description=Bitvaluta daemon
 After=network.target
 
 [Service]
 Type=forking
-PIDFile=%h/.particl/particl.pid
-ExecStart=%h/particlcore/particld -daemon -pid=%h/.particl/particl.pid -conf=%h/.particl/particl.conf -datadir=%h/.particl
+PIDFile=%h/.bitvaluta/bitvaluta.pid
+ExecStart=%h/bitvalutacore/bitvalutad -daemon -pid=%h/.bitvaluta/bitvaluta.pid -conf=%h/.bitvaluta/bitvaluta.conf -datadir=%h/.bitvaluta
 
 StartLimitInterval=120s
 StartLimitBurst=1

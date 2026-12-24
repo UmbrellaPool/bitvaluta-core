@@ -45,9 +45,9 @@ struct DBParams {
     //! Passed-through options.
     DBOptions options{};
 
-    //! Particl: Set to true for BlockTreeDB when using insight
+    //! Bitvaluta: Set to true for BlockTreeDB when using insight
     bool compression = false;
-    //! Particl: Adjustable for BlockTreeDB when using insight
+    //! Bitvaluta: Adjustable for BlockTreeDB when using insight
     int max_open_files = 1000;
 };
 
@@ -180,7 +180,7 @@ public:
         return true;
     }
 
-    // Particl
+    // Bitvaluta
     void Prev();
     bool StartsWith(uint8_t b);
     unsigned int GetValueSize();

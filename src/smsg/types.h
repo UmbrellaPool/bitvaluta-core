@@ -2,8 +2,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_SMSG_TYPES_H
-#define PARTICL_SMSG_TYPES_H
+#ifndef BITVALUTA_SMSG_TYPES_H
+#define BITVALUTA_SMSG_TYPES_H
 
 #include <inttypes.h>
 #include <uint256.h>
@@ -40,4 +40,4 @@ public:
 
 } // namespace smsg
 
-#endif // PARTICL_SMSG_TYPES_H
+#endif // BITVALUTA_SMSG_TYPES_H

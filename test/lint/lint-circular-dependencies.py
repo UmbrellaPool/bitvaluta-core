@@ -22,7 +22,7 @@ EXPECTED_CIRCULAR_DEPENDENCIES = (
     "wallet/wallet -> wallet/walletdb -> wallet/wallet",
     "kernel/coinstats -> validation -> kernel/coinstats",
 
-    # Particl
+    # Bitvaluta
     "addresstype -> key/extkey -> key_io -> addresstype",
     "anon -> txmempool -> anon",
     "anon -> validation -> anon",

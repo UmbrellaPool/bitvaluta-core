@@ -35,7 +35,7 @@ int CloseMessageWindow();
 void InitContext(node::NodeContext& node);
 /** Return whether node shutdown was requested. */
 bool ShutdownRequested(node::NodeContext& node);
-/** Check the hidden window on windows for signals then call ShutdownRequested. (Particl) */
+/** Check the hidden window on windows for signals then call ShutdownRequested. (Bitvaluta) */
 bool ShutdownRequestedMainThread(node::NodeContext& node);
 
 /** Interrupt threads */

@@ -15,10 +15,10 @@ pkg install autoconf automake boost-libs git gmake libevent libtool pkgconf
 
 See [dependencies.md](dependencies.md) for a complete overview.
 
-### 2. Clone Particl Repo
-Now that `git` and all the required dependencies are installed, let's clone the Particl Core repository to a directory. All build scripts and commands will run from this directory.
+### 2. Clone Bitvaluta Repo
+Now that `git` and all the required dependencies are installed, let's clone the Bitvaluta Core repository to a directory. All build scripts and commands will run from this directory.
 ``` bash
-git clone https://github.com/particl/particl-core.git
+git clone https://github.com/bitvaluta/bitvaluta-core.git
 ```
 
 ### 3. Install Optional Dependencies
@@ -93,7 +93,7 @@ pkg install python3 databases/py-sqlite3
 ```
 ---
 
-## Building Particl Core
+## Building Bitvaluta Core
 
 ### 1. Configuration
 

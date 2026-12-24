@@ -272,7 +272,7 @@ public:
 //     QT_QPA_PLATFORM=cocoa   src/qt/test/test_bitcoin-qt  # macOS
 void TestGUI(interfaces::Node& node, const std::shared_ptr<CWallet>& wallet)
 {
-    return; // Particl TODO: convert to CHDWallet or modify gui code to allow CWallet again
+    return; // Bitvaluta TODO: convert to CHDWallet or modify gui code to allow CWallet again
 
     // Create widgets for sending coins and listing transactions.
     std::unique_ptr<const PlatformStyle> platformStyle(PlatformStyle::instantiate("other"));
@@ -433,7 +433,7 @@ void TestGUIWatchOnly(interfaces::Node& node, TestChain100Setup& test)
     });
     timer.start(500);
 
-    // TODO: Particl, convert qt PSBT
+    // TODO: Bitvaluta, convert qt PSBT
     return;
 
     // Send tx and verify PSBT copied to the clipboard.

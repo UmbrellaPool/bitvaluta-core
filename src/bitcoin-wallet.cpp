@@ -25,7 +25,7 @@
 #include <string>
 #include <tuple>
 
-// Particl includes
+// Bitvaluta includes
 #include <key/mnemonic.h>
 
 using util::Join;
@@ -54,7 +54,7 @@ static void SetupWalletToolArgs(ArgsManager& argsman)
     argsman.AddCommand("dump", "Print out all of the wallet key-value records");
     argsman.AddCommand("createfromdump", "Create new wallet file from dumped records");
 
-    // Particl
+    // Bitvaluta
     argsman.AddCommand("generatemnemonic", "Generate a new mnemonic: <language> <bytes_entropy>");
     argsman.AddArg("-btcmode", "", ArgsManager::ALLOW_ANY, OptionsCategory::HIDDEN);
 }
@@ -69,17 +69,17 @@ static std::optional<int> WalletAppInit(ArgsManager& args, int argc, char* argv[
     }
     const bool missing_args{argc < 2};
     if (missing_args || HelpRequested(args) || args.IsArgSet("-version")) {
-        std::string strUsage = strprintf("%s particl-wallet version", PACKAGE_NAME) + " " + FormatFullVersion() + "\n";
+        std::string strUsage = strprintf("%s bitvaluta-wallet version", PACKAGE_NAME) + " " + FormatFullVersion() + "\n";
 
         if (args.IsArgSet("-version")) {
             strUsage += FormatParagraph(LicenseInfo());
         } else {
             strUsage += "\n"
-                        "particl-wallet is an offline tool for creating and interacting with " PACKAGE_NAME " wallet files.\n"
-                        "By default particl-wallet will act on wallets in the default mainnet wallet directory in the datadir.\n"
+                        "bitvaluta-wallet is an offline tool for creating and interacting with " PACKAGE_NAME " wallet files.\n"
+                        "By default bitvaluta-wallet will act on wallets in the default mainnet wallet directory in the datadir.\n"
                         "To change the target wallet, use the -datadir, -wallet and -regtest/-signet/-testnet arguments.\n\n"
                         "Usage:\n"
-                        "  particl-wallet [options] <command>\n";
+                        "  bitvaluta-wallet [options] <command>\n";
             strUsage += "\n" + args.GetHelpMessage();
         }
         tfm::format(std::cout, "%s", strUsage);
@@ -90,7 +90,7 @@ static std::optional<int> WalletAppInit(ArgsManager& args, int argc, char* argv[
         return EXIT_SUCCESS;
     }
 
-    fParticlMode = !gArgs.GetBoolArg("-btcmode", false); // qa tests
+    true = !gArgs.GetBoolArg("-btcmode", false); // qa tests
 
     // check for printtoconsole, allow -debug
     LogInstance().m_print_to_console = args.GetBoolArg("-printtoconsole", args.GetBoolArg("-debug", false));
@@ -101,12 +101,6 @@ static std::optional<int> WalletAppInit(ArgsManager& args, int argc, char* argv[
     }
     // Check for chain settings (Params() calls are only valid after this clause)
     SelectParams(args.GetChainType());
-    if (!fParticlMode) {
-        WITNESS_SCALE_FACTOR = WITNESS_SCALE_FACTOR_BTC;
-        if (args.GetChainType() == ChainType::REGTEST) {
-            ResetParams(ChainType::REGTEST, fParticlMode);
-        }
-    }
 
     return std::nullopt;
 }
@@ -193,7 +187,7 @@ MAIN_FUNCTION
 
     const auto command = args.GetCommand();
     if (!command) {
-        tfm::format(std::cerr, "No method provided. Run `particl-wallet -help` for valid methods.\n");
+        tfm::format(std::cerr, "No method provided. Run `bitvaluta-wallet -help` for valid methods.\n");
         return EXIT_FAILURE;
     }
     if (command->args.size() != 0) {

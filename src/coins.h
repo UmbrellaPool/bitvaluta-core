@@ -45,10 +45,10 @@ public:
     //! at which height this containing transaction was included in the active block chain
     uint32_t nHeight : 31;
 
-    //! type of output (Particl)
+    //! type of output (Bitvaluta)
     uint8_t nType = OUTPUT_STANDARD;
 
-    //! commitment used for CT outputs (Particl)
+    //! commitment used for CT outputs (Bitvaluta)
     secp256k1_pedersen_commitment commitment;
 
     //! construct a Coin from a CTxOut and height/coinbase information.
@@ -94,7 +94,6 @@ public:
         uint32_t code = nHeight * uint32_t{2} + fCoinBase;
         ::Serialize(s, VARINT(code));
         ::Serialize(s, Using<TxOutCompression>(out));
-        if (!fParticlMode) return;
         ::Serialize(s, nType);
         if (nType == OUTPUT_CT) {
             s.write(AsBytes(Span{(char*)&commitment.data[0], 33}));
@@ -108,7 +107,6 @@ public:
         nHeight = code >> 1;
         fCoinBase = code & 1;
         ::Unserialize(s, Using<TxOutCompression>(out));
-        if (!fParticlMode) return;
         ::Unserialize(s, nType);
         if (nType == OUTPUT_CT) {
             s.read(AsWritableBytes(Span{(char*)&commitment.data[0], 33}));

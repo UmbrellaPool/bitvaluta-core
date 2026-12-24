@@ -180,7 +180,7 @@ static const std::map<std::string, BCLog::LogFlags> LOG_CATEGORIES_BY_STR{
     {"scan", BCLog::SCAN},
     {"txpackages", BCLog::TXPACKAGES},
 
-    // Particl
+    // Bitvaluta
     {"smsg", BCLog::SMSG},
     {"pos", BCLog::POS},
     {"hdwallet", BCLog::HDWALLET},

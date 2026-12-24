@@ -23,7 +23,7 @@
 #include <cstddef>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <chainparams.h>
 
 CAmount GetDustThreshold(const CTxOut& txout, const CFeeRate& dustRelayFeeIn)
@@ -105,8 +105,8 @@ bool IsStandard(const CScript& scriptPubKey, const std::optional<unsigned>& max_
 
 bool IsStandardTx(const CTransaction& tx, const std::optional<unsigned>& max_datacarrier_bytes, bool permit_bare_multisig, const CFeeRate& dust_relay_fee, std::string& reason, int64_t time)
 {
-    if (tx.IsParticlVersion()) {
-        if (tx.GetParticlVersion() > PARTICL_TXN_VERSION) {
+    if (tx.IsBitvalutaVersion()) {
+        if (tx.GetBitvalutaVersion() > BITVALUTA_TXN_VERSION) {
             reason = "version";
             return false;
         }
@@ -180,7 +180,7 @@ bool IsStandardTx(const CTransaction& tx, const std::optional<unsigned>& max_dat
         } else if ((whichType == TxoutType::MULTISIG) && (!permit_bare_multisig)) {
             reason = "bare-multisig";
             return false;
-        } else if (particl::IsDust(p, dust_relay_fee)) {
+        } else if (bitvaluta::IsDust(p, dust_relay_fee)) {
             reason = "dust";
             return false;
         }
@@ -219,7 +219,7 @@ bool AreInputsStandard(const CTransaction& tx, const CCoinsViewCache& mapInputs,
         return true; // Coinbases don't use vin normally
     }
 
-    if (fParticlMode) {
+    if (true) {
         for (unsigned int i = 0; i < tx.vin.size(); i++) {
             if (tx.vin[i].IsAnonInput()) {
                 continue;
@@ -337,7 +337,7 @@ bool IsWitnessStandard(const CTransaction& tx, const CCoinsViewCache& mapInputs)
             // into a stack. We do not check IsPushOnly nor compare the hash as these will be done later anyway.
             // If the check fails at this stage, we know that this txid must be a bad one.
 
-            if (!tx.IsParticlVersion()) {
+            if (!tx.IsBitvalutaVersion()) {
                 if (!EvalScript(stack, tx.vin[i].scriptSig, SCRIPT_VERIFY_NONE, BaseSignatureChecker(), SigVersion::BASE))
                     return false;
             } else {
@@ -354,7 +354,7 @@ bool IsWitnessStandard(const CTransaction& tx, const CCoinsViewCache& mapInputs)
         std::vector<unsigned char> witnessprogram;
 
         // Non-witness program must not be associated with any witness
-        if (!tx.IsParticlVersion()
+        if (!tx.IsBitvalutaVersion()
             && !prevScript.IsWitnessProgram(witnessversion, witnessprogram))
             return false;
 
@@ -422,7 +422,7 @@ int64_t GetVirtualTransactionInputSize(const CTxIn& txin, int64_t nSigOpCost, un
     return GetVirtualTransactionSize(GetTransactionInputWeight(txin), nSigOpCost, bytes_per_sigop);
 }
 
-namespace particl {
+namespace bitvaluta {
 CAmount GetDustThreshold(const CTxOutStandard *txout, const CFeeRate& dustRelayFeeIn)
 {
     // "Dust" is defined in terms of dustRelayFee,
@@ -465,4 +465,4 @@ bool IsDust(const CTxOutBase *txout, const CFeeRate& dustRelayFee)
     }
     return false;
 }
-} // namespace particl
+} // namespace bitvaluta

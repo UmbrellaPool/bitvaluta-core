@@ -99,7 +99,6 @@ struct Params {
      * This prevents us from warning about the CSV and segwit activations. */
     int MinBIP9WarningHeight;
 
-    bool m_particl_mode = true;
     /** Time at which OP_ISCOINSTAKE becomes active */
     int64_t OpIsCoinstakeTime = 0x7FFFFFFFFFFFFFFF;
     bool fAllowOpIsCoinstakeWithP2PKH = false;
@@ -130,7 +129,7 @@ struct Params {
     int m_frozen_blinded_height = 0;
     /** Maximum value of tainted blinded output that can be spent without being whitelisted */
     int64_t m_max_tainted_value_out = 200LL * 100000000LL /* COIN */;
-    /** Time taproot activates on Particl chain */
+    /** Time taproot activates on Bitvaluta chain */
     uint32_t m_taproot_time = 0xffffffff;
 
     /** Avoid circular dependency */
@@ -172,7 +171,7 @@ struct Params {
     /** By default assume that the signatures in ancestors of this block are valid */
     uint256 defaultAssumeValid;
 
-    /** Minimum depth a Particl Anon output is spendable at */
+    /** Minimum depth a Bitvaluta Anon output is spendable at */
     int nMinRCTOutputDepth = 12;
 
     /**

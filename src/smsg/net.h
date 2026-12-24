@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_SMSG_NET_H
-#define PARTICL_SMSG_NET_H
+#ifndef BITVALUTA_SMSG_NET_H
+#define BITVALUTA_SMSG_NET_H
 
 #include <sync.h>
 #include <threadsafety.h>
@@ -97,4 +97,4 @@ public:
     }
 };
 
-#endif // PARTICL_SMSG_NET_H
+#endif // BITVALUTA_SMSG_NET_H

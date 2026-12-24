@@ -324,7 +324,7 @@ void OptionsDialog::setMapper()
     mapper->addMapping(ui->unit, OptionsModel::DisplayUnit);
     mapper->addMapping(ui->thirdPartyTxUrls, OptionsModel::ThirdPartyTxUrls);
 
-    // Particl
+    // Bitvaluta
     mapper->addMapping(ui->reserveBalanceAmount, OptionsModel::ReserveBalance);
 }
 

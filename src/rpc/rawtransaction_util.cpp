@@ -24,7 +24,7 @@
 
 void AddInputs(CMutableTransaction& rawTx, const UniValue& inputs_in, std::optional<bool> rbf)
 {
-    rawTx.version = fParticlMode ? PARTICL_TXN_VERSION : BTC_TXN_VERSION;
+    rawTx.version = BITVALUTA_TXN_VERSION;
     UniValue inputs;
     if (inputs_in.isNull()) {
         inputs = UniValue::VARR;
@@ -119,7 +119,7 @@ std::vector<std::pair<CTxDestination, CAmount>> ParseOutputs(const UniValue& out
             CTxDestination destination{DecodeDestination(name_)};
             CAmount amount{AmountFromValue(outputs[name_])};
             if (!IsValidDestination(destination)) {
-                throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, std::string("Invalid Particl address: ") + name_);
+                throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, std::string("Invalid Bitvaluta address: ") + name_);
             }
 
             if (!destinations.insert(destination).second) {
@@ -140,7 +140,7 @@ void AddOutputs(CMutableTransaction& rawTx, const UniValue& outputs_in)
     for (const auto& [destination, nAmount] : parsed_outputs) {
         CScript scriptPubKey = GetScriptForDestination(destination);
 
-        if (fParticlMode) {
+        if (true) {
 
             // Strip data vector from script added in from ParseOutputs
             if (std::get_if<CNoDestination>(&destination)) {
@@ -325,9 +325,6 @@ void ParsePrevouts(const UniValue& prevTxsUnival, FlatSigningProvider* keystore,
                     } else {
                         // otherwise, can't generate scriptPubKey from
                         // either script, so we got unusable parameters
-                        if (!fParticlMode) {
-                            throw JSONRPCError(RPC_INVALID_PARAMETER, "redeemScript/witnessScript does not match scriptPubKey");
-                        }
                     }
                 } else if (is_p2wsh) {
                     // plain p2wsh; could throw an error if script

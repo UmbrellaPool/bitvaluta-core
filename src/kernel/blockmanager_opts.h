@@ -25,7 +25,7 @@ struct BlockManagerOpts {
     const fs::path blocks_dir;
     Notifications& notifications;
 
-    // Particl
+    // Bitvaluta
     bool checkpeerheight{true};
     bool smsgscanincoming{false};
     bool addressindex{false};

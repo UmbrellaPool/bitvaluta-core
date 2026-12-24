@@ -43,8 +43,8 @@ alias = Alias.from_bytes(icvp['backgroundImageAlias'])
 alias.volume.name = package_name_ns
 alias.volume.posix_path = '/Volumes/' + package_name_ns
 alias.volume.disk_image_alias.target.filename = package_name_ns + '.temp.dmg'
-alias.volume.disk_image_alias.target.carbon_path = 'Macintosh HD:Users:\x00particluser:\x00Documents:\x00particl:\x00particl:\x00' + package_name_ns + '.temp.dmg'
-alias.volume.disk_image_alias.target.posix_path = 'Users/particluser/Documents/particl/particl/' + package_name_ns + '.temp.dmg'
+alias.volume.disk_image_alias.target.carbon_path = 'Macintosh HD:Users:\x00bitvalutauser:\x00Documents:\x00bitvaluta:\x00bitvaluta:\x00' + package_name_ns + '.temp.dmg'
+alias.volume.disk_image_alias.target.posix_path = 'Users/bitvalutauser/Documents/bitvaluta/bitvaluta/' + package_name_ns + '.temp.dmg'
 alias.target.carbon_path = package_name_ns + ':.background:\x00background.tiff'
 icvp['backgroundImageAlias'] = alias.to_bytes()
 ds['.']['icvp'] = icvp
@@ -52,7 +52,7 @@ ds['.']['icvp'] = icvp
 ds['.']['vSrn'] = ('long', 1)
 
 ds['Applications']['Iloc'] = (370, 156)
-ds['Particl-Qt.app']['Iloc'] = (128, 156)
+ds['Bitvaluta-Qt.app']['Iloc'] = (128, 156)
 
 ds.flush()
 ds.close()

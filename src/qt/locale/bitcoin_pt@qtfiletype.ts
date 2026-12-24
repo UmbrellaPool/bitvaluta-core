@@ -54,11 +54,11 @@
         </translation>
     </message>
     <message numerus="yes">
-        <source>%n active connection(s) to Particl network.</source>
+        <source>%n active connection(s) to Bitvaluta network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n conexão ativa na rede Particl.</numerusform>
-            <numerusform>%n conexões ativas na rede Particl.</numerusform>
+            <numerusform>%n conexão ativa na rede Bitvaluta.</numerusform>
+            <numerusform>%n conexões ativas na rede Bitvaluta.</numerusform>
         </translation>
     </message>
     </context>

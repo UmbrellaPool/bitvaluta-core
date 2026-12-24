@@ -18,7 +18,7 @@ struct CacheSizes {
     int64_t tx_index;
     int64_t filter_index;
 
-    // Particl
+    // Bitvaluta
     bool compression;
     int max_open_files;
 };

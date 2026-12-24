@@ -396,7 +396,7 @@ static RPCHelpMan getdevicexpub()
                     {"accountpath", RPCArg::Type::STR, RPCArg::Default{GetDefaultAccountPath()}, "Account path, set to empty string to ignore."},
                 },
                 RPCResult{
-                    RPCResult::Type::STR, "address", "The particl extended public key"
+                    RPCResult::Type::STR, "address", "The bitvaluta extended public key"
                 },
                 RPCExamples{
             HelpExampleCli("getdevicexpub", "\"0\"") +
@@ -431,7 +431,7 @@ static RPCHelpMan devicesignmessage()
             "                           The full path is \"accountpath\"/\"path\"."},
                     {"message", RPCArg::Type::STR, RPCArg::Optional::NO, "The message to sign for."},
                     {"accountpath", RPCArg::Type::STR, RPCArg::Default{GetDefaultAccountPath()}, "Account path, set to empty string to ignore."},
-                    {"message_magic", RPCArg::Type::STR, RPCArg::Default{"Particl Signed Message:\\n"}, "The magic string to use."},
+                    {"message_magic", RPCArg::Type::STR, RPCArg::Default{"Bitvaluta Signed Message:\\n"}, "The magic string to use."},
                 },
                 RPCResult{
                     RPCResult::Type::STR, "signature", "The signature of the message encoded in base 64"
@@ -790,7 +790,7 @@ static RPCHelpMan initaccountfromdevice()
 {
     std::shared_ptr<CWallet> const wallet = GetWalletForJSONRPCRequest(request);
     if (!wallet) return NullUniValue;
-    CHDWallet *const pwallet = GetParticlWallet(wallet.get());
+    CHDWallet *const pwallet = GetBitvalutaWallet(wallet.get());
 
     // Make sure the results are valid at least up to the most recent block
     // the user could have gotten from another RPC command prior to now
@@ -931,7 +931,7 @@ static RPCHelpMan initaccountfromdevice()
             sekAccount->SetCounter(1, true);
 
             CExtPubKey epStealthSpend;
-            uint32_t nStealthSpend = WithHardenedBit(particl::CHAIN_NO_STEALTH_SPEND);
+            uint32_t nStealthSpend = WithHardenedBit(bitvaluta::CHAIN_NO_STEALTH_SPEND);
             vPath.push_back(nStealthSpend);
             if (0 != pDevice->GetXPub(vPath, epStealthSpend, sError)) {
                 sea->FreeChains();
@@ -1014,7 +1014,7 @@ static RPCHelpMan initaccountfromdevice()
 static RPCHelpMan devicegetnewstealthaddress()
 {
     return RPCHelpMan{"devicegetnewstealthaddress",
-                "\nReturns a new Particl stealth address for receiving payments." +
+                "\nReturns a new Bitvaluta stealth address for receiving payments." +
                     HELP_REQUIRING_PASSPHRASE,
                 {
                     {"label", RPCArg::Type::STR, RPCArg::Default{""}, "If \"label\" is specified the new address will be added to the address book."},
@@ -1027,7 +1027,7 @@ static RPCHelpMan devicegetnewstealthaddress()
                     {"bech32", RPCArg::Type::BOOL, RPCArg::Default{true}, "Use Bech32 encoding."},
                 },
                 RPCResult{
-                    RPCResult::Type::STR, "address", "The generated particl stealth address"
+                    RPCResult::Type::STR, "address", "The generated bitvaluta stealth address"
                 },
                 RPCExamples{
              HelpExampleCli("devicegetnewstealthaddress", "\"lblTestSxAddrPrefix\" 3 \"0b101\"") +
@@ -1038,7 +1038,7 @@ static RPCHelpMan devicegetnewstealthaddress()
 {
     std::shared_ptr<CWallet> const wallet = GetWalletForJSONRPCRequest(request);
     if (!wallet) return NullUniValue;
-    CHDWallet *const pwallet = GetParticlWallet(wallet.get());
+    CHDWallet *const pwallet = GetBitvalutaWallet(wallet.get());
 
     EnsureWalletIsUnlocked(pwallet);
 
@@ -1232,7 +1232,7 @@ static RPCHelpMan devicesignrawtransactionwithwallet()
 {
     std::shared_ptr<CWallet> const wallet = GetWalletForJSONRPCRequest(request);
     if (!wallet) return NullUniValue;
-    CHDWallet *const pwallet = GetParticlWallet(wallet.get());
+    CHDWallet *const pwallet = GetBitvalutaWallet(wallet.get());
 
     LOCK(pwallet ? &pwallet->cs_wallet : nullptr);
 

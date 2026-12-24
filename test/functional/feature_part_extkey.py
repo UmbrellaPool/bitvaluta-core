@@ -5,10 +5,10 @@
 
 import json
 
-from test_framework.test_particl import ParticlTestFramework, isclose
+from test_framework.test_bitvaluta import BitvalutaTestFramework, isclose
 
 
-class ExtKeyTest(ParticlTestFramework):
+class ExtKeyTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3

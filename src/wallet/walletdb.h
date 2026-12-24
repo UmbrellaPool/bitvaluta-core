@@ -310,7 +310,7 @@ public:
     //! Abort current transaction
     bool TxnAbort();
 
-    // Particl
+    // Bitvaluta
     bool WriteLockedUnspentOutput(const COutPoint &o);
     bool EraseLockedUnspentOutput(const COutPoint &o);
     bool EraseAllByPrefix(std::string sPrefix);

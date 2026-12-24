@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_POS_MINER_H
-#define PARTICL_POS_MINER_H
+#ifndef BITVALUTA_POS_MINER_H
+#define BITVALUTA_POS_MINER_H
 
 #include <util/threadinterrupt.h>
 
@@ -52,4 +52,4 @@ bool ThreadStakeMinerStopped();
 
 void ThreadStakeMiner(size_t nThreadID, std::vector<std::shared_ptr<wallet::CWallet>> &vpwallets, size_t nStart, size_t nEnd, ChainstateManager *chainman);
 
-#endif // PARTICL_POS_MINER_H
+#endif // BITVALUTA_POS_MINER_H

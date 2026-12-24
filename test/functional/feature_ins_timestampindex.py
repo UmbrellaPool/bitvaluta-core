@@ -7,11 +7,11 @@
 # Test timestampindex generation and fetching
 #
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.util import assert_equal
 
 
-class TimestampIndexTest(ParticlTestFramework):
+class TimestampIndexTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 4

@@ -34,7 +34,7 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <insight/addressindex.h>
 #include <insight/spentindex.h>
 #include <insight/timestampindex.h>
@@ -82,7 +82,7 @@ public:
     bool LoadBlockIndexGuts(const Consensus::Params& consensusParams, std::function<CBlockIndex*(const uint256&)> insertBlockIndex, const util::SignalInterrupt& interrupt)
         EXCLUSIVE_LOCKS_REQUIRED(::cs_main);
 
-    // Particl / Insight / Indices
+    // Bitvaluta / Insight / Indices
     bool ReadSpentIndex(const CSpentIndexKey &key, CSpentIndexValue &value);
     bool UpdateSpentIndex(const std::vector<std::pair<CSpentIndexKey, CSpentIndexValue> >&vect);
     bool UpdateAddressUnspentIndex(const std::vector<std::pair<CAddressUnspentKey, CAddressUnspentValue > >&vect);
@@ -101,7 +101,7 @@ public:
     bool WriteBlockBalancesIndex(const uint256 &key, const BlockBalances &value);
     bool ReadBlockBalancesIndex(const uint256 &key, BlockBalances &value);
 
-    // Particl
+    // Bitvaluta
     size_t CountBlockIndex();
 
     bool ReadRCTOutput(int64_t i, CAnonOutput &ao);

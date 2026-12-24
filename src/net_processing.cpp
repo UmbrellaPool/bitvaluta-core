@@ -54,7 +54,7 @@
 #include <typeinfo>
 #include <utility>
 
-// Particl includes
+// Bitvaluta includes
 #include <smsg/smessage.h>
 
 /** Headers download timeout.
@@ -182,7 +182,7 @@ static constexpr size_t MAX_ADDR_PROCESSING_TOKEN_BUCKET{MAX_ADDR_TO_SEND};
 /** The compactblocks version we support. See BIP 152. */
 static constexpr uint64_t CMPCTBLOCKS_VERSION{2};
 
-namespace particl {
+namespace bitvaluta {
 static constexpr size_t MAX_LOOSE_HEADERS = 1000;
 static constexpr int MAX_DUPLICATE_HEADERS = 2000;
 static constexpr int64_t MAX_LOOSE_HEADER_TIME = 120;
@@ -231,7 +231,7 @@ void ClearDOSStates()
     map_dos_state.clear();
 }
 
-} // namespace particl
+} // namespace bitvaluta
 
 // Internal stuff
 namespace {
@@ -1230,7 +1230,7 @@ private:
     void AddAddressKnown(Peer& peer, const CAddress& addr) EXCLUSIVE_LOCKS_REQUIRED(g_msgproc_mutex);
     void PushAddress(Peer& peer, const CAddress& addr) EXCLUSIVE_LOCKS_REQUIRED(g_msgproc_mutex);
 
-    /** Particl */
+    /** Bitvaluta */
     int m_banscore = DISCOURAGEMENT_THRESHOLD;
     void PassOnMisbehaviour(NodeId node_id, int howmuch) EXCLUSIVE_LOCKS_REQUIRED(!m_peer_mutex);
     NodeClock::time_point GetAdjustedTime();
@@ -1915,8 +1915,8 @@ bool PeerManagerImpl::GetNodeStateStats(NodeId nodeid, CNodeStateStats& stats) c
             if (queue.pindex)
                 stats.vHeightInFlight.push_back(queue.pindex->nHeight);
         }
-        auto it = particl::map_dos_state.find(state->m_address);
-        if (it != particl::map_dos_state.end()) {
+        auto it = bitvaluta::map_dos_state.find(state->m_address);
+        if (it != bitvaluta::map_dos_state.end()) {
             stats.nDuplicateCount = it->second.m_duplicate_count;
             stats.nLooseHeadersCount = (int)it->second.m_map_loose_headers.size();
         }
@@ -1986,7 +1986,7 @@ void PeerManagerImpl::Misbehaving(Peer& peer, const std::string& message, int ho
 {
     assert(howmuch > 0);
 
-    if (fParticlMode) {
+    if (true) {
         LOCK(cs_main);
         IncPersistentMisbehaviour(peer.m_id, howmuch);
     }
@@ -2182,17 +2182,17 @@ bool PeerManagerImpl::IncDuplicateHeaders(NodeId node_id) EXCLUSIVE_LOCKS_REQUIR
 
     PeerRef peer = GetPeerRef(node_id);
     if (peer == nullptr) return true;
-    auto it = particl::map_dos_state.find(node_address);
-    if (it != particl::map_dos_state.end()) {
+    auto it = bitvaluta::map_dos_state.find(node_address);
+    if (it != bitvaluta::map_dos_state.end()) {
         ++it->second.m_duplicate_count;
         it->second.m_last_used_time = GetTime();
-        if (it->second.m_duplicate_count < particl::MAX_DUPLICATE_HEADERS) {
+        if (it->second.m_duplicate_count < bitvaluta::MAX_DUPLICATE_HEADERS) {
             return true;
         }
         return false;
     }
-    particl::map_dos_state[node_address].m_duplicate_count = 1;
-    particl::map_dos_state[node_address].m_last_used_time = GetTime();
+    bitvaluta::map_dos_state[node_address].m_duplicate_count = 1;
+    bitvaluta::map_dos_state[node_address].m_last_used_time = GetTime();
     return true;
 }
 
@@ -2215,8 +2215,8 @@ void PeerManagerImpl::IncPersistentMisbehaviour(NodeId node_id, int howmuch)
 
     PeerRef peer = GetPeerRef(node_id);
     if (peer == nullptr) return;
-    auto it = particl::map_dos_state.find(node_address);
-    if (it != particl::map_dos_state.end()) {
+    auto it = bitvaluta::map_dos_state.find(node_address);
+    if (it != bitvaluta::map_dos_state.end()) {
         int peer_misbehavior_score = WITH_LOCK(peer->m_misbehavior_mutex, return peer->m_misbehavior_score);
         if (peer_misbehavior_score < it->second.m_misbehavior) {
             PassOnMisbehaviour(node_id, it->second.m_misbehavior);
@@ -2224,7 +2224,7 @@ void PeerManagerImpl::IncPersistentMisbehaviour(NodeId node_id, int howmuch)
         it->second.m_misbehavior += howmuch;
         return;
     }
-    particl::map_dos_state[node_address].m_misbehavior = howmuch;
+    bitvaluta::map_dos_state[node_address].m_misbehavior = howmuch;
     return;
 }
 
@@ -2238,8 +2238,8 @@ bool PeerManagerImpl::IncPersistentDiscouraged(NodeId node_id)
 
     PeerRef peer = GetPeerRef(node_id);
     if (peer == nullptr) return false;
-    auto it = particl::map_dos_state.find(node_address);
-    if (it != particl::map_dos_state.end()) {
+    auto it = bitvaluta::map_dos_state.find(node_address);
+    if (it != bitvaluta::map_dos_state.end()) {
         it->second.m_discouraged_count += 1;
         if (it->second.m_discouraged_count > 5) {
             WITH_LOCK(peer->m_misbehavior_mutex, peer->m_should_ban = true);
@@ -2250,7 +2250,7 @@ bool PeerManagerImpl::IncPersistentDiscouraged(NodeId node_id)
         LogPrint(BCLog::NET, "peer=%d discouraged count (%d)\n", node_id, it->second.m_discouraged_count);
         return false;
     }
-    particl::map_dos_state[node_address].m_discouraged_count = 1;
+    bitvaluta::map_dos_state[node_address].m_discouraged_count = 1;
     return false;
 }
 
@@ -2258,25 +2258,25 @@ void PeerManagerImpl::CheckUnreceivedHeaders(int64_t now) EXCLUSIVE_LOCKS_REQUIR
 {
     // Removed together: finding the descendants of a header walks the whole block index
     std::set<uint256> expired;
-    for (const auto &entry : particl::map_dos_state) {
+    for (const auto &entry : bitvaluta::map_dos_state) {
         for (const auto &header : entry.second.m_map_loose_headers) {
-            if (header.second.m_time + particl::MAX_LOOSE_HEADER_TIME < now) {
+            if (header.second.m_time + bitvaluta::MAX_LOOSE_HEADER_TIME < now) {
                 expired.insert(header.first);
             }
         }
     }
     std::map<uint256, bool> not_received;
     if (!expired.empty()) {
-        not_received = particl::RemoveUnreceivedHeaders(m_chainman, expired);
+        not_received = bitvaluta::RemoveUnreceivedHeaders(m_chainman, expired);
     }
 
-    auto it = particl::map_dos_state.begin();
-    for (; it != particl::map_dos_state.end();) {
+    auto it = bitvaluta::map_dos_state.begin();
+    for (; it != bitvaluta::map_dos_state.end();) {
         auto &dos_counters = it->second;
         auto it_headers = dos_counters.m_map_loose_headers.begin();
         for (; it_headers != dos_counters.m_map_loose_headers.end();) {
-            const particl::LooseHeader &loose_header = it_headers->second;
-            if (loose_header.m_time + particl::MAX_LOOSE_HEADER_TIME < now) {
+            const bitvaluta::LooseHeader &loose_header = it_headers->second;
+            if (loose_header.m_time + bitvaluta::MAX_LOOSE_HEADER_TIME < now) {
                 const auto it_result = not_received.find(it_headers->first);
                 if (it_result != not_received.end() && it_result->second &&
                     !loose_header.m_block_received) {
@@ -2295,7 +2295,7 @@ void PeerManagerImpl::CheckUnreceivedHeaders(int64_t now) EXCLUSIVE_LOCKS_REQUIR
         }
         // TODO: Options for decrease rate
         if (dos_counters.m_duplicate_count > 0) {
-            if (now - dos_counters.m_last_used_time > particl::MIN_DOS_STATE_TTL) {
+            if (now - dos_counters.m_last_used_time > bitvaluta::MIN_DOS_STATE_TTL) {
                 // Decay faster after some time passes
                 dos_counters.m_duplicate_count -= 20;
                 if (dos_counters.m_duplicate_count < 0) {
@@ -2311,8 +2311,8 @@ void PeerManagerImpl::CheckUnreceivedHeaders(int64_t now) EXCLUSIVE_LOCKS_REQUIR
         if (dos_counters.m_duplicate_count < 1 &&
             dos_counters.m_misbehavior < 1 &&
             dos_counters.m_map_loose_headers.size() == 0 &&
-            now - dos_counters.m_last_used_time > particl::MIN_DOS_STATE_TTL) {
-            particl::map_dos_state.erase(it++);
+            now - dos_counters.m_last_used_time > bitvaluta::MIN_DOS_STATE_TTL) {
+            bitvaluta::map_dos_state.erase(it++);
             continue;
         }
         ++it;
@@ -2334,31 +2334,31 @@ bool PeerManagerImpl::AddNodeHeader(NodeId node_id, const uint256 &hash) EXCLUSI
     if (state == nullptr) {
         return true;
     }
-    auto it = particl::map_dos_state.find(state->m_address);
-    if (it != particl::map_dos_state.end()) {
-        if (it->second.m_map_loose_headers.size() > particl::MAX_LOOSE_HEADERS) {
+    auto it = bitvaluta::map_dos_state.find(state->m_address);
+    if (it != bitvaluta::map_dos_state.end()) {
+        if (it->second.m_map_loose_headers.size() > bitvaluta::MAX_LOOSE_HEADERS) {
             return false;
         }
-        it->second.m_map_loose_headers.emplace(hash, particl::LooseHeader{GetTime(), node_id});
+        it->second.m_map_loose_headers.emplace(hash, bitvaluta::LooseHeader{GetTime(), node_id});
         it->second.m_last_used_time = GetTime();
         return true;
     }
-    particl::map_dos_state[state->m_address].m_map_loose_headers.emplace(hash, particl::LooseHeader{GetTime(), node_id});
-    particl::map_dos_state[state->m_address].m_last_used_time = GetTime();
+    bitvaluta::map_dos_state[state->m_address].m_map_loose_headers.emplace(hash, bitvaluta::LooseHeader{GetTime(), node_id});
+    bitvaluta::map_dos_state[state->m_address].m_last_used_time = GetTime();
     return true;
 }
 
 void PeerManagerImpl::RemoveNodeHeader(const uint256 &hash) EXCLUSIVE_LOCKS_REQUIRED(cs_main)
 {
-    auto it = particl::map_dos_state.begin();
-    for (; it != particl::map_dos_state.end(); ++it) {
+    auto it = bitvaluta::map_dos_state.begin();
+    for (; it != bitvaluta::map_dos_state.end(); ++it) {
         it->second.m_map_loose_headers.erase(hash);
     }
 }
 
 void PeerManagerImpl::SetNodeHeaderBlockReceived(const uint256 &hash, bool received) EXCLUSIVE_LOCKS_REQUIRED(cs_main)
 {
-    for (auto &entry : particl::map_dos_state) {
+    for (auto &entry : bitvaluta::map_dos_state) {
         auto it = entry.second.m_map_loose_headers.find(hash);
         if (it != entry.second.m_map_loose_headers.end()) {
             it->second.m_block_received = received;
@@ -3096,7 +3096,7 @@ void PeerManagerImpl::SendBlockTransactions(CNode& pfrom, Peer& peer, const CBlo
 bool PeerManagerImpl::CheckHeadersPoW(const std::vector<CBlockHeader>& headers, const Consensus::Params& consensusParams, Peer& peer)
 {
     // Do these headers have proof-of-work matching what's claimed?
-    if (!fParticlMode &&
+    if (!true &&
         !HasValidProofOfWork(headers, consensusParams)) {
         Misbehaving(peer, "header with invalid proof of work");
         return false;
@@ -3118,7 +3118,7 @@ arith_uint256 PeerManagerImpl::GetAntiDoSWorkThreshold()
         const CBlockIndex *tip = m_chainman.ActiveChain().Tip();
         // Use a 144 block buffer, so that we'll accept headers that fork from
         // near our tip.
-        int block_buffer = fParticlMode ? 1440 : 144;
+        int block_buffer = 1440;
         near_chaintip_work = tip->nChainWork - std::min<arith_uint256>(block_buffer*GetBlockProof(*tip), tip->nChainWork);
     }
     return std::max(near_chaintip_work, m_chainman.MinimumChainWork());
@@ -3333,7 +3333,7 @@ void PeerManagerImpl::HeadersDirectFetchBlocks(CNode& pfrom, const Peer& peer, c
             if (!(pindexWalk->nStatus & BLOCK_HAVE_DATA) &&
                     !IsBlockRequested(pindexWalk->GetBlockHash()) &&
                     (!DeploymentActiveAt(*pindexWalk, m_chainman, Consensus::DEPLOYMENT_SEGWIT) || CanServeWitnesses(peer)) &&
-                     !(pindexWalk->nFlags & BLOCK_DELAYED)) {  // Particl: Already have block, waiting for previous blocks
+                     !(pindexWalk->nFlags & BLOCK_DELAYED)) {  // Bitvaluta: Already have block, waiting for previous blocks
                 // We don't have this block, and it's not yet in flight.
                 vToFetch.push_back(pindexWalk);
             }
@@ -4221,7 +4221,7 @@ void PeerManagerImpl::ProcessMessage(CNode& pfrom, const std::string& msg_type, 
         peer->m_chain_height = starting_height;
         {
             LOCK(cs_main);
-            particl::UpdateNumBlocksOfPeers(m_chainman, pfrom.GetId(), starting_height);
+            bitvaluta::UpdateNumBlocksOfPeers(m_chainman, pfrom.GetId(), starting_height);
         }
 
         // Only initialize the Peer::TxRelay m_relay_txs data structure if:
@@ -5563,7 +5563,7 @@ void PeerManagerImpl::ProcessMessage(CNode& pfrom, const std::string& msg_type, 
             }
             {
                 LOCK(cs_main);
-                particl::UpdateNumBlocksOfPeers(m_chainman, pfrom.GetId(), nChainHeight);
+                bitvaluta::UpdateNumBlocksOfPeers(m_chainman, pfrom.GetId(), nChainHeight);
             }
 
             // Echo the message back with the nonce. This allows for two useful features:
@@ -5777,7 +5777,7 @@ bool PeerManagerImpl::MaybeDiscourageAndDisconnect(CNode& pnode, Peer& peer)
         peer.m_should_ban = false;
     } // peer.m_misbehavior_mutex
 
-    if (fParticlMode && !banning) {
+    if (true && !banning) {
         LOCK(cs_main);
         if (IncPersistentDiscouraged(peer.m_id)) {
             banning = true;
@@ -6119,7 +6119,7 @@ void PeerManagerImpl::MaybeSendPing(CNode& node_to, Peer& peer, std::chrono::mic
         } while (nonce == 0);
         peer.m_ping_queued = false;
         peer.m_ping_start = now;
-        // Particl ping includes chain height and is always > BIP0031
+        // Bitvaluta ping includes chain height and is always > BIP0031
         int nChainHeight;
         {
             LOCK(cs_main);

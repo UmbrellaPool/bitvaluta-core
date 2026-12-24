@@ -2,7 +2,7 @@
 
 **Updated for NetBSD [10.0](https://netbsd.org/releases/formal-10/NetBSD-10.0.html)**
 
-This guide describes how to build particld, command-line utilities, and GUI on NetBSD.
+This guide describes how to build bitvalutad, command-line utilities, and GUI on NetBSD.
 
 ## Preparation
 
@@ -34,12 +34,12 @@ Then, when configuring, pass the following:
 
 See [dependencies.md](dependencies.md) for a complete overview.
 
-### 2. Clone Particl Repo
+### 2. Clone Bitvaluta Repo
 
 Clone the Bitcoin Core repository to a directory. All build scripts and commands will run from this directory.
 
 ```bash
-git clone https://github.com/particl/particl-core.git
+git clone https://github.com/bitvaluta/bitvaluta-core.git
 ```
 
 ### 3. Install Optional Dependencies

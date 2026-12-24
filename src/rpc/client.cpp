@@ -31,7 +31,6 @@ static const CRPCConvertParam vRPCConvertParams[] =
 {
     { "setmocktime", 0, "timestamp" },
     { "setmocktime", 1, "is_offset" },
-    { "pushtreasuryfundsetting", 0, "setting" },
     { "mockscheduler", 0, "delta_time" },
     { "utxoupdatepsbt", 1, "descriptors" },
     { "generatetoaddress", 0, "nblocks" },
@@ -285,7 +284,7 @@ static const CRPCConvertParam vRPCConvertParams[] =
     { "psbtbumpfee", 1, "outputs"},
     { "psbtbumpfee", 1, "original_change_index"},
 
-    // Particl
+    // Bitvaluta
     { "importstealthaddress", 3, "num_prefix_bits" },
     { "liststealthaddresses", 0, "show_secrets" },
     { "clearwallettransactions", 0, "remove_all" },
@@ -379,7 +378,7 @@ static const CRPCConvertParam vRPCConvertParams[] =
     { "mnemonictoentropy", 0, "parameters" },
     { "mnemonicfromentropy", 0, "parameters" },
 
-    // Particl: SMSG
+    // Bitvaluta: SMSG
     { "smsgsend", 3, "paid_msg" },
     { "smsgsend", 4, "days_retention" },
     { "smsgsend", 5, "testfee" },
@@ -400,7 +399,7 @@ static const CRPCConvertParam vRPCConvertParams[] =
     { "smsgview", 4, "options" },
     { "smsgzmqpush", 0, "options" },
 
-    // Particl: Hardware Device
+    // Bitvaluta: Hardware Device
     { "devicesignrawtransaction", 1, "prevtxs" },
     { "devicesignrawtransaction", 2, "paths" },
     { "devicesignrawtransactionwithwallet", 1, "prevtxs" },
@@ -414,7 +413,7 @@ static const CRPCConvertParam vRPCConvertParams[] =
     { "devicegetnewstealthaddress", 1, "num_prefix_bits" },
     { "devicegetnewstealthaddress", 3, "bech32" },
 
-    // Particl: Insight
+    // Bitvaluta: Insight
     { "getblockhashes", 0 , "high"},
     { "getblockhashes", 1, "low"},
     { "getblockhashes", 2, "options" },

@@ -24,7 +24,7 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <util/thread.h>
 
 

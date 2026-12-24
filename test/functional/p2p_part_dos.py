@@ -5,7 +5,7 @@
 
 import time
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import (
     CBlockHeader,
     CBlock,
@@ -18,7 +18,7 @@ _compactblocks = __import__('p2p_compactblocks')
 TestP2PConn = _compactblocks.TestP2PConn
 
 
-class DoSTest(ParticlTestFramework):
+class DoSTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

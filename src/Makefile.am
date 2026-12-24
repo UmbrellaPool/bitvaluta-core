@@ -28,49 +28,49 @@ BENCHMARKS =
 
 BITCOIN_INCLUDES=-I$(builddir) -I$(srcdir)/$(MINISKETCH_INCLUDE_DIR_INT) -I$(srcdir)/secp256k1/include -I$(srcdir)/$(UNIVALUE_INCLUDE_DIR_INT)
 
-LIBPARTICL_NODE=libparticl_node.a
-LIBPARTICL_COMMON=libparticl_common.a
-LIBPARTICL_CONSENSUS=libparticl_consensus.a
-LIBPARTICL_CLI=libparticl_cli.a
-LIBPARTICL_UTIL=libparticl_util.a
-LIBPARTICL_CRYPTO_BASE=crypto/libparticl_crypto_base.la
-LIBPARTICLQT=qt/libparticlqt.a
+LIBBITVALUTA_NODE=libbitvaluta_node.a
+LIBBITVALUTA_COMMON=libbitvaluta_common.a
+LIBBITVALUTA_CONSENSUS=libbitvaluta_consensus.a
+LIBBITVALUTA_CLI=libbitvaluta_cli.a
+LIBBITVALUTA_UTIL=libbitvaluta_util.a
+LIBBITVALUTA_CRYPTO_BASE=crypto/libbitvaluta_crypto_base.la
+LIBBITVALUTAQT=qt/libbitvalutaqt.a
 LIBSECP256K1=secp256k1/libsecp256k1.la
-LIBPARTICL_SMSG=libparticl_smsg.a
-LIBPARTICL_MNEMONIC=libparticl_mnemonic.a
+LIBBITVALUTA_SMSG=libbitvaluta_smsg.a
+LIBBITVALUTA_MNEMONIC=libbitvaluta_mnemonic.a
 
 if ENABLE_ZMQ
-LIBPARTICL_ZMQ=libparticl_zmq.a
+LIBBITVALUTA_ZMQ=libbitvaluta_zmq.a
 endif
 if BUILD_BITCOIN_KERNEL_LIB
-LIBPARTICLKERNEL=libparticlkernel.la
+LIBBITVALUTAKERNEL=libbitvalutakernel.la
 endif
 if ENABLE_WALLET
-LIBPARTICL_WALLET=libparticl_wallet.a
-LIBPARTICL_WALLET_TOOL=libparticl_wallet_tool.a
+LIBBITVALUTA_WALLET=libbitvaluta_wallet.a
+LIBBITVALUTA_WALLET_TOOL=libbitvaluta_wallet_tool.a
 endif
 if ENABLE_USBDEVICE
-LIBPARTICL_USBDEVICE=libparticl_usbdevice.a
+LIBBITVALUTA_USBDEVICE=libbitvaluta_usbdevice.a
 endif
 
-LIBPARTICL_CRYPTO = $(LIBPARTICL_CRYPTO_BASE)
+LIBBITVALUTA_CRYPTO = $(LIBBITVALUTA_CRYPTO_BASE)
 if ENABLE_SSE41
-LIBPARTICL_CRYPTO_SSE41 = crypto/libparticl_crypto_sse41.la
-LIBPARTICL_CRYPTO += $(LIBPARTICL_CRYPTO_SSE41)
+LIBBITVALUTA_CRYPTO_SSE41 = crypto/libbitvaluta_crypto_sse41.la
+LIBBITVALUTA_CRYPTO += $(LIBBITVALUTA_CRYPTO_SSE41)
 endif
 if ENABLE_AVX2
-LIBPARTICL_CRYPTO_AVX2 = crypto/libparticl_crypto_avx2.la
-LIBPARTICL_CRYPTO += $(LIBPARTICL_CRYPTO_AVX2)
+LIBBITVALUTA_CRYPTO_AVX2 = crypto/libbitvaluta_crypto_avx2.la
+LIBBITVALUTA_CRYPTO += $(LIBBITVALUTA_CRYPTO_AVX2)
 endif
 if ENABLE_X86_SHANI
-LIBPARTICL_CRYPTO_X86_SHANI = crypto/libparticl_crypto_x86_shani.la
-LIBPARTICL_CRYPTO += $(LIBPARTICL_CRYPTO_X86_SHANI)
+LIBBITVALUTA_CRYPTO_X86_SHANI = crypto/libbitvaluta_crypto_x86_shani.la
+LIBBITVALUTA_CRYPTO += $(LIBBITVALUTA_CRYPTO_X86_SHANI)
 endif
 if ENABLE_ARM_SHANI
-LIBPARTICL_CRYPTO_ARM_SHANI = crypto/libparticl_crypto_arm_shani.la
-LIBPARTICL_CRYPTO += $(LIBPARTICL_CRYPTO_ARM_SHANI)
+LIBBITVALUTA_CRYPTO_ARM_SHANI = crypto/libbitvaluta_crypto_arm_shani.la
+LIBBITVALUTA_CRYPTO += $(LIBBITVALUTA_CRYPTO_ARM_SHANI)
 endif
-noinst_LTLIBRARIES += $(LIBPARTICL_CRYPTO)
+noinst_LTLIBRARIES += $(LIBBITVALUTA_CRYPTO)
 
 $(LIBSECP256K1): $(wildcard secp256k1/src/*.h) $(wildcard secp256k1/src/*.c) $(wildcard secp256k1/include/*)
 	$(AM_V_at)$(MAKE) $(AM_MAKEFLAGS) -C $(@D) $(@F)
@@ -78,47 +78,47 @@ $(LIBSECP256K1): $(wildcard secp256k1/src/*.h) $(wildcard secp256k1/src/*.c) $(w
 # Make is not made aware of per-object dependencies to avoid limiting building parallelization
 # But to build the less dependent modules first, we manually select their order here:
 EXTRA_LIBRARIES += \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_NODE) \
-  $(LIBPARTICL_CLI) \
-  $(LIBPARTICL_IPC) \
-  $(LIBPARTICL_WALLET) \
-  $(LIBPARTICL_WALLET_TOOL) \
-  $(LIBPARTICL_USBDEVICE) \
-  $(LIBPARTICL_SMSG) \
-  $(LIBPARTICL_MNEMONIC) \
-  $(LIBPARTICL_ZMQ)
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_NODE) \
+  $(LIBBITVALUTA_CLI) \
+  $(LIBBITVALUTA_IPC) \
+  $(LIBBITVALUTA_WALLET) \
+  $(LIBBITVALUTA_WALLET_TOOL) \
+  $(LIBBITVALUTA_USBDEVICE) \
+  $(LIBBITVALUTA_SMSG) \
+  $(LIBBITVALUTA_MNEMONIC) \
+  $(LIBBITVALUTA_ZMQ)
 
 if BUILD_BITCOIND
-  bin_PROGRAMS += particld
+  bin_PROGRAMS += bitvalutad
 endif
 
 if BUILD_BITCOIN_NODE
-  bin_PROGRAMS += particl-node
+  bin_PROGRAMS += bitvaluta-node
 endif
 
 if BUILD_BITCOIN_CLI
-  bin_PROGRAMS += particl-cli
+  bin_PROGRAMS += bitvaluta-cli
 endif
 
 if BUILD_BITCOIN_TX
-  bin_PROGRAMS += particl-tx
+  bin_PROGRAMS += bitvaluta-tx
 endif
 
 if ENABLE_WALLET
 if BUILD_BITCOIN_WALLET
-  bin_PROGRAMS += particl-wallet
+  bin_PROGRAMS += bitvaluta-wallet
 endif
 endif
 
 if BUILD_BITCOIN_UTIL
-  bin_PROGRAMS += particl-util
+  bin_PROGRAMS += bitvaluta-util
 endif
 
 if BUILD_BITCOIN_CHAINSTATE
-  bin_PROGRAMS += particl-chainstate
+  bin_PROGRAMS += bitvaluta-chainstate
 endif
 
 .PHONY: FORCE check-symbols check-security
@@ -428,12 +428,12 @@ obj/build.h: FORCE
 	@$(MKDIR_P) $(builddir)/obj
 	$(AM_V_GEN) $(top_srcdir)/share/genbuild.sh "$(abs_top_builddir)/src/obj/build.h" \
 	  "$(abs_top_srcdir)"
-libparticl_util_a-clientversion.$(OBJEXT): obj/build.h
+libbitvaluta_util_a-clientversion.$(OBJEXT): obj/build.h
 
 # node #
-libparticl_node_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS) $(BOOST_CPPFLAGS) $(MINIUPNPC_CPPFLAGS) $(NATPMP_CPPFLAGS) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS)
-libparticl_node_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_node_a_SOURCES = \
+libbitvaluta_node_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS) $(BOOST_CPPFLAGS) $(MINIUPNPC_CPPFLAGS) $(NATPMP_CPPFLAGS) $(EVENT_CFLAGS) $(EVENT_PTHREADS_CFLAGS)
+libbitvaluta_node_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_node_a_SOURCES = \
   addrdb.cpp \
   addrman.cpp \
   banman.cpp \
@@ -535,19 +535,19 @@ libparticl_node_a_SOURCES = \
   $(BITCOIN_CORE_H)
 
 if ENABLE_WALLET
-libparticl_node_a_SOURCES += wallet/init.cpp
-libparticl_node_a_CPPFLAGS += $(BDB_CPPFLAGS)
+libbitvaluta_node_a_SOURCES += wallet/init.cpp
+libbitvaluta_node_a_CPPFLAGS += $(BDB_CPPFLAGS)
 endif
 if !ENABLE_WALLET
-libparticl_node_a_SOURCES += dummywallet.cpp
+libbitvaluta_node_a_SOURCES += dummywallet.cpp
 endif
 #
 
 # zmq #
 if ENABLE_ZMQ
-libparticl_zmq_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(ZMQ_CFLAGS)
-libparticl_zmq_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_zmq_a_SOURCES = \
+libbitvaluta_zmq_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(ZMQ_CFLAGS)
+libbitvaluta_zmq_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_zmq_a_SOURCES = \
   zmq/zmqabstractnotifier.cpp \
   zmq/zmqnotificationinterface.cpp \
   zmq/zmqpublishnotifier.cpp \
@@ -558,10 +558,10 @@ endif
 
 # usbdevice #
 if ENABLE_USBDEVICE
-libparticl_usbdevice_a_CPPFLAGS = $(BITCOIN_INCLUDES) $(AM_CPPFLAGS) $(PROTOBUF_CFLAGS)
-libparticl_usbdevice_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_usbdevice_a_CFLAGS = -DHAVE_HIDAPI $(AM_CFLAGS) $(PIE_FLAGS)
-libparticl_usbdevice_a_SOURCES = \
+libbitvaluta_usbdevice_a_CPPFLAGS = $(BITCOIN_INCLUDES) $(AM_CPPFLAGS) $(PROTOBUF_CFLAGS)
+libbitvaluta_usbdevice_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_usbdevice_a_CFLAGS = -DHAVE_HIDAPI $(AM_CFLAGS) $(PIE_FLAGS)
+libbitvaluta_usbdevice_a_SOURCES = \
   usbdevice/usbwrapper.cpp \
   usbdevice/usbwrapper.h \
   usbdevice/ledger/btchipApdu.h \
@@ -581,7 +581,7 @@ libparticl_usbdevice_a_SOURCES = \
   usbdevice/trezordevice.h \
   usbdevice/trezordevice.cpp \
   usbdevice/rpcusbdevice.cpp
-nodist_libparticl_usbdevice_a_SOURCES = \
+nodist_libbitvaluta_usbdevice_a_SOURCES = \
   usbdevice/trezor/messages.pb.h \
   usbdevice/trezor/messages.pb.cc \
   usbdevice/trezor/messages-common.pb.h \
@@ -590,14 +590,14 @@ nodist_libparticl_usbdevice_a_SOURCES = \
   usbdevice/trezor/messages-management.pb.cc \
   usbdevice/trezor/messages-bitcoin.pb.h \
   usbdevice/trezor/messages-bitcoin.pb.cc
-BUILT_SOURCES = $(nodist_libparticl_usbdevice_a_SOURCES)
+BUILT_SOURCES = $(nodist_libbitvaluta_usbdevice_a_SOURCES)
 endif
 #
 
 # wallet #
-libparticl_wallet_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS) $(BDB_CPPFLAGS) $(SQLITE_CFLAGS) $(LEVELDB_CPPFLAGS)
-libparticl_wallet_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_wallet_a_SOURCES = \
+libbitvaluta_wallet_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS) $(BDB_CPPFLAGS) $(SQLITE_CFLAGS) $(LEVELDB_CPPFLAGS)
+libbitvaluta_wallet_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_wallet_a_SOURCES = \
   wallet/rpchdwallet.cpp \
   wallet/hdwallet.cpp \
   wallet/hdwallettypes.cpp \
@@ -637,25 +637,25 @@ libparticl_wallet_a_SOURCES = \
   $(BITCOIN_CORE_H)
 
 if USE_SQLITE
-libparticl_wallet_a_SOURCES += wallet/sqlite.cpp
+libbitvaluta_wallet_a_SOURCES += wallet/sqlite.cpp
 endif
 if USE_BDB
-libparticl_wallet_a_SOURCES += wallet/bdb.cpp wallet/salvage.cpp
+libbitvaluta_wallet_a_SOURCES += wallet/bdb.cpp wallet/salvage.cpp
 endif
 #
 
 # wallet tool #
-libparticl_wallet_tool_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
-libparticl_wallet_tool_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_wallet_tool_a_SOURCES = \
+libbitvaluta_wallet_tool_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+libbitvaluta_wallet_tool_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_wallet_tool_a_SOURCES = \
   wallet/wallettool.cpp \
   $(BITCOIN_CORE_H)
 #
 if USE_SQLITE
-libparticl_wallet_tool_a_CPPFLAGS += $(SQLITE_CFLAGS)
+libbitvaluta_wallet_tool_a_CPPFLAGS += $(SQLITE_CFLAGS)
 endif
 if USE_BDB
-libparticl_wallet_tool_a_CPPFLAGS += $(BDB_CPPFLAGS)
+libbitvaluta_wallet_tool_a_CPPFLAGS += $(BDB_CPPFLAGS)
 endif
 
 # crypto #
@@ -663,16 +663,16 @@ endif
 # crypto_base contains the unspecialized (unoptimized) versions of our
 # crypto functions. Functions that require custom compiler flags and/or
 # runtime opt-in are omitted.
-crypto_libparticl_crypto_base_la_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libbitvaluta_crypto_base_la_CPPFLAGS = $(AM_CPPFLAGS)
 
 # Specify -static in both CXXFLAGS and LDFLAGS so libtool will only build a
 # static version of this library. We don't need a dynamic version, and a dynamic
 # version can't be used on windows anyway because the library doesn't currently
 # export DLL symbols.
-crypto_libparticl_crypto_base_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
-crypto_libparticl_crypto_base_la_LDFLAGS = $(AM_LDFLAGS) -static
+crypto_libbitvaluta_crypto_base_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
+crypto_libbitvaluta_crypto_base_la_LDFLAGS = $(AM_LDFLAGS) -static
 
-crypto_libparticl_crypto_base_la_SOURCES = \
+crypto_libbitvaluta_crypto_base_la_SOURCES = \
   crypto/aes.cpp \
   crypto/aes.h \
   crypto/chacha20.h \
@@ -709,45 +709,45 @@ crypto_libparticl_crypto_base_la_SOURCES = \
 
 # See explanation for -static in crypto_libbitcoin_crypto_base_la's LDFLAGS and
 # CXXFLAGS above
-crypto_libparticl_crypto_sse41_la_LDFLAGS = $(AM_LDFLAGS) -static
-crypto_libparticl_crypto_sse41_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
-crypto_libparticl_crypto_sse41_la_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libparticl_crypto_sse41_la_CXXFLAGS += $(SSE41_CXXFLAGS)
-crypto_libparticl_crypto_sse41_la_CPPFLAGS += -DENABLE_SSE41
-crypto_libparticl_crypto_sse41_la_SOURCES = crypto/sha256_sse41.cpp
+crypto_libbitvaluta_crypto_sse41_la_LDFLAGS = $(AM_LDFLAGS) -static
+crypto_libbitvaluta_crypto_sse41_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
+crypto_libbitvaluta_crypto_sse41_la_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libbitvaluta_crypto_sse41_la_CXXFLAGS += $(SSE41_CXXFLAGS)
+crypto_libbitvaluta_crypto_sse41_la_CPPFLAGS += -DENABLE_SSE41
+crypto_libbitvaluta_crypto_sse41_la_SOURCES = crypto/sha256_sse41.cpp
 
-# See explanation for -static in crypto_libparticl_crypto_base_la's LDFLAGS and
+# See explanation for -static in crypto_libbitvaluta_crypto_base_la's LDFLAGS and
 # CXXFLAGS above
-crypto_libparticl_crypto_avx2_la_LDFLAGS = $(AM_LDFLAGS) -static
-crypto_libparticl_crypto_avx2_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
-crypto_libparticl_crypto_avx2_la_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libparticl_crypto_avx2_la_CXXFLAGS += $(AVX2_CXXFLAGS)
-crypto_libparticl_crypto_avx2_la_CPPFLAGS += -DENABLE_AVX2
-crypto_libparticl_crypto_avx2_la_SOURCES = crypto/sha256_avx2.cpp
+crypto_libbitvaluta_crypto_avx2_la_LDFLAGS = $(AM_LDFLAGS) -static
+crypto_libbitvaluta_crypto_avx2_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
+crypto_libbitvaluta_crypto_avx2_la_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libbitvaluta_crypto_avx2_la_CXXFLAGS += $(AVX2_CXXFLAGS)
+crypto_libbitvaluta_crypto_avx2_la_CPPFLAGS += -DENABLE_AVX2
+crypto_libbitvaluta_crypto_avx2_la_SOURCES = crypto/sha256_avx2.cpp
 
-# See explanation for -static in crypto_libparticl_crypto_base_la's LDFLAGS and
+# See explanation for -static in crypto_libbitvaluta_crypto_base_la's LDFLAGS and
 # CXXFLAGS above
-crypto_libparticl_crypto_x86_shani_la_LDFLAGS = $(AM_LDFLAGS) -static
-crypto_libparticl_crypto_x86_shani_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
-crypto_libparticl_crypto_x86_shani_la_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libparticl_crypto_x86_shani_la_CXXFLAGS += $(X86_SHANI_CXXFLAGS)
-crypto_libparticl_crypto_x86_shani_la_CPPFLAGS += -DENABLE_X86_SHANI
-crypto_libparticl_crypto_x86_shani_la_SOURCES = crypto/sha256_x86_shani.cpp
+crypto_libbitvaluta_crypto_x86_shani_la_LDFLAGS = $(AM_LDFLAGS) -static
+crypto_libbitvaluta_crypto_x86_shani_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
+crypto_libbitvaluta_crypto_x86_shani_la_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libbitvaluta_crypto_x86_shani_la_CXXFLAGS += $(X86_SHANI_CXXFLAGS)
+crypto_libbitvaluta_crypto_x86_shani_la_CPPFLAGS += -DENABLE_X86_SHANI
+crypto_libbitvaluta_crypto_x86_shani_la_SOURCES = crypto/sha256_x86_shani.cpp
 
-# See explanation for -static in crypto_libparticl_crypto_base_la's LDFLAGS and
+# See explanation for -static in crypto_libbitvaluta_crypto_base_la's LDFLAGS and
 # CXXFLAGS above
-crypto_libparticl_crypto_arm_shani_la_LDFLAGS = $(AM_LDFLAGS) -static
-crypto_libparticl_crypto_arm_shani_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
-crypto_libparticl_crypto_arm_shani_la_CPPFLAGS = $(AM_CPPFLAGS)
-crypto_libparticl_crypto_arm_shani_la_CXXFLAGS += $(ARM_SHANI_CXXFLAGS)
-crypto_libparticl_crypto_arm_shani_la_CPPFLAGS += -DENABLE_ARM_SHANI
-crypto_libparticl_crypto_arm_shani_la_SOURCES = crypto/sha256_arm_shani.cpp
+crypto_libbitvaluta_crypto_arm_shani_la_LDFLAGS = $(AM_LDFLAGS) -static
+crypto_libbitvaluta_crypto_arm_shani_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -static
+crypto_libbitvaluta_crypto_arm_shani_la_CPPFLAGS = $(AM_CPPFLAGS)
+crypto_libbitvaluta_crypto_arm_shani_la_CXXFLAGS += $(ARM_SHANI_CXXFLAGS)
+crypto_libbitvaluta_crypto_arm_shani_la_CPPFLAGS += -DENABLE_ARM_SHANI
+crypto_libbitvaluta_crypto_arm_shani_la_SOURCES = crypto/sha256_arm_shani.cpp
 #
 
 # consensus #
-libparticl_consensus_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-libparticl_consensus_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_consensus_a_SOURCES = \
+libbitvaluta_consensus_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+libbitvaluta_consensus_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_consensus_a_SOURCES = \
   arith_uint256.cpp \
   arith_uint256.h \
   consensus/amount.h \
@@ -779,9 +779,9 @@ libparticl_consensus_a_SOURCES = \
 #
 
 # common #
-libparticl_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
-libparticl_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_common_a_SOURCES = \
+libbitvaluta_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+libbitvaluta_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_common_a_SOURCES = \
   addresstype.cpp \
   base58.cpp \
   bech32.cpp \
@@ -840,9 +840,9 @@ libparticl_common_a_SOURCES = \
 #
 
 # util #
-libparticl_util_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-libparticl_util_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_util_a_SOURCES = \
+libbitvaluta_util_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+libbitvaluta_util_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_util_a_SOURCES = \
   support/lockedpool.cpp \
   clientversion.cpp \
   logging.cpp \
@@ -880,10 +880,10 @@ libparticl_util_a_SOURCES = \
 #
 
 # smsg #
-libparticl_smsg_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS)
-libparticl_smsg_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_smsg_a_CFLAGS = $(AM_CFLAGS) $(PIE_FLAGS)
-libparticl_smsg_a_SOURCES = \
+libbitvaluta_smsg_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS)
+libbitvaluta_smsg_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_smsg_a_CFLAGS = $(AM_CFLAGS) $(PIE_FLAGS)
+libbitvaluta_smsg_a_SOURCES = \
   lz4/lz4.h \
   lz4/lz4.c \
   xxhash/xxhash.h \
@@ -899,19 +899,19 @@ libparticl_smsg_a_SOURCES = \
 #
 if ENABLE_WALLET
 if USE_SQLITE
-libparticl_smsg_a_CPPFLAGS += $(SQLITE_CFLAGS)
+libbitvaluta_smsg_a_CPPFLAGS += $(SQLITE_CFLAGS)
 endif
 if USE_BDB
-libparticl_smsg_a_CPPFLAGS += $(BDB_CPPFLAGS)
+libbitvaluta_smsg_a_CPPFLAGS += $(BDB_CPPFLAGS)
 endif
 endif
 
 
 # mnemonic #
-libparticl_mnemonic_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-libparticl_mnemonic_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_mnemonic_a_CFLAGS = $(AM_CFLAGS) $(PIE_FLAGS)
-libparticl_mnemonic_a_SOURCES = \
+libbitvaluta_mnemonic_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+libbitvaluta_mnemonic_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_mnemonic_a_CFLAGS = $(AM_CFLAGS) $(PIE_FLAGS)
+libbitvaluta_mnemonic_a_SOURCES = \
   unilib/uninorms.h \
   unilib/utf8.h \
   unilib/uninorms.cpp \
@@ -931,96 +931,96 @@ libparticl_mnemonic_a_SOURCES = \
 #
 
 # cli #
-libparticl_cli_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-libparticl_cli_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-libparticl_cli_a_SOURCES = \
+libbitvaluta_cli_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+libbitvaluta_cli_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+libbitvaluta_cli_a_SOURCES = \
   compat/stdin.h \
   compat/stdin.cpp \
   rpc/client.cpp \
   $(BITCOIN_CORE_H)
 
 
-nodist_libparticl_util_a_SOURCES = $(srcdir)/obj/build.h
+nodist_libbitvaluta_util_a_SOURCES = $(srcdir)/obj/build.h
 #
 
 # bitcoind & bitcoin-node binaries #
-particl_daemon_sources = bitcoind.cpp
-particl_bin_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-particl_bin_cxxflags = $(AM_CXXFLAGS) $(PIE_FLAGS)
-particl_bin_ldflags = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+bitvaluta_daemon_sources = bitcoind.cpp
+bitvaluta_bin_cppflags = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+bitvaluta_bin_cxxflags = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bitvaluta_bin_ldflags = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-particl_daemon_sources += bitcoind-res.rc
+bitvaluta_daemon_sources += bitcoind-res.rc
 endif
 
-particl_bin_ldadd = \
-  $(LIBPARTICL_WALLET) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
+bitvaluta_bin_ldadd = \
+  $(LIBBITVALUTA_WALLET) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
   $(LIBUNIVALUE) \
-  $(LIBPARTICL_ZMQ) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_CRYPTO) \
+  $(LIBBITVALUTA_ZMQ) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_CRYPTO) \
   $(LIBLEVELDB) \
   $(LIBMEMENV) \
   $(LIBSECP256K1) \
-  $(LIBPARTICL_SMSG) \
-  $(LIBPARTICL_MNEMONIC) \
-  $(LIBPARTICL_USBDEVICE)
+  $(LIBBITVALUTA_SMSG) \
+  $(LIBBITVALUTA_MNEMONIC) \
+  $(LIBBITVALUTA_USBDEVICE)
 
-particl_bin_ldadd += $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS) $(SQLITE_LIBS)
+bitvaluta_bin_ldadd += $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS) $(SQLITE_LIBS)
 if ENABLE_USBDEVICE
-particl_bin_ldadd += $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
+bitvaluta_bin_ldadd += $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
 endif
 
-particld_SOURCES = $(particl_daemon_sources) init/bitcoind.cpp
-particld_CPPFLAGS = $(particl_bin_cppflags)
-particld_CXXFLAGS = $(particl_bin_cxxflags)
-particld_LDFLAGS = $(particl_bin_ldflags)
-particld_LDADD = $(LIBPARTICL_NODE) $(particl_bin_ldadd)
+bitvalutad_SOURCES = $(bitvaluta_daemon_sources) init/bitcoind.cpp
+bitvalutad_CPPFLAGS = $(bitvaluta_bin_cppflags)
+bitvalutad_CXXFLAGS = $(bitvaluta_bin_cxxflags)
+bitvalutad_LDFLAGS = $(bitvaluta_bin_ldflags)
+bitvalutad_LDADD = $(LIBBITVALUTA_NODE) $(bitvaluta_bin_ldadd)
 
-particl_node_SOURCES = $(particl_daemon_sources) init/bitcoin-node.cpp
-particl_node_CPPFLAGS = $(particl_bin_cppflags)
-particl_node_CXXFLAGS = $(particl_bin_cxxflags)
-particl_node_LDFLAGS = $(particl_bin_ldflags)
-particl_node_LDADD = $(LIBPARTICL_NODE) $(particl_bin_ldadd) $(LIBPARTICL_IPC) $(LIBMULTIPROCESS_LIBS)
+bitvaluta_node_SOURCES = $(bitvaluta_daemon_sources) init/bitcoin-node.cpp
+bitvaluta_node_CPPFLAGS = $(bitvaluta_bin_cppflags)
+bitvaluta_node_CXXFLAGS = $(bitvaluta_bin_cxxflags)
+bitvaluta_node_LDFLAGS = $(bitvaluta_bin_ldflags)
+bitvaluta_node_LDADD = $(LIBBITVALUTA_NODE) $(bitvaluta_bin_ldadd) $(LIBBITVALUTA_IPC) $(LIBMULTIPROCESS_LIBS)
 
 # bitcoin-cli binary #
-particl_cli_SOURCES = bitcoin-cli.cpp
-particl_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
-particl_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-particl_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+bitvaluta_cli_SOURCES = bitcoin-cli.cpp
+bitvaluta_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
+bitvaluta_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bitvaluta_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-particl_cli_SOURCES += bitcoin-cli-res.rc
+bitvaluta_cli_SOURCES += bitcoin-cli-res.rc
 endif
 
-particl_cli_LDADD = \
-  $(LIBPARTICL_CLI) \
+bitvaluta_cli_LDADD = \
+  $(LIBBITVALUTA_CLI) \
   $(LIBUNIVALUE) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_CRYPTO)
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_CRYPTO)
 
-particl_cli_LDADD += $(EVENT_LIBS)
+bitvaluta_cli_LDADD += $(EVENT_LIBS)
 #
 
 # bitcoin-tx binary #
-particl_tx_SOURCES = bitcoin-tx.cpp
-particl_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-particl_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-particl_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+bitvaluta_tx_SOURCES = bitcoin-tx.cpp
+bitvaluta_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+bitvaluta_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bitvaluta_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-particl_tx_SOURCES += bitcoin-tx-res.rc
+bitvaluta_tx_SOURCES += bitcoin-tx-res.rc
 endif
 
-particl_tx_LDADD = \
+bitvaluta_tx_LDADD = \
   $(LIBUNIVALUE) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_CRYPTO) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_CRYPTO) \
   $(LIBSECP256K1) \
   $(LIBLEVELDB) \
   $(LIBLEVELDB_SSE42)
@@ -1028,69 +1028,69 @@ particl_tx_LDADD = \
 #
 
 # bitcoin-wallet binary #
-particl_wallet_SOURCES = bitcoin-wallet.cpp
-particl_wallet_SOURCES += init/bitcoin-wallet.cpp
-particl_wallet_CPPFLAGS = $(particl_bin_cppflags)
-particl_wallet_CXXFLAGS = $(particl_bin_cxxflags)
-particl_wallet_LDFLAGS = $(particl_bin_ldflags)
-particl_wallet_LDADD = \
-  $(LIBPARTICL_WALLET_TOOL) \
-  $(LIBPARTICL_WALLET) \
-  $(LIBPARTICL_NODE) \
-  $(LIBPARTICL_SMSG) \
-  $(LIBPARTICL_MNEMONIC) \
-  $(LIBPARTICL_USBDEVICE) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_CRYPTO) \
-  $(LIBPARTICL_ZMQ) \
+bitvaluta_wallet_SOURCES = bitcoin-wallet.cpp
+bitvaluta_wallet_SOURCES += init/bitcoin-wallet.cpp
+bitvaluta_wallet_CPPFLAGS = $(bitvaluta_bin_cppflags)
+bitvaluta_wallet_CXXFLAGS = $(bitvaluta_bin_cxxflags)
+bitvaluta_wallet_LDFLAGS = $(bitvaluta_bin_ldflags)
+bitvaluta_wallet_LDADD = \
+  $(LIBBITVALUTA_WALLET_TOOL) \
+  $(LIBBITVALUTA_WALLET) \
+  $(LIBBITVALUTA_NODE) \
+  $(LIBBITVALUTA_SMSG) \
+  $(LIBBITVALUTA_MNEMONIC) \
+  $(LIBBITVALUTA_USBDEVICE) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_CRYPTO) \
+  $(LIBBITVALUTA_ZMQ) \
   $(LIBLEVELDB) \
   $(LIBLEVELDB_SSE42) \
   $(LIBMEMENV) \
   $(LIBSECP256K1) \
   $(LIBUNIVALUE)
-particl_wallet_LDADD += $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(ZMQ_LIBS) $(SQLITE_LIBS)
+bitvaluta_wallet_LDADD += $(BDB_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(ZMQ_LIBS) $(SQLITE_LIBS)
 if ENABLE_USBDEVICE
-particl_wallet_LDADD += $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
+bitvaluta_wallet_LDADD += $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
 endif
 
 if TARGET_WINDOWS
-particl_wallet_SOURCES += bitcoin-wallet-res.rc
+bitvaluta_wallet_SOURCES += bitcoin-wallet-res.rc
 endif
 #
 
 # bitcoin-util binary #
-particl_util_SOURCES = bitcoin-util.cpp
-particl_util_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-particl_util_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-particl_util_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+bitvaluta_util_SOURCES = bitcoin-util.cpp
+bitvaluta_util_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+bitvaluta_util_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bitvaluta_util_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-particl_util_SOURCES += bitcoin-util-res.rc
+bitvaluta_util_SOURCES += bitcoin-util-res.rc
 endif
 
-particl_util_LDADD = \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
+bitvaluta_util_LDADD = \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
   $(LIBUNIVALUE) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_CRYPTO) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_CRYPTO) \
   $(LIBSECP256K1)
 #
 
 # bitcoin-chainstate binary #
-particl_chainstate_SOURCES = bitcoin-chainstate.cpp
-particl_chainstate_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
-particl_chainstate_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bitvaluta_chainstate_SOURCES = bitcoin-chainstate.cpp
+bitvaluta_chainstate_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+bitvaluta_chainstate_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 
-particl_chainstate_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(PTHREAD_FLAGS) $(LIBTOOL_APP_LDFLAGS) -static
-particl_chainstate_LDADD = $(LIBPARTICLKERNEL) \
-  $(LIBPARTICL_SMSG) \
-  $(LIBPARTICL_NODE) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_CRYPTO) \
+bitvaluta_chainstate_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(PTHREAD_FLAGS) $(LIBTOOL_APP_LDFLAGS) -static
+bitvaluta_chainstate_LDADD = $(LIBBITVALUTAKERNEL) \
+  $(LIBBITVALUTA_SMSG) \
+  $(LIBBITVALUTA_NODE) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_CRYPTO) \
   $(LIBUNIVALUE) \
   $(LIBSECP256K1) \
   $(LIBLEVELDB) \
@@ -1099,16 +1099,16 @@ particl_chainstate_LDADD = $(LIBPARTICLKERNEL) \
 
 # libtool is unable to calculate this indirect dependency, presumably because it's a subproject.
 # libsecp256k1 only needs to be linked in when libbitcoinkernel is static.
-#particl_chainstate_LDADD += $(LIBSECP256K1)
+#bitvaluta_chainstate_LDADD += $(LIBSECP256K1)
 #
 
 # bitcoinkernel library #
 if BUILD_BITCOIN_KERNEL_LIB
-lib_LTLIBRARIES += $(LIBPARTICLKERNEL)
+lib_LTLIBRARIES += $(LIBBITVALUTAKERNEL)
 
-libparticlkernel_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined $(RELDFLAGS) $(PTHREAD_FLAGS)
-libparticlkernel_la_LIBADD = $(LIBPARTICL_CRYPTO) $(LIBLEVELDB) $(LIBMEMENV) $(LIBSECP256K1)
-libparticlkernel_la_CPPFLAGS = $(AM_CPPFLAGS) -I$(builddir)/obj -I$(srcdir)/secp256k1/include $(BOOST_CPPFLAGS) $(LEVELDB_CPPFLAGS)
+libbitvalutakernel_la_LDFLAGS = $(AM_LDFLAGS) -no-undefined $(RELDFLAGS) $(PTHREAD_FLAGS)
+libbitvalutakernel_la_LIBADD = $(LIBBITVALUTA_CRYPTO) $(LIBLEVELDB) $(LIBMEMENV) $(LIBSECP256K1)
+libbitvalutakernel_la_CPPFLAGS = $(AM_CPPFLAGS) -I$(builddir)/obj -I$(srcdir)/secp256k1/include $(BOOST_CPPFLAGS) $(LEVELDB_CPPFLAGS)
 
 # libbitcoinkernel requires default symbol visibility, explicitly specify that
 # here so that things still work even when user configures with
@@ -1116,12 +1116,12 @@ libparticlkernel_la_CPPFLAGS = $(AM_CPPFLAGS) -I$(builddir)/obj -I$(srcdir)/secp
 #
 # Note this is a quick hack that will be removed as we incrementally define what
 # to export from the library.
-libparticlkernel_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -fvisibility=default
+libbitvalutakernel_la_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) -fvisibility=default
 
 # TODO: libbitcoinkernel is a work in progress consensus engine library, as more
 #       and more modules are decoupled from the consensus engine, this list will
 #       shrink to only those which are absolutely necessary.
-libparticlkernel_la_SOURCES = \
+libbitvalutakernel_la_SOURCES = \
   kernel/bitcoinkernel.cpp \
   arith_uint256.cpp \
   chain.cpp \
@@ -1212,7 +1212,7 @@ libparticlkernel_la_SOURCES = \
 
 # Required for obj/build.h to be generated first.
 # More details: https://www.gnu.org/software/automake/manual/html_node/Built-Sources-Example.html
-libparticlkernel_la-clientversion.l$(OBJEXT): obj/build.h
+libbitvalutakernel_la-clientversion.l$(OBJEXT): obj/build.h
 endif # BUILD_BITCOIN_KERNEL_LIB
 #
 
@@ -1281,19 +1281,19 @@ if ENABLE_USBDEVICE
 	$(AM_V_GEN) $(PROTOC) --cpp_out=$(@D) --proto_path=$(<D) $<
 endif
 
-libparticl_ipc_mpgen_input = \
+libbitvaluta_ipc_mpgen_input = \
   ipc/capnp/echo.capnp \
   ipc/capnp/init.capnp
-EXTRA_DIST += $(libparticl_ipc_mpgen_input)
+EXTRA_DIST += $(libbitvaluta_ipc_mpgen_input)
 %.capnp:
 
 # Explicitly list dependencies on generated headers as described in
 # https://www.gnu.org/software/automake/manual/html_node/Built-Sources-Example.html#Recording-Dependencies-manually
-ipc/capnp/libparticl_ipc_a-protocol.$(OBJEXT): $(libparticl_ipc_mpgen_input:=.h)
+ipc/capnp/libbitvaluta_ipc_a-protocol.$(OBJEXT): $(libbitvaluta_ipc_mpgen_input:=.h)
 
 if BUILD_MULTIPROCESS
-LIBPARTICL_IPC=libparticl_ipc.a
-libparticl_ipc_a_SOURCES = \
+LIBBITVALUTA_IPC=libbitvaluta_ipc.a
+libbitvaluta_ipc_a_SOURCES = \
   ipc/capnp/common-types.h \
   ipc/capnp/context.h \
   ipc/capnp/init-types.h \
@@ -1305,20 +1305,20 @@ libparticl_ipc_a_SOURCES = \
   ipc/process.cpp \
   ipc/process.h \
   ipc/protocol.h
-libparticl_ipc_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
-libparticl_ipc_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) $(LIBMULTIPROCESS_CFLAGS)
+libbitvaluta_ipc_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS)
+libbitvaluta_ipc_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) $(LIBMULTIPROCESS_CFLAGS)
 
 include $(MPGEN_PREFIX)/include/mpgen.mk
-libparticl_ipc_mpgen_output = \
-  $(libparticl_ipc_mpgen_input:=.c++) \
-  $(libparticl_ipc_mpgen_input:=.h) \
-  $(libparticl_ipc_mpgen_input:=.proxy-client.c++) \
-  $(libparticl_ipc_mpgen_input:=.proxy-server.c++) \
-  $(libparticl_ipc_mpgen_input:=.proxy-types.c++) \
-  $(libparticl_ipc_mpgen_input:=.proxy-types.h) \
-  $(libparticl_ipc_mpgen_input:=.proxy.h)
-nodist_libparticl_ipc_a_SOURCES = $(libparticl_ipc_mpgen_output)
-CLEANFILES += $(libparticl_ipc_mpgen_output)
+libbitvaluta_ipc_mpgen_output = \
+  $(libbitvaluta_ipc_mpgen_input:=.c++) \
+  $(libbitvaluta_ipc_mpgen_input:=.h) \
+  $(libbitvaluta_ipc_mpgen_input:=.proxy-client.c++) \
+  $(libbitvaluta_ipc_mpgen_input:=.proxy-server.c++) \
+  $(libbitvaluta_ipc_mpgen_input:=.proxy-types.c++) \
+  $(libbitvaluta_ipc_mpgen_input:=.proxy-types.h) \
+  $(libbitvaluta_ipc_mpgen_input:=.proxy.h)
+nodist_libbitvaluta_ipc_a_SOURCES = $(libbitvaluta_ipc_mpgen_output)
+CLEANFILES += $(libbitvaluta_ipc_mpgen_output)
 endif
 
 %.raw.h: %.raw

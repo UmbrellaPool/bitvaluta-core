@@ -44,7 +44,7 @@ class WalletMigrationTest(BitcoinTestFramework):
         self.skip_if_no_wallet()
         self.skip_if_no_sqlite()
         self.skip_if_no_bdb()
-        raise SkipTest("Particl: TODO")
+        raise SkipTest("Bitvaluta: TODO")
 
     def assert_is_sqlite(self, wallet_name):
         wallet_file_path = self.nodes[0].wallets_path / wallet_name / self.wallet_data_filename

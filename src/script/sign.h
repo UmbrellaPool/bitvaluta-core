@@ -30,7 +30,7 @@ public:
     virtual ~BaseSignatureCreator() {}
     virtual const BaseSignatureChecker& Checker() const =0;
 
-    virtual bool IsParticlVersion() const { return false; }
+    virtual bool IsBitvalutaVersion() const { return false; }
     virtual bool IsCoinStake() const { return false; }
 
     /** Create a singular (non-script) signature. */
@@ -57,7 +57,7 @@ public:
     bool CreateSig(const SigningProvider& provider, std::vector<unsigned char>& vchSig, const CKeyID& keyid, const CScript& scriptCode, SigVersion sigversion) const override;
     bool CreateSchnorrSig(const SigningProvider& provider, std::vector<unsigned char>& sig, const XOnlyPubKey& pubkey, const uint256* leaf_hash, const uint256* merkle_root, SigVersion sigversion) const override;
 
-    bool IsParticlVersion() const override { return m_txto.IsParticlVersion(); }
+    bool IsBitvalutaVersion() const override { return m_txto.IsBitvalutaVersion(); }
     bool IsCoinStake() const override { return m_txto.IsCoinStake(); }
 };
 
@@ -67,7 +67,7 @@ extern const BaseSignatureChecker& DUMMY_CHECKER;
 extern const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR;
 /** A signature creator that just produces 72-byte empty signatures. */
 extern const BaseSignatureCreator& DUMMY_MAXIMUM_SIGNATURE_CREATOR;
-extern const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR_PARTICL;
+extern const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR_BITVALUTA;
 
 typedef std::pair<CPubKey, std::vector<unsigned char>> SigPair;
 

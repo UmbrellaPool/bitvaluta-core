@@ -45,7 +45,7 @@ bool CheckStake(ChainstateManager &chainman, const CBlock *pblock)
         return false;
     }
 
-    if (!particl::CheckStakeUnique(*pblock, false)) { // Check in SignBlock also
+    if (!bitvaluta::CheckStakeUnique(*pblock, false)) { // Check in SignBlock also
         LogError("%s: %s CheckStakeUnique failed.", __func__, hashBlock.GetHex());
         return false;
     }
@@ -117,7 +117,7 @@ bool ImportOutputs(node::CBlockTemplate *pblocktemplate, int nHeight)
     }
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.SetType(TXN_COINBASE);
     txn.nLockTime = 0;
     txn.vin.push_back(CTxIn()); // null prevout
@@ -210,7 +210,7 @@ void StartThreadStakeMiner(wallet::WalletContext &wallet_context, ChainstateMana
             size_t nEnd = (i == nThreads-1) ? nWallets : nPerThread * (i+1);
             StakeThread *t = new StakeThread();
             vStakeThreads.push_back(t);
-            GetParticlWallet(vpwallets[i].get())->nStakeThread = i;
+            GetBitvalutaWallet(vpwallets[i].get())->nStakeThread = i;
             t->sName = strprintf("miner%d", i);
             t->thread = std::thread(&util::TraceThread, t->sName.c_str(), std::function<void()>(std::bind(&ThreadStakeMiner, i, vpwallets, nStart, nEnd, &chainman)));
         }
@@ -292,7 +292,7 @@ void ThreadStakeMiner(size_t nThreadID, std::vector<std::shared_ptr<wallet::CWal
     LogPrint(BCLog::POS, "Stake thread conditional delay set to %d.\n", stake_thread_cond_delay_ms);
 
     while (!fStopMinerProc) {
-        if (!chainman->m_blockman.m_blockfiles_indexed || chainman->m_blockman.m_importing || particl::fBusyImporting) {
+        if (!chainman->m_blockman.m_blockfiles_indexed || chainman->m_blockman.m_importing || bitvaluta::fBusyImporting) {
             fIsStaking = false;
             LogPrint(BCLog::POS, "%s: Block import/reindex.\n", __func__);
             condWaitFor(nThreadID, 30000);
@@ -305,9 +305,9 @@ void ThreadStakeMiner(size_t nThreadID, std::vector<std::shared_ptr<wallet::CWal
             LOCK(cs_main);
             nBestHeight = chainman->ActiveChain().Height();
             nBestTime = chainman->ActiveChain().Tip()->nTime;
-            num_blocks_of_peers = particl::GetNumBlocksOfPeers();
-            num_nodes = particl::GetNumPeers();
-            peer_heights_credible = particl::PeerHeightsCredible(chainman->ActiveChain().Tip());
+            num_blocks_of_peers = bitvaluta::GetNumBlocksOfPeers();
+            num_nodes = bitvaluta::GetNumPeers();
+            peer_heights_credible = bitvaluta::PeerHeightsCredible(chainman->ActiveChain().Tip());
         }
 
         if (fTryToSync) {
@@ -362,7 +362,7 @@ void ThreadStakeMiner(size_t nThreadID, std::vector<std::shared_ptr<wallet::CWal
         CAmount reserve_balance;
 
         for (size_t i = nStart; i < nEnd; ++i) {
-            auto pwallet = GetParticlWallet(vpwallets[i].get());
+            auto pwallet = GetBitvalutaWallet(vpwallets[i].get());
 
             if (!pwallet->fStakingEnabled) {
                 pwallet->m_is_staking = CHDWallet::NOT_STAKING_DISABLED;

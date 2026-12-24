@@ -384,7 +384,7 @@ QString AddressTableModel::addRow(const QString &type, const QString &label, con
     }
     else if(type == Receive)
     {
-        QString label_escaped = GUIUtil::particl::escapeQString(label);
+        QString label_escaped = GUIUtil::bitvaluta::escapeQString(label);
         // Generate a new address to associate with given label
         QString sCommand;
         switch (addrType) {
@@ -417,7 +417,7 @@ QString AddressTableModel::addRow(const QString &type, const QString &label, con
             return QString();
         }
         return QString::fromStdString(rv.get_str());
-        /* Particl TODO: unlock request
+        /* Bitvaluta TODO: unlock request
         if (auto dest{walletModel->wallet().getNewDestination(address_type, strLabel)}) {
             strAddress = EncodeDestination(*dest);
         } else {

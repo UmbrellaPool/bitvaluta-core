@@ -78,7 +78,7 @@ class TestNode():
         self.index = i
         self.p2p_conn_index = 1
         self.datadir_path = datadir_path
-        self.bitcoinconf = self.datadir_path / "particl.conf"
+        self.bitcoinconf = self.datadir_path / "bitvaluta.conf"
         self.stdout_dir = self.datadir_path / "stdout"
         self.stderr_dir = self.datadir_path / "stderr"
         self.chain = chain
@@ -240,7 +240,7 @@ class TestNode():
         self.process = subprocess.Popen(self.args + extra_args, env=subp_env, stdout=stdout, stderr=stderr, cwd=cwd, **kwargs)
 
         self.running = True
-        self.log.debug("particld started, waiting for RPC to come up")
+        self.log.debug("bitvalutad started, waiting for RPC to come up")
 
         if self.start_perf:
             self._start_perf()
@@ -817,7 +817,7 @@ class TestNode():
         return wait_until_helper_internal(test_function, timeout=timeout, timeout_factor=self.timeout_factor)
 
     def tx(self, args):
-        binary = 'particl-tx'
+        binary = 'bitvaluta-tx'
         p_args = [binary, '-regtest'] + args
 
         self.log.debug("Running bitcoin-tx command: %s" % ' '.join(args))

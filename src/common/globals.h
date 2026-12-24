@@ -5,6 +5,4 @@
 #ifndef BITCOIN_COMMON_GLOBALS_H
 #define BITCOIN_COMMON_GLOBALS_H
 
-extern bool fParticlMode;
-
 #endif // BITCOIN_COMMON_GLOBALS_H

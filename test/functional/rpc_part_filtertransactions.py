@@ -3,11 +3,11 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.authproxy import JSONRPCException
 
 
-class FilterTransactionsTest(ParticlTestFramework):
+class FilterTransactionsTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3
@@ -42,7 +42,7 @@ class FilterTransactionsTest(ParticlTestFramework):
         targetStealth  = nodes[1].getnewstealthaddress('target stealth')
         stakingAddress = nodes[2].getnewaddress('staking')
 
-        # Simple PART transaction
+        # Simple BTV transaction
         nodes[0].sendtoaddress(targetAddress, 10)
         self.stakeBlocks(1)
 
@@ -50,10 +50,10 @@ class FilterTransactionsTest(ParticlTestFramework):
         txids.append(nodes[1].sendtoaddress(selfAddress, 8))
 
 
-        # PART to BLIND
+        # BTV to BLIND
         txids.append(nodes[0].sendtypeto('part', 'blind', [{'address': selfStealth, 'amount': 20, 'narr': 'node0 -> node0 p->b'},]))
 
-        # PART to ANON
+        # BTV to ANON
         txids.append(nodes[0].sendtypeto('part', 'anon', [{'address': targetStealth, 'amount': 20, 'narr': 'node0 -> node1 p->a'},]))
 
         # Several outputs

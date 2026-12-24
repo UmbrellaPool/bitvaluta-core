@@ -77,7 +77,7 @@ class BitcoinTestMetaClass(type):
 
 
 class BitcoinTestFramework(metaclass=BitcoinTestMetaClass):
-    particl_mode = False
+    bitvaluta_mode = False
     """Base class for a bitcoin test script.
 
     Individual bitcoin test scripts should subclass this class and override the set_test_params() and run_test() methods.
@@ -221,7 +221,7 @@ class BitcoinTestFramework(metaclass=BitcoinTestMetaClass):
         elif self.options.descriptors is None:
             # Some wallet is either required or optionally used by the test.
             # Prefer SQLite unless it isn't available
-            if self.is_sqlite_compiled() and not self.particl_mode:
+            if self.is_sqlite_compiled() and not self.bitvaluta_mode:
                 self.options.descriptors = True
             elif self.is_bdb_compiled():
                 self.options.descriptors = False
@@ -237,10 +237,10 @@ class BitcoinTestFramework(metaclass=BitcoinTestMetaClass):
         """Update self.options with the paths of all binaries from environment variables or their default values"""
 
         binaries = {
-            "particld": ("bitcoind", "BITCOIND"),
-            "particl-cli": ("bitcoincli", "BITCOINCLI"),
-            "particl-util": ("bitcoinutil", "BITCOINUTIL"),
-            "particl-wallet": ("bitcoinwallet", "BITCOINWALLET"),
+            "bitvalutad": ("bitcoind", "BITCOIND"),
+            "bitvaluta-cli": ("bitcoincli", "BITCOINCLI"),
+            "bitvaluta-util": ("bitcoinutil", "BITCOINUTIL"),
+            "bitvaluta-wallet": ("bitcoinwallet", "BITCOINWALLET"),
         }
         for binary, [attribute_name, env_variable_name] in binaries.items():
             default_filename = os.path.join(
@@ -512,9 +512,9 @@ class BitcoinTestFramework(metaclass=BitcoinTestMetaClass):
         if versions is None:
             versions = [None] * num_nodes
         if binary is None:
-            binary = [get_bin_from_version(v, 'particld', self.options.bitcoind) for v in versions]
+            binary = [get_bin_from_version(v, 'bitvalutad', self.options.bitcoind) for v in versions]
         if binary_cli is None:
-            binary_cli = [get_bin_from_version(v, 'particl-cli', self.options.bitcoincli) for v in versions]
+            binary_cli = [get_bin_from_version(v, 'bitvaluta-cli', self.options.bitcoincli) for v in versions]
         assert_equal(len(extra_confs), num_nodes)
         assert_equal(len(extra_args), num_nodes)
         assert_equal(len(versions), num_nodes)

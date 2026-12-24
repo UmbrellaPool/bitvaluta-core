@@ -31,14 +31,14 @@ def getIndexAtProperty(arr, name, value):
     return -1
 
 
-class ParticlTestFramework(BitcoinTestFramework):
-    particl_mode = True
+class BitvalutaTestFramework(BitcoinTestFramework):
+    bitvaluta_mode = True
     def start_node(self, i, *args, **kwargs):
         kwargs['btcmode'] = False
         return super().start_node(i, *args, **kwargs)
 
-    def particl_wallet(self, node, *args):
-        binary = self.config["environment"]["BUILDDIR"] + '/src/particl-wallet' + self.config["environment"]["EXEEXT"]
+    def bitvaluta_wallet(self, node, *args):
+        binary = self.config["environment"]["BUILDDIR"] + '/src/bitvaluta-wallet' + self.config["environment"]["EXEEXT"]
         args = ['-datadir={}'.format(node.datadir_path), '-regtest', '-legacy'] + list(args)
         p = subprocess.Popen([binary] + args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
         stdout, stderr = p.communicate()
@@ -46,7 +46,7 @@ class ParticlTestFramework(BitcoinTestFramework):
         return p.poll()
 
     def tx(self, args):
-        binary = 'particl-tx'
+        binary = 'bitvaluta-tx'
         p_args = [binary, '-regtest'] + args
 
         self.log.debug("Running bitcoin-tx command: %s" % ' '.join(args))
@@ -66,7 +66,7 @@ class ParticlTestFramework(BitcoinTestFramework):
             return cli_stdout.rstrip("\n")
 
     def start_nodes(self, extra_args=None, *args, **kwargs):
-        """Start multiple particlds"""
+        """Start multiple bitvalutads"""
         kwargs['btcmode'] = False
         if extra_args is None:
             if hasattr(self, "extra_args"):
@@ -87,7 +87,7 @@ class ParticlTestFramework(BitcoinTestFramework):
                 # Create all specified wallets
                 for a in ea:
                     if a.startswith('-wallet'):
-                        self.particl_wallet(node, a, 'create')
+                        self.bitvaluta_wallet(node, a, 'create')
 
                 node.start(ea, *args, **kwargs)
             for node in self.nodes:

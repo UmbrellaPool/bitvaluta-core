@@ -60,7 +60,7 @@ struct BasicTestingSetup {
     util::SignalInterrupt m_interrupt;
     node::NodeContext m_node; // keep as first member to be destructed last
 
-    explicit BasicTestingSetup(const ChainType chainType = ChainType::MAIN, const std::vector<const char*>& extra_args = {}, bool fParticlModeIn = false);
+    explicit BasicTestingSetup(const ChainType chainType = ChainType::MAIN, const std::vector<const char*>& extra_args = {}, bool trueIn = false);
     ~BasicTestingSetup();
 
     fs::path m_path_root;
@@ -78,7 +78,7 @@ struct ChainTestingSetup : public BasicTestingSetup {
     bool m_coins_db_in_memory{true};
     bool m_block_tree_db_in_memory{true};
 
-    explicit ChainTestingSetup(const ChainType chainType = ChainType::MAIN, const std::vector<const char*>& extra_args = {}, bool fParticlModeIn = false);
+    explicit ChainTestingSetup(const ChainType chainType = ChainType::MAIN, const std::vector<const char*>& extra_args = {}, bool trueIn = false);
     ~ChainTestingSetup();
 
     // Supplies a chainstate, if one is needed
@@ -93,7 +93,7 @@ struct TestingSetup : public ChainTestingSetup {
         const std::vector<const char*>& extra_args = {},
         const bool coins_db_in_memory = true,
         const bool block_tree_db_in_memory = true,
-        const bool fParticlModeIn = false);
+        const bool trueIn = false);
 };
 
 /** Identical to TestingSetup, but chain set to regtest */
@@ -244,8 +244,8 @@ CBlock getBlock13b8a();
 std::ostream& operator<<(std::ostream& os, const uint256& num);
 
 
-struct ParticlBasicTestingSetup : public BasicTestingSetup {
-    ParticlBasicTestingSetup() : BasicTestingSetup(ChainType::MAIN, {}, true) {}
+struct BitvalutaBasicTestingSetup : public BasicTestingSetup {
+    BitvalutaBasicTestingSetup() : BasicTestingSetup(ChainType::MAIN, {}, true) {}
 };
 
 /**

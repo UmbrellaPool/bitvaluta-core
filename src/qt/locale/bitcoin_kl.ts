@@ -143,7 +143,7 @@
         <translation type="unfinished">Ammaruk aningaasivik</translation>
     </message>
     <message numerus="yes">
-        <source>%n active connection(s) to Particl network.</source>
+        <source>%n active connection(s) to Bitvaluta network.</source>
         <extracomment>A substring of the tooltip.</extracomment>
         <translation type="unfinished">
             <numerusform />
@@ -153,7 +153,7 @@
     <message>
         <source>Amount: %1
 </source>
-        <translation type="unfinished">Particl amerlassusaa: %1
+        <translation type="unfinished">Bitvaluta amerlassusaa: %1
 </translation>
     </message>
     </context>

@@ -18,7 +18,7 @@
 
 static void Mlsag(benchmark::Bench& bench)
 {
-    TestingSetup test_setup{ChainType::REGTEST, {}, true, true, /*fParticlMode*/true};
+    TestingSetup test_setup{ChainType::REGTEST, {}, true, true, /*true*/true};
 
     const size_t nInputs = 2;
     const size_t nCols = 4;

@@ -2,18 +2,18 @@
 
 *.exe
 *.pdb
-src/particl
-src/particld
-src/particl-cli
-src/particl-gui
-src/particl-node
-src/particl-tx
-src/particl-util
-src/particl-chainstate
-src/particl-wallet
+src/bitvaluta
+src/bitvalutad
+src/bitvaluta-cli
+src/bitvaluta-gui
+src/bitvaluta-node
+src/bitvaluta-tx
+src/bitvaluta-util
+src/bitvaluta-chainstate
+src/bitvaluta-wallet
 src/test/fuzz/fuzz
-src/test/test_particl
-src/qt/test/test_particl-qt
+src/test/test_bitvaluta
+src/qt/test/test_bitvaluta-qt
 
 # autoreconf
 src/Makefile.in
@@ -57,11 +57,11 @@ src/qt/bitcoin-qt.creator.user
 src/qt/bitcoin-qt.files
 src/qt/bitcoin-qt.includes
 
-src/qt/particl-qt.config
-src/qt/particl-qt.creator
-src/qt/particl-qt.creator.user
-src/qt/particl-qt.files
-src/qt/particl-qt.includes
+src/qt/bitvaluta-qt.config
+src/qt/bitvaluta-qt.creator
+src/qt/bitvaluta-qt.creator.user
+src/qt/bitvaluta-qt.files
+src/qt/bitvaluta-qt.includes
 
 .deps
 .dirstamp
@@ -99,15 +99,15 @@ src/qt/particl-qt.includes
 *.qm
 Makefile
 !depends/Makefile
-src/qt/particl-qt
-Particl-Qt.app
+src/qt/bitvaluta-qt
+Bitvaluta-Qt.app
 
 # Qt Creator
 Makefile.am.user
 
 # Unit-tests
 Makefile.test
-particl-qt_test
+bitvaluta-qt_test
 
 # Resources cpp
 qrc_*.cpp
@@ -123,7 +123,7 @@ releases
 *.gcno
 *.gcda
 /*.info
-test_particl.coverage/
+test_bitvaluta.coverage/
 total.coverage/
 fuzz.coverage/
 coverage_percent.txt
@@ -143,7 +143,7 @@ test/lint/test_runner/target/
 
 /doc/doxygen/
 
-libparticlconsensus.pc
+libbitvalutaconsensus.pc
 contrib/devtools/split-debug.sh
 
 # Output from running db4 installation

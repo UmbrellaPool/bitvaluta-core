@@ -345,10 +345,6 @@ static bool SignTaprootScript(const SigningProvider& provider, const BaseSignatu
         return rv;
     }
 
-    if (!fParticlMode) {
-        return false;
-    }
-
     CScript::const_iterator pc = script.begin();
     CScript::const_iterator pend = script.end();
     opcodetype opcode;
@@ -584,7 +580,7 @@ bool ProduceSignature(const SigningProvider& provider, const BaseSignatureCreato
     bool P2SH = false;
     CScript subscript;
 
-    bool fIsP2SH = creator.IsParticlVersion()
+    bool fIsP2SH = creator.IsBitvalutaVersion()
         ? (whichType == TxoutType::SCRIPTHASH || whichType == TxoutType::SCRIPTHASH256)
         : whichType == TxoutType::SCRIPTHASH;
     if (solved && fIsP2SH)
@@ -646,7 +642,7 @@ bool ProduceSignature(const SigningProvider& provider, const BaseSignatureCreato
         result.emplace_back(subscript.begin(), subscript.end());
     }
 
-    if (creator.IsParticlVersion()) {
+    if (creator.IsBitvalutaVersion()) {
         if (!sigdata.witness) {
             sigdata.scriptWitness.stack = result;
         }
@@ -678,8 +674,8 @@ public:
         return false;
     }
 
-    bool is_particl_tx = false;
-    bool IsParticlVersion() const override { return is_particl_tx; }
+    bool is_bitvaluta_tx = false;
+    bool IsBitvalutaVersion() const override { return is_bitvaluta_tx; }
 };
 
 struct Stacks
@@ -713,7 +709,7 @@ SignatureData DataFromTransaction(const CMutableTransaction& tx, unsigned int nI
     // Get signatures
     MutableTransactionSignatureChecker tx_checker(&tx, nIn, amount, MissingDataBehavior::FAIL);
     SignatureExtractorChecker extractor_checker(data, tx_checker);
-    extractor_checker.is_particl_tx = tx.IsParticlVersion();
+    extractor_checker.is_bitvaluta_tx = tx.IsBitvalutaVersion();
     if (VerifyScript(data.scriptSig, scriptPubKey, &data.scriptWitness, STANDARD_SCRIPT_VERIFY_FLAGS, extractor_checker)) {
         data.complete = true;
         return data;
@@ -731,7 +727,7 @@ SignatureData DataFromTransaction(const CMutableTransaction& tx, unsigned int nI
     SigVersion sigversion = SigVersion::BASE;
     CScript next_script = scriptPubKey;
 
-    if (tx.IsParticlVersion()) {
+    if (tx.IsBitvalutaVersion()) {
         if (script_type == TxoutType::PUBKEY || script_type == TxoutType::PUBKEYHASH || script_type == TxoutType::PUBKEYHASH256) {
             script_type = TxoutType::WITNESS_V0_KEYHASH;
         } else
@@ -859,7 +855,7 @@ bool SignSignature(const SigningProvider &provider, const CTransaction& txFrom, 
     assert(nIn < txTo.vin.size());
     const CTxIn& txin = txTo.vin[nIn];
 
-    if (txTo.IsParticlVersion()) {
+    if (txTo.IsBitvalutaVersion()) {
         assert(txin.prevout.n < txFrom.vpout.size());
         CScript scriptPubKey;
         std::vector<uint8_t> vamount;
@@ -921,20 +917,20 @@ public:
     }
 };
 
-class DummySignatureCheckerParticl : public DummySignatureChecker
+class DummySignatureCheckerBitvaluta : public DummySignatureChecker
 {
-// IsParticlVersion() must return true to skip stack evaluation
+// IsBitvalutaVersion() must return true to skip stack evaluation
 public:
-    DummySignatureCheckerParticl() : DummySignatureChecker() {}
-    bool IsParticlVersion() const override { return true; }
+    DummySignatureCheckerBitvaluta() : DummySignatureChecker() {}
+    bool IsBitvalutaVersion() const override { return true; }
 };
-const DummySignatureCheckerParticl DUMMY_CHECKER_PARTICL;
+const DummySignatureCheckerBitvaluta DUMMY_CHECKER_BITVALUTA;
 
-class DummySignatureCreatorParticl : public DummySignatureCreator {
+class DummySignatureCreatorBitvaluta : public DummySignatureCreator {
 public:
-    DummySignatureCreatorParticl() : DummySignatureCreator(33, 32) {}
-    const BaseSignatureChecker& Checker() const override { return DUMMY_CHECKER_PARTICL; }
-    bool IsParticlVersion() const override { return true; }
+    DummySignatureCreatorBitvaluta() : DummySignatureCreator(33, 32) {}
+    const BaseSignatureChecker& Checker() const override { return DUMMY_CHECKER_BITVALUTA; }
+    bool IsBitvalutaVersion() const override { return true; }
 };
 
 template<typename M, typename K, typename V>
@@ -952,7 +948,7 @@ bool LookupHelper(const M& map, const K& key, V& value)
 
 const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR = DummySignatureCreator(32, 32);
 const BaseSignatureCreator& DUMMY_MAXIMUM_SIGNATURE_CREATOR = DummySignatureCreator(33, 32);
-const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR_PARTICL = DummySignatureCreatorParticl();
+const BaseSignatureCreator& DUMMY_SIGNATURE_CREATOR_BITVALUTA = DummySignatureCreatorBitvaluta();
 
 bool IsSegWitOutput(const SigningProvider& provider, const CScript& script)
 {

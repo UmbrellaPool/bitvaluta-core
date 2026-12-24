@@ -2,8 +2,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_USBDEVICE_LEDGERDEVICE_H
-#define PARTICL_USBDEVICE_LEDGERDEVICE_H
+#ifndef BITVALUTA_USBDEVICE_LEDGERDEVICE_H
+#define BITVALUTA_USBDEVICE_LEDGERDEVICE_H
 
 #include <usbdevice/usbdevice.h>
 
@@ -43,4 +43,4 @@ protected:
 
 } // usb_device
 
-#endif // PARTICL_USBDEVICE_LEDGERDEVICE_H
+#endif // BITVALUTA_USBDEVICE_LEDGERDEVICE_H

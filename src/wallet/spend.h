@@ -78,7 +78,7 @@ struct CoinFilterParams {
     bool include_immature_coinbase{false};
     // By default, skip locked UTXOs
     bool skip_locked{true};
-    // Particl, format for coincontrol
+    // Bitvaluta, format for coincontrol
     bool cc_format{false};
 };
 

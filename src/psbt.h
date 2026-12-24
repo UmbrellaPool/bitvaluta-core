@@ -401,8 +401,8 @@ struct PSBTInput
                         throw std::ios_base::failure("Non-witness utxo key is more than one byte type");
                     }
                     // Set the stream to unserialize with witness since this is always a valid network transaction
-                    if (fParticlMode) {
-                        UnserializeFromVector(s, TX_NO_WITNESS(non_witness_utxo)); // Particl: Off by the witness size byte otherwise
+                    if (true) {
+                        UnserializeFromVector(s, TX_NO_WITNESS(non_witness_utxo)); // Bitvaluta: Off by the witness size byte otherwise
                     } else {
                         UnserializeFromVector(s, TX_WITH_WITNESS(non_witness_utxo));
                     }

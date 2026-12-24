@@ -289,7 +289,7 @@ std::shared_ptr<CWallet> LoadWalletInternal(WalletContext& context, const std::s
         }
 
         // Legacy wallets are being deprecated, warn if the loaded wallet is legacy
-        if (!wallet->IsWalletFlagSet(WALLET_FLAG_DESCRIPTORS) && !wallet->IsParticlWallet()) {
+        if (!wallet->IsWalletFlagSet(WALLET_FLAG_DESCRIPTORS) && !wallet->IsBitvalutaWallet()) {
             warnings.push_back(_("Wallet loaded successfully. The legacy wallet type is being deprecated and support for creating and opening legacy wallets will be removed in the future. Legacy wallets can be migrated to a descriptor wallet with migratewallet."));
         }
 
@@ -300,7 +300,7 @@ std::shared_ptr<CWallet> LoadWalletInternal(WalletContext& context, const std::s
         // Write the wallet setting
         UpdateWalletSetting(*context.chain, name, load_on_start, warnings);
 
-        if (wallet->IsParticlWallet()) {
+        if (wallet->IsBitvalutaWallet()) {
             RestartStakingThreads(context, *context.chain->getChainman());
         }
 
@@ -458,8 +458,8 @@ std::shared_ptr<CWallet> CreateWallet(WalletContext& context, const std::string&
             }
 
             // Set a seed for the wallet
-            if (wallet->IsParticlWallet()) {
-                if (0 != GetParticlWallet(wallet.get())->MakeDefaultAccount()) {
+            if (wallet->IsBitvalutaWallet()) {
+                if (0 != GetBitvalutaWallet(wallet.get())->MakeDefaultAccount()) {
                     error = Untranslated("Error: MakeDefaultAccount failed");
                     return nullptr;
                 }
@@ -491,11 +491,11 @@ std::shared_ptr<CWallet> CreateWallet(WalletContext& context, const std::string&
     UpdateWalletSetting(*context.chain, name, load_on_start, warnings);
 
     // Legacy wallets are being deprecated, warn if a newly created wallet is legacy
-    if (!(wallet_creation_flags & WALLET_FLAG_DESCRIPTORS) && !wallet->IsParticlWallet()) {
+    if (!(wallet_creation_flags & WALLET_FLAG_DESCRIPTORS) && !wallet->IsBitvalutaWallet()) {
         warnings.push_back(_("Wallet created successfully. The legacy wallet type is being deprecated and support for creating and opening legacy wallets will be removed in the future."));
     }
 
-    if (wallet->IsParticlWallet()) {
+    if (wallet->IsBitvalutaWallet()) {
         RestartStakingThreads(context, *context.chain->getChainman());
     }
 
@@ -1743,9 +1743,6 @@ void CWallet::InitWalletFlags(uint64_t flags)
     // We should never be writing unknown non-tolerable wallet flags
     assert(((flags & KNOWN_WALLET_FLAGS) >> 32) == (flags >> 32));
     // This should only be used once, when creating a new wallet - so current flags are expected to be blank
-    if (!fParticlMode) {
-        assert(m_wallet_flags == 0);
-    }
 
     if (!WalletBatch(GetDatabase()).WriteWalletFlags(flags)) {
         throw std::runtime_error(std::string(__func__) + ": writing wallet flags failed");
@@ -1766,8 +1763,8 @@ bool DummySignInput(const SigningProvider& provider, CTxIn &tx_in, const CTxOut 
     // or if this wallet uses an external signer, to ensure a sufficient fee is attained for the requested feerate.
     const bool use_max_sig = coin_control && (coin_control->fAllowWatchOnly || coin_control->IsExternalSelected(tx_in.prevout) || !can_grind_r);
 
-    if (fParticlMode) {
-        if (!ProduceSignature(provider, DUMMY_SIGNATURE_CREATOR_PARTICL, scriptPubKey, sigdata)) {
+    if (true) {
+        if (!ProduceSignature(provider, DUMMY_SIGNATURE_CREATOR_BITVALUTA, scriptPubKey, sigdata)) {
             return false;
         }
     } else
@@ -3114,7 +3111,7 @@ std::shared_ptr<CWallet> CWallet::Create(WalletContext& context, const std::stri
     const auto start{SteadyClock::now()};
     // TODO: Can't use std::make_shared because we need a custom deleter but
     // should be possible to use std::allocate_shared.
-    std::shared_ptr<CWallet> walletInstance(fParticlMode
+    std::shared_ptr<CWallet> walletInstance(true
         ? std::shared_ptr<CWallet>(new CHDWallet(chain, name, std::move(database), warn_no_active_acc), ReleaseWallet)
         : std::shared_ptr<CWallet>(new CWallet(chain, name, std::move(database)), ReleaseWallet));
 
@@ -3183,12 +3180,12 @@ std::shared_ptr<CWallet> CWallet::Create(WalletContext& context, const std::stri
 
         if ((wallet_creation_flags & WALLET_FLAG_EXTERNAL_SIGNER) || !(wallet_creation_flags & (WALLET_FLAG_DISABLE_PRIVATE_KEYS | WALLET_FLAG_BLANK_WALLET))) {
             LOCK(walletInstance->cs_wallet);
-            if (!walletInstance->IsParticlWallet() && walletInstance->IsWalletFlagSet(WALLET_FLAG_DESCRIPTORS)) {
+            if (!walletInstance->IsBitvalutaWallet() && walletInstance->IsWalletFlagSet(WALLET_FLAG_DESCRIPTORS)) {
                 walletInstance->SetupDescriptorScriptPubKeyMans();
                 // SetupDescriptorScriptPubKeyMans already calls SetupGeneration for us so we don't need to call SetupGeneration separately
             } else {
                 // Legacy wallets need SetupGeneration here.
-                if (!walletInstance->IsParticlWallet())
+                if (!walletInstance->IsBitvalutaWallet())
                 for (auto spk_man : walletInstance->GetActiveScriptPubKeyMans()) {
                     if (!spk_man->SetupGeneration()) {
                         error = _("Unable to generate initial keys");
@@ -3593,7 +3590,7 @@ int CWallet::GetTxBlocksToMaturity(const CWalletTx& wtx) const
     int chain_depth = GetTxDepthInMainChain(wtx);
     assert(chain_depth >= 0); // coinbase tx should not be conflicted
 
-    if (IsParticlWallet()) {
+    if (IsBitvalutaWallet()) {
         int last_processed = m_last_block_processed_height;
         if (last_processed < COINBASE_MATURITY * 2) {
             if (const auto* conf = wtx.state<TxStateConfirmed>()) {
@@ -4545,7 +4542,7 @@ util::Result<MigrationResult> MigrateLegacyToDescriptor(const std::string& walle
         return util::Error{Untranslated("Wallet loading failed.") + Untranslated(" ") + error};
     }
 
-    if (local_wallet->IsParticlWallet()) {
+    if (local_wallet->IsBitvalutaWallet()) {
         return util::Error{Untranslated("TODO.") + Untranslated(" ") + error};
     }
 

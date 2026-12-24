@@ -18,7 +18,7 @@
 #include <policy/policy.h>
 
 
-// Particl dependencies
+// Bitvaluta dependencies
 #include <blind.h>
 #include <chainparams.h>
 #include <common/args.h>
@@ -128,7 +128,7 @@ bool SequenceLocks(const CTransaction &tx, int flags, std::vector<int>& prevHeig
 unsigned int GetLegacySigOpCount(const CTransaction& tx)
 {
     unsigned int nSigOps = 0;
-    if (!tx.IsParticlVersion())
+    if (!tx.IsBitvalutaVersion())
     {
         for (const auto& txin : tx.vin)
         {
@@ -213,8 +213,8 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, TxValidationState& state, 
     size_t min_ring_size_count = state.m_consensus_params->m_max_ringsize;
     size_t max_ring_size_count = state.m_consensus_params->m_min_ringsize;
 
-    bool is_particl_tx = tx.IsParticlVersion();
-    if (is_particl_tx && tx.vin.size() < 1) { // early out
+    bool is_bitvaluta_tx = tx.IsBitvalutaVersion();
+    if (is_bitvaluta_tx && tx.vin.size() < 1) { // early out
         return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txn-no-inputs",
                          strprintf("%s: no inputs", __func__));
     }
@@ -304,7 +304,7 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, TxValidationState& state, 
         {
             if (nSpendHeight - coin.nHeight < COINBASE_MATURITY)
             {
-                if (is_particl_tx) {
+                if (is_bitvaluta_tx) {
                     // Scale in the depth restriction to start the chain
                     int nRequiredDepth = std::min(COINBASE_MATURITY, (int)(coin.nHeight / 2));
                     if (nSpendHeight - coin.nHeight < nRequiredDepth) {
@@ -319,7 +319,7 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, TxValidationState& state, 
         }
 
         // Check for negative or overflow input values
-        if (is_particl_tx) {
+        if (is_bitvaluta_tx) {
             if (coin.nType == OUTPUT_STANDARD) {
                 nValueIn += coin.out.nValue;
                 if (!MoneyRange(coin.out.nValue) || !MoneyRange(nValueIn)) {
@@ -374,7 +374,7 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, TxValidationState& state, 
     state.m_has_anon_output = nRingCTOutputs > 0;
 
     txfee = 0;
-    if (is_particl_tx) {
+    if (is_bitvaluta_tx) {
         if (!tx.IsCoinStake()) {
             // Tally transaction fees
             if (nCt > 0 || (nRingCTInputs + nRingCTOutputs) > 0) {
@@ -477,12 +477,12 @@ bool Consensus::CheckTxInputs(const CTransaction& tx, TxValidationState& state, 
     if ((nCt > 0 || nRingCTOutputs > 0) && nRingCTInputs == 0) {
         if (state.m_exploit_fix_1 &&
             nRingCTOutputs > 0 &&
-            !gArgs.GetBoolArg("-acceptanontxn", particl::DEFAULT_ACCEPT_ANON_TX)) {
+            !gArgs.GetBoolArg("-acceptanontxn", bitvaluta::DEFAULT_ACCEPT_ANON_TX)) {
             return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-anon-disabled");
         }
         if (state.m_exploit_fix_1 &&
             nCt > 0 &&
-            !gArgs.GetBoolArg("-acceptblindtxn", particl::DEFAULT_ACCEPT_BLIND_TX)) {
+            !gArgs.GetBoolArg("-acceptblindtxn", bitvaluta::DEFAULT_ACCEPT_BLIND_TX)) {
             return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-blind-disabled");
         }
         if (!state.m_exploit_fix_1 && nCt == 0) {
@@ -687,8 +687,8 @@ bool CheckTransaction(const CTransaction& tx, TxValidationState &state)
     if (::GetSerializeSize(TX_NO_WITNESS(tx)) * WITNESS_SCALE_FACTOR > MAX_BLOCK_WEIGHT)
         return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-oversize");
 
-    if (tx.IsParticlVersion()) {
-        if (state.m_clamp_tx_version && tx.GetParticlVersion() != PARTICL_TXN_VERSION) {
+    if (tx.IsBitvalutaVersion()) {
+        if (state.m_clamp_tx_version && tx.GetBitvalutaVersion() != BITVALUTA_TXN_VERSION) {
             return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txn-version");
         }
         if (tx.vpout.empty()) {
@@ -743,9 +743,6 @@ bool CheckTransaction(const CTransaction& tx, TxValidationState &state)
             return state.Invalid(TxValidationResult::TX_CONSENSUS, "too-many-data-outputs");
         }
     } else {
-        if (state.m_particl_mode) {
-            return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txn-version");
-        }
         if (tx.vout.empty()) {
             return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-vout-empty");
         }

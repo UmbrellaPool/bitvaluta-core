@@ -30,7 +30,7 @@ bool CheckInputScripts(const CTransaction& tx, TxValidationState& state,
                        std::vector<CScriptCheck> *pvChecks, bool fAnonChecks = true) EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 
 
-BOOST_FIXTURE_TEST_SUITE(particlchain_tests, ParticlBasicTestingSetup)
+BOOST_FIXTURE_TEST_SUITE(bitvalutachain_tests, BitvalutaBasicTestingSetup)
 
 BOOST_AUTO_TEST_CASE(oldversion_test)
 {
@@ -60,7 +60,7 @@ BOOST_AUTO_TEST_CASE(signature_test)
     CKeyID id = pk.GetID();
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.nLockTime = 0;
 
     int nBlockHeight = 22;
@@ -75,7 +75,7 @@ BOOST_AUTO_TEST_CASE(signature_test)
     txn.vpout.push_back(out1);
 
     CMutableTransaction txn2;
-    txn2.version = PARTICL_TXN_VERSION;
+    txn2.version = BITVALUTA_TXN_VERSION;
     txn2.vin.push_back(CTxIn(txn.GetHash(), 0));
 
     std::vector<uint8_t> vchAmount(8);
@@ -89,7 +89,7 @@ BOOST_AUTO_TEST_CASE(signature_test)
     BOOST_CHECK(serror == SCRIPT_ERR_OK);
 }
 
-BOOST_AUTO_TEST_CASE(particlchain_test)
+BOOST_AUTO_TEST_CASE(bitvalutachain_test)
 {
     SeedInsecureRand();
     FillableSigningProvider keystore;
@@ -104,11 +104,11 @@ BOOST_AUTO_TEST_CASE(particlchain_test)
     CScript script = CScript() << OP_DUP << OP_HASH160 << ToByteVector(id) << OP_EQUALVERIFY << OP_CHECKSIG;
 
     CBlock blk;
-    blk.nVersion = PARTICL_BLOCK_VERSION;
+    blk.nVersion = BITVALUTA_BLOCK_VERSION;
     blk.nTime = 1487406900;
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.SetType(TXN_COINBASE);
     txn.nLockTime = 0;
     OUTPUT_PTR<CTxOutStandard> out0 = MAKE_OUTPUT<CTxOutStandard>();
@@ -180,8 +180,8 @@ BOOST_AUTO_TEST_CASE(varints)
 BOOST_AUTO_TEST_CASE(mixed_input_types)
 {
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txn.IsParticlVersion());
+    txn.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txn.IsBitvalutaVersion());
 
     CAmount txfee;
     int nSpendHeight = 1;
@@ -189,8 +189,8 @@ BOOST_AUTO_TEST_CASE(mixed_input_types)
     CCoinsViewCache inputs(&viewDummy);
 
     CMutableTransaction txnPrev;
-    txnPrev.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txnPrev.IsParticlVersion());
+    txnPrev.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txnPrev.IsBitvalutaVersion());
 
     CScript scriptPubKey;
     txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, scriptPubKey));
@@ -261,8 +261,8 @@ BOOST_AUTO_TEST_CASE(mixed_output_types)
     CCoinsViewCache inputs(&viewDummy);
 
     CMutableTransaction txnPrev;
-    txnPrev.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txnPrev.IsParticlVersion());
+    txnPrev.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txnPrev.IsBitvalutaVersion());
 
     CScript scriptPubKey;
     txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, scriptPubKey));
@@ -272,8 +272,8 @@ BOOST_AUTO_TEST_CASE(mixed_output_types)
     uint256 prevHash = txnPrev_c.GetHash();
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txn.IsParticlVersion());
+    txn.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txn.IsBitvalutaVersion());
     txn.vin.push_back(CTxIn(Txid::FromUint256(prevHash), 0));
 
     OUTPUT_PTR<CTxOutData> out_fee = MAKE_OUTPUT<CTxOutData>();
@@ -287,7 +287,7 @@ BOOST_AUTO_TEST_CASE(mixed_output_types)
 
     CTransaction tx_c(txn);
     TxValidationState state;
-    state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+    state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
     state.m_clamp_tx_version = true; // Using mainnet chainparams
     gArgs.ForceSetArg("-acceptanontxn", "1"); // TODO: remove
     gArgs.ForceSetArg("-acceptblindtxn", "1"); // TODO: remove
@@ -361,8 +361,8 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     CCoinsViewCache inputs(&viewDummy);
 
     CMutableTransaction txnPrev;
-    txnPrev.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txnPrev.IsParticlVersion());
+    txnPrev.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txnPrev.IsBitvalutaVersion());
 
     CScript scriptPubKey;
     txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, scriptPubKey));
@@ -372,8 +372,8 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     uint256 prevHash = txnPrev_c.GetHash();
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txn.IsParticlVersion());
+    txn.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txn.IsBitvalutaVersion());
     txn.vin.push_back(CTxIn(Txid::FromUint256(prevHash), 0));
 
     CAmount smsg_fee = 20000;
@@ -395,7 +395,7 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     {
         CTransaction tx_c(txn);
         TxValidationState state;
-        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
         BOOST_CHECK(CheckTransaction(tx_c, state));
         BOOST_CHECK(!Consensus::CheckTxInputs(tx_c, state, inputs, nSpendHeight, txfee));
         BOOST_CHECK(state.GetRejectReason() == "bad-txns-fee-smsg");
@@ -405,7 +405,7 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     {
         CTransaction tx_c(txn);
         TxValidationState state;
-        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
         BOOST_CHECK(CheckTransaction(tx_c, state));
         BOOST_CHECK(Consensus::CheckTxInputs(tx_c, state, inputs, nSpendHeight, txfee));
     }
@@ -415,7 +415,7 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     {
         CTransaction tx_c(txn);
         TxValidationState state;
-        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
         BOOST_CHECK(!CheckTransaction(tx_c, state));
         BOOST_CHECK(state.GetRejectReason() == "too-many-data-outputs");
     }
@@ -434,7 +434,7 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     {
         CTransaction tx_c(txn);
         TxValidationState state;
-        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
         BOOST_CHECK(CheckTransaction(tx_c, state));
         BOOST_CHECK(!Consensus::CheckTxInputs(tx_c, state, inputs, nSpendHeight, txfee));
         BOOST_CHECK(state.GetRejectReason() == "bad-txns-fee-smsg");
@@ -445,7 +445,7 @@ BOOST_AUTO_TEST_CASE(smsg_fees)
     {
         CTransaction tx_c(txn);
         TxValidationState state;
-        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), true /* particl_mode */, false /* skip_rangeproof */);
+        state.SetStateInfo(GetTime(), nSpendHeight, Params().GetConsensus(), false /* skip_rangeproof */);
         BOOST_CHECK(CheckTransaction(tx_c, state));
         BOOST_CHECK(Consensus::CheckTxInputs(tx_c, state, inputs, nSpendHeight, txfee));
     }
@@ -529,8 +529,8 @@ BOOST_AUTO_TEST_CASE(taproot)
 
     CScript tr_scriptPubKey = GetScriptForDestination(builder.GetOutput());
     CMutableTransaction txnPrev;
-    txnPrev.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txnPrev.IsParticlVersion());
+    txnPrev.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txnPrev.IsBitvalutaVersion());
 
     txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, tr_scriptPubKey));
     uint256 prevHash = txnPrev.GetHash();
@@ -540,7 +540,7 @@ BOOST_AUTO_TEST_CASE(taproot)
 
     CScript tr_scriptPubKey_out = GetScriptForDestination(builder.GetOutput());
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.vin.push_back(CTxIn(Txid::FromUint256(prevHash), 0));
     txn.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN - txfee, tr_scriptPubKey_out));
 
@@ -613,14 +613,14 @@ BOOST_AUTO_TEST_CASE(taproot)
     // Add the txn/output being spent
     CScript tr_scriptPubKey = GetScriptForDestination(builder.GetOutput());
     CMutableTransaction txnPrev;
-    txnPrev.version = PARTICL_TXN_VERSION;
-    BOOST_CHECK(txnPrev.IsParticlVersion());
+    txnPrev.version = BITVALUTA_TXN_VERSION;
+    BOOST_CHECK(txnPrev.IsBitvalutaVersion());
     txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, tr_scriptPubKey));
     CTransaction txnPrev_c(txnPrev);
     AddCoins(inputs, txnPrev_c, 1);
 
     CMutableTransaction txn;
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.SetType(TXN_COINSTAKE);
     txn.nLockTime = 0;
     txn.vin.push_back(CTxIn(txnPrev.GetHash(), 0));
@@ -683,7 +683,7 @@ BOOST_AUTO_TEST_CASE(taproot)
     BOOST_CHECK(ret_without_taproot);
     }
 
-    txn.version = PARTICL_TXN_VERSION;
+    txn.version = BITVALUTA_TXN_VERSION;
     txn.SetType(TXN_COINSTAKE);
     BOOST_CHECK(txn.IsCoinStake());
     {
@@ -714,14 +714,14 @@ BOOST_AUTO_TEST_CASE(taproot)
         // Add the txn/output being spent
         CScript tr_scriptPubKey = GetScriptForDestination(builder.GetOutput());
         CMutableTransaction txnPrev;
-        txnPrev.version = PARTICL_TXN_VERSION;
-        BOOST_CHECK(txnPrev.IsParticlVersion());
+        txnPrev.version = BITVALUTA_TXN_VERSION;
+        BOOST_CHECK(txnPrev.IsBitvalutaVersion());
         txnPrev.vpout.push_back(MAKE_OUTPUT<CTxOutStandard>(1 * COIN, tr_scriptPubKey));
         CTransaction txnPrev_c(txnPrev);
         AddCoins(inputs, txnPrev_c, 1);
 
         CMutableTransaction txn;
-        txn.version = PARTICL_TXN_VERSION;
+        txn.version = BITVALUTA_TXN_VERSION;
         txn.SetType(TXN_COINSTAKE);
         txn.nLockTime = 0;
         txn.vin.push_back(CTxIn(txnPrev.GetHash(), 0));

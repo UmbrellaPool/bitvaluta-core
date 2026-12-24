@@ -155,7 +155,7 @@ public:
         return *this;
     }
 
-    int GetVersion() const { return 0; } // Particl: Always hash with witness in ::GetOutputsSHA256()
+    int GetVersion() const { return 0; } // Bitvaluta: Always hash with witness in ::GetOutputsSHA256()
 };
 
 /** Reads data from an underlying stream, while hashing the read data. */

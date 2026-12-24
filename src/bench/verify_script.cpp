@@ -11,7 +11,7 @@
 
 #include <array>
 
-// Particl
+// Bitvaluta
 #include <key/extkey.h>
 #include <key/stealth.h>
 

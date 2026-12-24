@@ -103,8 +103,8 @@
 <context>
     <name>Intro</name>
     <message>
-        <source>Particl</source>
-        <translation>Particl</translation>
+        <source>Bitvaluta</source>
+        <translation>Bitvaluta</translation>
     </message>
     <message>
         <source>Error</source>

@@ -2,8 +2,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file license.txt or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_KEY_KEYUTIL_H
-#define PARTICL_KEY_KEYUTIL_H
+#ifndef BITVALUTA_KEY_KEYUTIL_H
+#define BITVALUTA_KEY_KEYUTIL_H
 
 #include <stdint.h>
 #include <vector>
@@ -17,4 +17,4 @@ inline uint32_t WithoutHardenedBit(uint32_t n)  { return (n &= ~((uint32_t)1 << 
 bool VerifyChecksum(const std::vector<uint8_t> &data);
 
 
-#endif // PARTICL_KEY_KEYUTIL_H
+#endif // BITVALUTA_KEY_KEYUTIL_H

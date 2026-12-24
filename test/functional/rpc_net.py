@@ -173,7 +173,7 @@ class NetTest(BitcoinTestFramework):
                 "timeoffset": 0,
                 "transport_protocol_type": "v1" if not self.options.v2transport else "v2",
                 "version": 0,
-                # Particl
+                # Bitvaluta
                 "banscore": 0,
                 "currentheight": -1,
                 "duplicate_count": 0,

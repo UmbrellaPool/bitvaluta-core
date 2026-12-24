@@ -6,14 +6,14 @@
 """Time how long the node takes to remove expired loose headers.
 
 Each removed header costs one walk of the block index, so the cost per entry walked is reported.
-Run with: test_runner.py --particltiming --withstdout
+Run with: test_runner.py --bitvalutatiming --withstdout
 """
 
 import time
 
 from datetime import datetime
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import CBlockHeader, msg_headers
 from test_framework.p2p import P2PInterface
 
@@ -22,7 +22,7 @@ MAX_LOOSE_HEADER_TIME = 120
 REMOVAL_LINE = 'loose headers from'
 
 
-class LooseHeaderTimingTest(ParticlTestFramework):
+class LooseHeaderTimingTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 1

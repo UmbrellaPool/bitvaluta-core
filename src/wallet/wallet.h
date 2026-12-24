@@ -292,9 +292,9 @@ public:
      */
     std::map<std::string, std::string> receive_requests{};
 
-    bool fBech32{false}; // Particl: If address should be encoded in bech32
-    std::vector<uint32_t> vPath; // Particl: Index to m is stored in first entry
-    mutable uint8_t nOwned = 0; // Particl: 0 unknown, 1 yes, 2 no
+    bool fBech32{false}; // Bitvaluta: If address should be encoded in bech32
+    std::vector<uint32_t> vPath; // Bitvaluta: Index to m is stored in first entry
+    mutable uint8_t nOwned = 0; // Bitvaluta: 0 unknown, 1 yes, 2 no
 
     /**
      * Additional address metadata map that can currently hold two types of keys:
@@ -523,7 +523,7 @@ private:
     static NodeClock::time_point GetDefaultNextResend();
 
 public:
-    bool IsParticlWallet() const override { return false; };
+    bool IsBitvalutaWallet() const override { return false; };
     /**
      * Main wallet lock.
      * This lock protects all the fields added by CWallet.
@@ -550,10 +550,6 @@ public:
           m_name(name),
           m_database(std::move(database))
     {
-        if (!fParticlMode) {
-            m_min_fee = CFeeRate(DEFAULT_TRANSACTION_MINFEE_BTC);
-            m_default_max_tx_fee = DEFAULT_TRANSACTION_MAXFEE_BTC;
-        }
     }
 
     virtual ~CWallet()
@@ -689,7 +685,7 @@ public:
     int64_t IncOrderPosNext(WalletBatch *batch = nullptr) EXCLUSIVE_LOCKS_REQUIRED(cs_wallet);
     DBErrors ReorderTransactions();
 
-    //! For ParticlWallet, clear cached balances from wallet called at new block and adding new transaction
+    //! For BitvalutaWallet, clear cached balances from wallet called at new block and adding new transaction
     virtual void ClearCachedBalances() {};
     void MarkDirty();
 
@@ -1173,7 +1169,7 @@ public:
     //! Returns nullopt when no descriptor has the key or if the wallet is locked.
     std::optional<CKey> GetKey(const CKeyID& keyid) const;
 
-    //! Particl
+    //! Bitvaluta
     bool HaveKey(const CKeyID &address) const override { return false; };
     bool GetKey(const CKeyID &address, CKey &keyOut) const override { return false; };
     bool GetPubKey(const CKeyID &address, CPubKey &pkOut) const override { return false; };

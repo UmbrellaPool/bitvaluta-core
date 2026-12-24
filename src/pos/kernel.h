@@ -4,8 +4,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_POS_KERNEL_H
-#define PARTICL_POS_KERNEL_H
+#ifndef BITVALUTA_POS_KERNEL_H
+#define BITVALUTA_POS_KERNEL_H
 
 #include <consensus/amount.h>
 #include <kernel/cs_main.h>
@@ -68,4 +68,4 @@ bool CheckKernel(Chainstate &chain_state, const CBlockIndex *pindexPrev, unsigne
 
 int64_t GetProofOfStakeReward(const CChainParams &chainparams, const CBlockIndex *pindexPrev, int64_t nFees);
 
-#endif // PARTICL_POS_KERNEL_H
+#endif // BITVALUTA_POS_KERNEL_H

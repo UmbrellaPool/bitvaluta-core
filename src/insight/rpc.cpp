@@ -784,8 +784,8 @@ static UniValue blockToDeltasJSON(ChainstateManager& chainman, const CBlock& blo
 
     }
     result.pushKV("deltas", deltas);
-    particl::PushTime(result, "time", block.GetBlockTime());
-    particl::PushTime(result, "mediantime", blockindex->GetMedianTimePast());
+    bitvaluta::PushTime(result, "time", block.GetBlockTime());
+    bitvaluta::PushTime(result, "mediantime", blockindex->GetMedianTimePast());
     result.pushKV("nonce", (uint64_t)block.nNonce);
     result.pushKV("bits", strprintf("%08x", block.nBits));
     result.pushKV("difficulty", GetDifficulty(*blockindex));
@@ -1087,7 +1087,6 @@ static RPCHelpMan getblockreward()
                         {RPCResult::Type::NUM_TIME, "blocktime", "The block time expressed in " _UNIX_EPOCH_TIME},
                         {RPCResult::Type::STR_AMOUNT, "stakereward", "The stake reward portion, newly minted coin"},
                         {RPCResult::Type::STR_AMOUNT, "blockreward", "The block reward, value paid to staker, including fees"},
-                        {RPCResult::Type::STR_AMOUNT, "treasuryreward", /*optional=*/true, "The accumulated treasury reward payout, if any"},
                         {RPCResult::Type::OBJ, "kernelscript", "", {
                             {RPCResult::Type::STR_HEX, "hex", "The script from the kernel output"},
                             {RPCResult::Type::STR, "stakeaddr", /*optional=*/true, "The stake address, if output script is coldstake"},
@@ -1137,17 +1136,10 @@ static RPCHelpMan getblockreward()
         throw JSONRPCError(RPC_MISC_ERROR, "Block not found on disk");
     }
 
-    const particl::TreasuryFundSettings *fundconf = Params().GetTreasuryFundSettings(pblockindex->GetBlockTime());
-    CScript fundScriptPubKey;
-    if (fundconf) {
-        CTxDestination dest = DecodeDestination(fundconf->sTreasuryFundAddresses);
-        fundScriptPubKey = GetScriptForDestination(dest);
-    }
-
     const auto &tx = block.vtx[0];
 
     UniValue outputs(UniValue::VARR);
-    CAmount value_out = 0, value_in = 0, value_treasury = 0;
+    CAmount value_out = 0, value_in = 0;
     for (const auto &txout : tx->vpout) {
         if (!txout->IsStandardOutput()) {
             continue;
@@ -1157,11 +1149,6 @@ static RPCHelpMan getblockreward()
         pushScript(output, "script", txout->GetPScriptPubKey());
         output.pushKV("value", ValueFromAmount(txout->GetValue()));
         outputs.push_back(output);
-
-        if (fundconf && *txout->GetPScriptPubKey() == fundScriptPubKey) {
-            value_treasury += txout->GetValue();
-            continue;
-        }
 
         value_out += txout->GetValue();
     }
@@ -1200,10 +1187,6 @@ static RPCHelpMan getblockreward()
     rv.pushKV("blocktime", pblockindex->GetBlockTime());
     rv.pushKV("stakereward", ValueFromAmount(stake_reward));
     rv.pushKV("blockreward", ValueFromAmount(block_reward));
-
-    if (value_treasury > 0) {
-        rv.pushKV("treasuryreward", ValueFromAmount(value_treasury));
-    }
 
     if (tx->IsCoinStake()) {
         pushScript(rv, "kernelscript", &kernel_script);

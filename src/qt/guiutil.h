@@ -436,9 +436,9 @@ namespace GUIUtil
         return false;
     }
 
-namespace particl {
+namespace bitvaluta {
     QString escapeQString(const QString& si);
-} // namespace particl
+} // namespace bitvaluta
 
 } // namespace GUIUtil
 

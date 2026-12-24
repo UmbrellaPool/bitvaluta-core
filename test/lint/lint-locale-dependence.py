@@ -47,7 +47,7 @@ KNOWN_VIOLATIONS = [
     "src/test/util_tests.cpp:.*strtoll",
     "src/wallet/bdb.cpp:.*DbEnv::strerror",  # False positive
     "src/util/syserror.cpp:.*strerror",      # Outside this function use `SysErrorString`
-    # Particl
+    # Bitvaluta
     "src/util/time.cpp:.*sscanf",
     "src/util/time.cpp:.*mktime",
     "src/util/time.cpp:.*strftime",

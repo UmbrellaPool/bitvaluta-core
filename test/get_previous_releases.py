@@ -100,27 +100,27 @@ SHA256_SUMS = {
     "33930d432593e49d58a9bff4c30078823e9af5d98594d2935862788ce8a20aec": {"tag": "v25.0", "tarball": "bitcoin-25.0-x86_64-linux-gnu.tar.gz"},
 }
 
-PARTICL_SHA256_SUMS = {
-    # Particl
-    "fc649cb46d9f4ea4919bb87be8b685474f95f89ae82996dd1e36f2089b69f90d": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-aarch64-linux-gnu.tar.gz"},
-    "779e57c7e4d680736f972de07276a1037de6c2aa8a2c95c8087c43c56927dc60": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-arm-linux-gnueabihf.tar.gz"},
-    "d5a2ac8dac2b3d262a1684c21b444890837ad51f2b93e2372f54fc51d7fccbcd": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-i686-pc-linux-gnu.tar.gz"},
-    "f85b7ee98dab3fbccc7a2de0d560c6861df05d7fbb11664f1da1a5f24d4dc58a": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-riscv64-linux-gnu.tar.gz"},
-    "e758db39812dd2edf2c4aec215dfce4802c37e3a881d81233d24afff9d61af32": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-x86_64-linux-gnu.tar.gz"},
-    "44c9f60a1f5fc8377cc1cef278a99b401a67ef0ff64429ce1aa21ca71bf73c04": {"tag": "v0.18.1.7", "tarball": "particl-0.18.1.7-osx64.tar.gz"},
+BITVALUTA_SHA256_SUMS = {
+    # Bitvaluta
+    "fc649cb46d9f4ea4919bb87be8b685474f95f89ae82996dd1e36f2089b69f90d": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-aarch64-linux-gnu.tar.gz"},
+    "779e57c7e4d680736f972de07276a1037de6c2aa8a2c95c8087c43c56927dc60": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-arm-linux-gnueabihf.tar.gz"},
+    "d5a2ac8dac2b3d262a1684c21b444890837ad51f2b93e2372f54fc51d7fccbcd": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-i686-pc-linux-gnu.tar.gz"},
+    "f85b7ee98dab3fbccc7a2de0d560c6861df05d7fbb11664f1da1a5f24d4dc58a": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-riscv64-linux-gnu.tar.gz"},
+    "e758db39812dd2edf2c4aec215dfce4802c37e3a881d81233d24afff9d61af32": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-x86_64-linux-gnu.tar.gz"},
+    "44c9f60a1f5fc8377cc1cef278a99b401a67ef0ff64429ce1aa21ca71bf73c04": {"tag": "v0.18.1.7", "tarball": "bitvaluta-0.18.1.7-osx64.tar.gz"},
 
-    "94b0d872dc13e985428d12acf3969fb0ca9e5d0a99454929daf60cb9ef573f31": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-aarch64-linux-gnu.tar.gz"},
-    "78f79e629c96ba909797cfd1d16ec9ac67e05fe29cacce5b03c07b34cb562bf4": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-arm-linux-gnueabihf.tar.gz"},
-    "d4c3f7c2c0e8a767986082edb9df085a235468e354b0add546180aa8df6d4994": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-i686-pc-linux-gnu.tar.gz"},
-    "a8d6c1b4090f24de6b0255a3c34cff54ec339bb132b05a71f1a3424560ee2664": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-riscv64-linux-gnu.tar.gz"},
-    "6ac6fee114cdb1e8914e6d43ae3c5f227542a30772000fe202796eb8710c48cf": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-x86_64-linux-gnu.tar.gz"},
-    "960a69830a22bad28f7251cd014ff2a4f1a6dc049aa93852aa6bdd920fcf6dd3": {"tag": "v0.19.2.20", "tarball": "particl-0.19.2.20-osx64.tar.gz"},
+    "94b0d872dc13e985428d12acf3969fb0ca9e5d0a99454929daf60cb9ef573f31": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-aarch64-linux-gnu.tar.gz"},
+    "78f79e629c96ba909797cfd1d16ec9ac67e05fe29cacce5b03c07b34cb562bf4": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-arm-linux-gnueabihf.tar.gz"},
+    "d4c3f7c2c0e8a767986082edb9df085a235468e354b0add546180aa8df6d4994": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-i686-pc-linux-gnu.tar.gz"},
+    "a8d6c1b4090f24de6b0255a3c34cff54ec339bb132b05a71f1a3424560ee2664": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-riscv64-linux-gnu.tar.gz"},
+    "6ac6fee114cdb1e8914e6d43ae3c5f227542a30772000fe202796eb8710c48cf": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-x86_64-linux-gnu.tar.gz"},
+    "960a69830a22bad28f7251cd014ff2a4f1a6dc049aa93852aa6bdd920fcf6dd3": {"tag": "v0.19.2.20", "tarball": "bitvaluta-0.19.2.20-osx64.tar.gz"},
 
-    "56c899c09cb11948c9b81e92ff2599fbcf8cd18b10fd3e708064d37b1b1c4bbd": {"tag": "v0.21.2.9", "tarball": "particl-0.21.2.9-aarch64-linux-gnu.tar.gz"},
-    "731a8c7623974b0581d494e89097e42ddd42a19f5567e32d2c5bedbdd6c9d42c": {"tag": "v0.21.2.9", "tarball": "particl-0.21.2.9-arm-linux-gnueabihf.tar.gz"},
-    "c9eb68dc0557b9ebbee5aec36f54e91855d6adc54e415a975ad2b58669ff1a44": {"tag": "v0.21.2.9", "tarball": "particl-0.21.2.9-osx64.tar.gz"},
-    "ca8dcbd078ac9bc5d358aa0a38f2284b707be926ae87d1eff0ea97e36f0934f4": {"tag": "v0.21.2.9", "tarball": "particl-0.21.2.9-riscv64-linux-gnu.tar.gz"},
-    "137b80d47add5cb1847219d9fa929e7ac9ee4c7f72d1703c6012a7c57802b568": {"tag": "v0.21.2.9", "tarball": "particl-0.21.2.9-x86_64-linux-gnu.tar.gz"},
+    "56c899c09cb11948c9b81e92ff2599fbcf8cd18b10fd3e708064d37b1b1c4bbd": {"tag": "v0.21.2.9", "tarball": "bitvaluta-0.21.2.9-aarch64-linux-gnu.tar.gz"},
+    "731a8c7623974b0581d494e89097e42ddd42a19f5567e32d2c5bedbdd6c9d42c": {"tag": "v0.21.2.9", "tarball": "bitvaluta-0.21.2.9-arm-linux-gnueabihf.tar.gz"},
+    "c9eb68dc0557b9ebbee5aec36f54e91855d6adc54e415a975ad2b58669ff1a44": {"tag": "v0.21.2.9", "tarball": "bitvaluta-0.21.2.9-osx64.tar.gz"},
+    "ca8dcbd078ac9bc5d358aa0a38f2284b707be926ae87d1eff0ea97e36f0934f4": {"tag": "v0.21.2.9", "tarball": "bitvaluta-0.21.2.9-riscv64-linux-gnu.tar.gz"},
+    "137b80d47add5cb1847219d9fa929e7ac9ee4c7f72d1703c6012a7c57802b568": {"tag": "v0.21.2.9", "tarball": "bitvaluta-0.21.2.9-x86_64-linux-gnu.tar.gz"},
 }
 
 
@@ -141,19 +141,19 @@ def download_binary(tag, args) -> int:
             return 0
         shutil.rmtree(tag)
     Path(tag).mkdir()
-    #bin_path = 'bin/particl-core-{}'.format(tag[1:])
+    #bin_path = 'bin/bitvaluta-core-{}'.format(tag[1:])
     #match = re.compile('v(.*)(rc[0-9]+)$').search(tag)
     #if match:
-    #    bin_path = 'bin/particl-core-{}/test.{}'.format(
+    #    bin_path = 'bin/bitvaluta-core-{}/test.{}'.format(
     #        match.group(1), match.group(2))
     platform = args.platform
     if tag < "v23" and platform in ["x86_64-apple-darwin", "arm64-apple-darwin"]:
         platform = "osx64"
-    tarball = 'particl-{tag}-{platform}.tar.gz'.format(
+    tarball = 'bitvaluta-{tag}-{platform}.tar.gz'.format(
         tag=tag[1:], platform=platform)
     #tarballUrl = 'https://bitcoincore.org/{bin_path}/{tarball}'.format(
     #    bin_path=bin_path, tarball=tarball)
-    tarballUrl = 'https://github.com/particl/particl-core/releases/download/v{tag}/{tarball}'.format(
+    tarballUrl = 'https://github.com/bitvaluta/bitvaluta-core/releases/download/v{tag}/{tarball}'.format(
          tag=tag[1:], tarball=tarball)
 
     print('Fetching: {tarballUrl}'.format(tarballUrl=tarballUrl))
@@ -178,7 +178,7 @@ def download_binary(tag, args) -> int:
         hasher.update(afile.read())
     tarballHash = hasher.hexdigest()
 
-    BOTH_SHA256_SUMS = {**SHA256_SUMS, **PARTICL_SHA256_SUMS}
+    BOTH_SHA256_SUMS = {**SHA256_SUMS, **BITVALUTA_SHA256_SUMS}
     if tarballHash not in BOTH_SHA256_SUMS or BOTH_SHA256_SUMS[tarballHash]['tarball'] != tarball:
         if tarball in [v['tarball'] for v in SHA256_SUMS.values()]:
             print("Checksum did not match")
@@ -191,7 +191,7 @@ def download_binary(tag, args) -> int:
     # Extract tarball
     ret = subprocess.run(['tar', '-zxf', tarball, '-C', tag,
                           '--strip-components=1',
-                          'particl-{tag}'.format(tag=tag[1:])]).returncode
+                          'bitvaluta-{tag}'.format(tag=tag[1:])]).returncode
     if ret != 0:
         print(f"Failed to extract the {tag} tarball")
         return ret
@@ -229,7 +229,7 @@ def download_binary(tag, args) -> int:
 
 
 def build_release(tag, args) -> int:
-    githubUrl = "https://github.com/particl/particl-core"
+    githubUrl = "https://github.com/bitvaluta/bitvaluta-core"
     if args.remove_dir:
         if Path(tag).is_dir():
             shutil.rmtree(tag)
@@ -270,7 +270,7 @@ def build_release(tag, args) -> int:
         # Move binaries, so they're in the same place as in the
         # release download
         Path('bin').mkdir(exist_ok=True)
-        files = ['particld', 'particl-cli', 'particl-tx']
+        files = ['bitvalutad', 'bitvaluta-cli', 'bitvaluta-tx']
         for f in files:
             Path('src/'+f).rename('bin/'+f)
     return 0
@@ -332,7 +332,7 @@ if __name__ == '__main__':
                         help='download release binary.')
     parser.add_argument('-t', '--target-dir', action='store',
                         help='target directory.', default='releases')
-    all_tags = sorted([*set([v['tag'] for v in PARTICL_SHA256_SUMS.values()])])
+    all_tags = sorted([*set([v['tag'] for v in BITVALUTA_SHA256_SUMS.values()])])
     parser.add_argument('tags', nargs='*', default=all_tags,
                         help='release tags. e.g.: v0.18.1 v0.20.0rc2 '
                         '(if not specified, the full list needed for '

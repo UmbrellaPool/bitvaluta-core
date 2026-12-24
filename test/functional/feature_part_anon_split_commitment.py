@@ -17,7 +17,7 @@ re-signing is needed because nothing binds the raw split-commitment bytes.
 
 from typing import Optional
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.util import assert_raises_rpc_error
 
 P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
@@ -47,7 +47,7 @@ def same_point_flip(commit_hex):
     return {'08': '02', '09': '03'}[pfx] + commit_hex[2:]
 
 
-class AnonSplitCommitmentTest(ParticlTestFramework):
+class AnonSplitCommitmentTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

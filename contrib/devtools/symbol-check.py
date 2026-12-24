@@ -176,7 +176,7 @@ PE_ALLOWED_LIBRARIES = {
 'VERSION.dll', # version checking
 'WINMM.dll', # WinMM audio API
 'WTSAPI32.dll', # Remote Desktop
-'SETUPAPI.dll', # Particl, usb devices
+'SETUPAPI.dll', # Bitvaluta, usb devices
 }
 
 def check_version(max_versions, version, arch) -> bool:

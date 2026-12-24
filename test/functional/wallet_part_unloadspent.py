@@ -3,10 +3,10 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 
 
-class WalletParticlUnloadSpentTest(ParticlTestFramework):
+class WalletBitvalutaUnloadSpentTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2
@@ -60,4 +60,4 @@ class WalletParticlUnloadSpentTest(ParticlTestFramework):
 
 
 if __name__ == '__main__':
-    WalletParticlUnloadSpentTest().main()
+    WalletBitvalutaUnloadSpentTest().main()

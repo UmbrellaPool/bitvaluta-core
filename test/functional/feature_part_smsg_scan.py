@@ -5,11 +5,11 @@
 
 """Test that received messages are scanned by the scan thread, including those left by a previous run."""
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.util import assert_equal
 
 
-class SmsgScanTest(ParticlTestFramework):
+class SmsgScanTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

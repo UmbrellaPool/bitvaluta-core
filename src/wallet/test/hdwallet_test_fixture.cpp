@@ -19,7 +19,7 @@
 
 
 HDWalletTestingSetup::HDWalletTestingSetup(const ChainType chain_type):
-    TestingSetup(chain_type, { "-balancesindex" }, true, true, true /* fParticlMode */),
+    TestingSetup(chain_type, { "-balancesindex" }, true, true, true /* true */),
     m_wallet_loader{interfaces::MakeWalletLoader(*m_node.chain, *Assert(m_node.args))}
 {
     pwalletMain = std::make_shared<CHDWallet>(m_node.chain.get(), "", CreateMockWalletDatabaseBDB());
@@ -38,8 +38,8 @@ HDWalletTestingSetup::~HDWalletTestingSetup()
     pwalletMain->Finalise();
     pwalletMain.reset();
 
-    particl::mapStakeSeen.clear();
-    particl::listStakeSeen.clear();
+    bitvaluta::mapStakeSeen.clear();
+    bitvaluta::listStakeSeen.clear();
 }
 
 void StakeNBlocks(CHDWallet *pwallet, size_t nBlocks)

@@ -414,7 +414,7 @@ public:
     ChainstateManager& chainman() { return *Assert(m_context->chainman); }
     NodeContext* m_context{nullptr};
 
-    // Particl
+    // Bitvaluta
     std::unique_ptr<Handler> handleNotifyWaitingForDevice(WaitingForDeviceFn fn) override
     {
         return MakeSignalHandler(::uiInterface.NotifyWaitingForDevice_connect(fn));
@@ -874,7 +874,7 @@ public:
     int64_t getSmsgFeeRate(ChainstateManager &chainman, const CBlockIndex *pindex, bool reduce_height) override
     {
         LOCK(::cs_main);
-        return particl::GetSmsgFeeRate(chainman, pindex, reduce_height);
+        return bitvaluta::GetSmsgFeeRate(chainman, pindex, reduce_height);
     }
     CTransactionRef transactionFromMempool(const uint256 &txhash) override
     {
@@ -889,7 +889,6 @@ public:
         Chainstate& active = Assert(m_node.chainman)->ActiveChainstate();
         node::BlockAssembler::Options assembler_options;
         assembler_options.test_block_validity = false;
-        assembler_options.particl_mode = true;
         return BlockAssembler{active, m_node.mempool.get(), assembler_options}.CreateNewBlock(coinbaseScript);
     }
     CTxMemPool *getMempool() override

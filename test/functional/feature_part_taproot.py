@@ -3,7 +3,7 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import ParticlTestFramework, bytes_to_wif
+from test_framework.test_bitvaluta import BitvalutaTestFramework, bytes_to_wif
 from test_framework.key import generate_privkey, compute_xonly_pubkey
 from test_framework.segwit_addr import encode_segwit_address
 from test_framework.script import (
@@ -16,7 +16,7 @@ from test_framework.script import (
 )
 
 
-class ParticlTaprootTest(ParticlTestFramework):
+class BitvalutaTaprootTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3
@@ -118,4 +118,4 @@ class ParticlTaprootTest(ParticlTestFramework):
 
 
 if __name__ == '__main__':
-    ParticlTaprootTest().main()
+    BitvalutaTaprootTest().main()

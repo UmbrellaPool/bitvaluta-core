@@ -5,7 +5,7 @@
 
 """Time a peer's ping sent right behind an SMSG message for the node, one for another node, and none.
 
-Prints timings to compare builds: test_runner.py --particltiming --withstdout, again with BITCOIND set to another particld.
+Prints timings to compare builds: test_runner.py --bitvalutatiming --withstdout, again with BITCOIND set to another bitvalutad.
 """
 
 import random
@@ -14,7 +14,7 @@ import time
 
 from collections import defaultdict
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import msg_ping
 from test_framework.util import assert_equal
 
@@ -32,7 +32,7 @@ class TimingPeer(_smsg.SmsgPeer):
         self.pong_at[message.nonce] = time.perf_counter()
 
 
-class SmsgTimingTest(ParticlTestFramework):
+class SmsgTimingTest(BitvalutaTestFramework):
     def add_options(self, parser):
         super().add_options(parser)
         parser.add_argument('--keys', dest='keys', type=int, default=1, help='SMSG keys on the probed node (default: 1)')

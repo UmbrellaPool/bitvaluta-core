@@ -1411,7 +1411,7 @@ class TaprootTest(BitcoinTestFramework):
             # Construct CTransaction with random version, nLocktime
             tx = CTransaction()
             # tx.version = random.choice([1, 2, random.getrandbits(32)])
-            tx.version = random.choice([1, 2, random.randint(0x00, 0x9f)])  # Particl: avoid versions that would be seen as Particl txns
+            tx.version = random.choice([1, 2, random.randint(0x00, 0x9f)])  # Bitvaluta: avoid versions that would be seen as Bitvaluta txns
             min_sequence = (tx.version != 1 and tx.version != 0) * 0x80000000  # The minimum sequence number to disable relative locktime
             if random.choice([True, False]):
                 tx.nLockTime = random.randrange(LOCKTIME_THRESHOLD, self.lastblocktime - 7200)  # all absolute locktimes in the past

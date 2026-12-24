@@ -63,7 +63,7 @@ extern const std::string UNIX_EPOCH_TIME;
  */
 extern const std::string EXAMPLE_ADDRESS_BTC[2];
 extern const std::string EXAMPLE_ADDRESS_PART[2];
-#define EXAMPLE_ADDRESS (fParticlMode ? EXAMPLE_ADDRESS_PART : EXAMPLE_ADDRESS_BTC)
+#define EXAMPLE_ADDRESS (EXAMPLE_ADDRESS_PART)
 
 class FillableSigningProvider;
 class CScript;
@@ -509,8 +509,8 @@ private:
 void PushWarnings(const UniValue& warnings, UniValue& obj);
 void PushWarnings(const std::vector<bilingual_str>& warnings, UniValue& obj);
 
-namespace particl {
+namespace bitvaluta {
 void PushTime(UniValue &o, const char *name, int64_t nTime);
-} // namespace particl
+} // namespace bitvaluta
 
 #endif // BITCOIN_RPC_UTIL_H

@@ -21,7 +21,7 @@
  * Text used to signify that a signed message follows and to prevent
  * inadvertently signing a transaction.
  */
-const std::string MESSAGE_MAGIC = "Particl Signed Message:\n";
+const std::string MESSAGE_MAGIC = "Bitvaluta Signed Message:\n";
 const std::string BTC_MESSAGE_MAGIC = "Bitcoin Signed Message:\n";
 
 MessageVerificationResult MessageVerify(

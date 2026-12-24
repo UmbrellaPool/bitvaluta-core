@@ -409,7 +409,7 @@ BASE_SCRIPTS = [
     # Put them in a random line within the section that fits their approximate run-time
 ]
 
-PARTICL_SCRIPTS = [
+BITVALUTA_SCRIPTS = [
     'p2p_part_fork.py',
     'feature_part_pos.py',
     'feature_part_extkey.py',
@@ -419,7 +419,7 @@ PARTICL_SCRIPTS = [
     'feature_part_anon_commitment_prefix.py',
     'feature_part_anon_split_commitment.py',
     'feature_part_taproot.py',
-    'wallet_part_particl.py',
+    'wallet_part_bitvaluta.py',
     'rpc_part_mnemonic.py',
     'rpc_part_psbt.py',
     'feature_part_smsg.py',
@@ -441,7 +441,7 @@ PARTICL_SCRIPTS = [
     'p2p_part_disable_types.py',
 ]
 
-PARTICL_SCRIPTS_EXT = [
+BITVALUTA_SCRIPTS_EXT = [
     'feature_part_smsg_multiwallet.py',
     'feature_part_smsg_rollingcache.py',
     'feature_part_treasury_fund.py',
@@ -466,17 +466,17 @@ INSIGHT_SCRIPTS = [
     'feature_ins_balancesindex.py',
 ]
 
-PARTICL_SCRIPTS_TIMING = [
+BITVALUTA_SCRIPTS_TIMING = [
     'feature_part_smsg_timing.py',
     'p2p_part_loose_header_timing.py',
 ]
 
-PARTICL_SCRIPTS_LONG = [
+BITVALUTA_SCRIPTS_LONG = [
     'feature_part_smsg_sync.py',
 ]
 
 # Place EXTENDED_SCRIPTS first since it has the 3 longest running tests
-ALL_SCRIPTS = EXTENDED_SCRIPTS + BASE_SCRIPTS + PARTICL_SCRIPTS + INSIGHT_SCRIPTS + PARTICL_SCRIPTS_EXT + PARTICL_SCRIPTS_TIMING + PARTICL_SCRIPTS_LONG
+ALL_SCRIPTS = EXTENDED_SCRIPTS + BASE_SCRIPTS + BITVALUTA_SCRIPTS + INSIGHT_SCRIPTS + BITVALUTA_SCRIPTS_EXT + BITVALUTA_SCRIPTS_TIMING + BITVALUTA_SCRIPTS_LONG
 
 NON_SCRIPTS = [
     # These are python files that live in the functional tests directory, but are not test scripts.
@@ -502,10 +502,10 @@ def main():
     parser.add_argument('--exclude', '-x', help='specify a comma-separated-list of scripts to exclude.')
     parser.add_argument('--extended', action='store_true', help='run the extended test suite in addition to the basic tests')
     parser.add_argument('--bitcoin', action='store_true', help='run Bitcoin specific tests')
-    parser.add_argument('--particl', action='store_true', help='run Particl specific tests')
-    parser.add_argument('--particlext', action='store_true', help='run Particl extended tests')
-    parser.add_argument('--particltiming', action='store_true', help='run Particl timing measurements, use with --withstdout to see the results')
-    parser.add_argument('--particllong', action='store_true', help='run the long Particl tests, hours each, use with --withstdout to see the reports')
+    parser.add_argument('--bitvaluta', action='store_true', help='run Bitvaluta specific tests')
+    parser.add_argument('--bitvalutaext', action='store_true', help='run Bitvaluta extended tests')
+    parser.add_argument('--bitvalutatiming', action='store_true', help='run Bitvaluta timing measurements, use with --withstdout to see the results')
+    parser.add_argument('--bitvalutalong', action='store_true', help='run the long Bitvaluta tests, hours each, use with --withstdout to see the reports')
     parser.add_argument('--insight', action='store_true', help='run Insight specific tests')
     parser.add_argument('--withstdout', action='store_true', help='print stdout when test passed also')
     parser.add_argument('--help', '-h', '-?', action='store_true', help='print help text and exit')
@@ -545,7 +545,7 @@ def main():
     logging.basicConfig(format='%(message)s', level=logging_level)
 
     # Create base test directory
-    tmpdir = "%s/particl_test_runner_P_🏃_%s" % (args.tmpdirprefix, datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+    tmpdir = "%s/bitvaluta_test_runner_P_🏃_%s" % (args.tmpdirprefix, datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
 
     os.makedirs(tmpdir)
 
@@ -597,18 +597,18 @@ def main():
         test_list = []
         if args.extended:
             test_list += EXTENDED_SCRIPTS
-        if args.particl:
-            test_list += PARTICL_SCRIPTS
+        if args.bitvaluta:
+            test_list += BITVALUTA_SCRIPTS
         if args.insight:
             test_list += INSIGHT_SCRIPTS
         if args.bitcoin:
             test_list += BASE_SCRIPTS
-        if args.particlext:
-            test_list += PARTICL_SCRIPTS_EXT
-        if args.particltiming:
-            test_list += PARTICL_SCRIPTS_TIMING
-        if args.particllong:
-            test_list += PARTICL_SCRIPTS_LONG
+        if args.bitvalutaext:
+            test_list += BITVALUTA_SCRIPTS_EXT
+        if args.bitvalutatiming:
+            test_list += BITVALUTA_SCRIPTS_TIMING
+        if args.bitvalutalong:
+            test_list += BITVALUTA_SCRIPTS_LONG
 
     # Remove the test cases that the user has explicitly asked to exclude.
     if args.exclude:
@@ -660,7 +660,7 @@ def main():
         failfast=args.failfast,
         use_term_control=args.ansi,
         results_filepath=results_filepath,
-        create_cache=(True if args.bitcoin or (not args.particl and not args.insight) else False),
+        create_cache=(True if args.bitcoin or (not args.bitvaluta and not args.insight) else False),
     )
 
 def run_tests(*, test_list, src_dir, build_dir, tmpdir, jobs=1, enable_coverage=False, args=None, combined_logs_len=0, failfast=False, use_term_control, results_filepath=None, create_cache=True):
@@ -669,8 +669,8 @@ def run_tests(*, test_list, src_dir, build_dir, tmpdir, jobs=1, enable_coverage=
     # Warn if bitcoind is already running
     try:
         # pgrep exits with code zero when one or more matching processes found
-        if subprocess.run(["pgrep", "-x", "particld"], stdout=subprocess.DEVNULL).returncode == 0:
-            print("%sWARNING!%s There is already a particld process running on this system. Tests may fail unexpectedly due to resource contention!" % (BOLD[1], BOLD[0]))
+        if subprocess.run(["pgrep", "-x", "bitvalutad"], stdout=subprocess.DEVNULL).returncode == 0:
+            print("%sWARNING!%s There is already a bitvalutad process running on this system. Tests may fail unexpectedly due to resource contention!" % (BOLD[1], BOLD[0]))
     except OSError:
         # pgrep not supported
         pass

@@ -3,8 +3,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_KEY_MNEMONIC_H
-#define PARTICL_KEY_MNEMONIC_H
+#ifndef BITVALUTA_KEY_MNEMONIC_H
+#define BITVALUTA_KEY_MNEMONIC_H
 
 #include <cstdint>
 #include <string>
@@ -66,5 +66,5 @@ int splitmnemonic(const SecureString &mnemonic_in, int language_ind, size_t num_
 int combinemnemonic(const std::vector<SecureString> &mnemonics_in, int language_ind, SecureString &mnemonic_out, std::string &sError);
 }
 
-#endif // PARTICL_KEY_MNEMONIC_H
+#endif // BITVALUTA_KEY_MNEMONIC_H
 

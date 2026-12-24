@@ -209,7 +209,7 @@ mkdir -p "$OUTDIR"
 ###########################
 
 # CONFIGFLAGS
-CONFIGFLAGS="--enable-reduce-exports --disable-bench --disable-gui-tests --disable-fuzz-binary ${PARTICL_CONFIG_FLAGS}"
+CONFIGFLAGS="--enable-reduce-exports --disable-bench --disable-gui-tests --disable-fuzz-binary ${BITVALUTA_CONFIG_FLAGS}"
 
 # CFLAGS
 HOST_CFLAGS="-O2 -g"
@@ -233,7 +233,7 @@ case "$HOST" in
     *mingw*)  HOST_LDFLAGS="-Wl,--no-insert-timestamp" ;;
 esac
 
-# Particl: Keep i686 build
+# Bitvaluta: Keep i686 build
 case "$HOST" in
     *i686*) WIN_NAME=win32 && ARCH=i686 ;;
     *)      WIN_NAME=win64 && ARCH=x86_64 ;;

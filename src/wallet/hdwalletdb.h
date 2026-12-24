@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_WALLET_HDWALLETDB_H
-#define PARTICL_WALLET_HDWALLETDB_H
+#ifndef BITVALUTA_WALLET_HDWALLETDB_H
+#define BITVALUTA_WALLET_HDWALLETDB_H
 
 #include <primitives/transaction.h>
 #include <wallet/bdb.h>
@@ -418,4 +418,4 @@ public:
     bool WriteEKLKey(const CKeyID &id, const CEKLKey &c);
 };
 
-#endif // PARTICL_WALLET_HDWALLETDB_H
+#endif // BITVALUTA_WALLET_HDWALLETDB_H

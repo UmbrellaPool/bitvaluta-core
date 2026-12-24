@@ -146,7 +146,7 @@ class ApplicationBundleInfo(object):
     def __init__(self, path: str):
         self.path = path
         # for backwards compatibility reasons, this must remain as Bitcoin-Qt
-        self.binaryPath = os.path.join(path, "Contents", "MacOS", "Particl-Qt")
+        self.binaryPath = os.path.join(path, "Contents", "MacOS", "Bitvaluta-Qt")
         if not os.path.exists(self.binaryPath):
             raise RuntimeError(f"Could not find bundle binary for {path}")
         self.resourcesPath = os.path.join(path, "Contents", "Resources")
@@ -421,7 +421,7 @@ if os.path.exists(appname + ".zip"):
 
 # ------------------------------------------------
 
-target = os.path.join("dist", "Particl-Qt.app")
+target = os.path.join("dist", "Bitvaluta-Qt.app")
 
 print("+ Copying source bundle +")
 if verbose:

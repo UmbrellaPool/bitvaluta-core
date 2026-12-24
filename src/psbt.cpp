@@ -13,7 +13,7 @@
 
 static CTxOut GetTxVout(const CTransactionRef &tx, int n)
 {
-    if (tx->IsParticlVersion()) {
+    if (tx->IsBitvalutaVersion()) {
         return tx->vpout[n]->GetCTxOut();
     }
     return tx->vout.at(n);
@@ -70,7 +70,7 @@ bool PartiallySignedTransaction::AddInput(const CTxIn& txin, PSBTInput& psbtin)
 
 bool PartiallySignedTransaction::AddOutput(const CTxOut& txout, const PSBTOutput& psbtout)
 {
-    if (tx->IsParticlVersion()) {
+    if (tx->IsBitvalutaVersion()) {
         tx->vpout.emplace_back(MAKE_OUTPUT<CTxOutStandard>(txout.nValue, txout.scriptPubKey));
     } else {
         tx->vout.push_back(txout);

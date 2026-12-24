@@ -2,15 +2,15 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-bin_PROGRAMS += bench/bench_particl
+bin_PROGRAMS += bench/bench_bitvaluta
 BENCH_SRCDIR = bench
-BENCH_BINARY = bench/bench_particl$(EXEEXT)
+BENCH_BINARY = bench/bench_bitvaluta$(EXEEXT)
 
 RAW_BENCH_FILES = \
   bench/data/block413567.raw
 GENERATED_BENCH_FILES = $(RAW_BENCH_FILES:.raw=.raw.h)
 
-bench_bench_particl_SOURCES = \
+bench_bench_bitvaluta_SOURCES = \
   $(RAW_BENCH_FILES) \
   bench/addrman.cpp \
   bench/base58.cpp \
@@ -61,19 +61,19 @@ bench_bench_particl_SOURCES = \
   bench/blind.cpp \
   bench/mlsag.cpp
 
-nodist_bench_bench_particl_SOURCES = $(GENERATED_BENCH_FILES)
+nodist_bench_bench_bitvaluta_SOURCES = $(GENERATED_BENCH_FILES)
 
-bench_bench_particl_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS) $(EVENT_CLFAGS) $(EVENT_PTHREADS_CFLAGS) -I$(builddir)/bench/
-bench_bench_particl_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-bench_bench_particl_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
-bench_bench_particl_LDADD = \
+bench_bench_bitvaluta_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(BOOST_CPPFLAGS) $(EVENT_CLFAGS) $(EVENT_PTHREADS_CFLAGS) -I$(builddir)/bench/
+bench_bench_bitvaluta_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+bench_bench_bitvaluta_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+bench_bench_bitvaluta_LDADD = \
   $(LIBTEST_UTIL) \
-  $(LIBPARTICL_NODE) \
-  $(LIBPARTICL_WALLET) \
-  $(LIBPARTICL_COMMON) \
-  $(LIBPARTICL_UTIL) \
-  $(LIBPARTICL_CONSENSUS) \
-  $(LIBPARTICL_CRYPTO) \
+  $(LIBBITVALUTA_NODE) \
+  $(LIBBITVALUTA_WALLET) \
+  $(LIBBITVALUTA_COMMON) \
+  $(LIBBITVALUTA_UTIL) \
+  $(LIBBITVALUTA_CONSENSUS) \
+  $(LIBBITVALUTA_CRYPTO) \
   $(LIBLEVELDB) \
   $(LIBMEMENV) \
   $(LIBSECP256K1) \
@@ -82,29 +82,29 @@ bench_bench_particl_LDADD = \
   $(EVENT_LIBS) \
   $(MINIUPNPC_LIBS) \
   $(NATPMP_LIBS) \
-  $(LIBPARTICL_SMSG) \
-  $(LIBPARTICL_MNEMONIC)
+  $(LIBBITVALUTA_SMSG) \
+  $(LIBBITVALUTA_MNEMONIC)
 
 if ENABLE_ZMQ
-bench_bench_particl_LDADD += $(LIBPARTICL_ZMQ) $(ZMQ_LIBS)
+bench_bench_bitvaluta_LDADD += $(LIBBITVALUTA_ZMQ) $(ZMQ_LIBS)
 endif
 
 #Needed from init.cpp
 if ENABLE_USBDEVICE
-bench_bench_particl_LDADD += $(LIBPARTICL_USBDEVICE) $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
+bench_bench_bitvaluta_LDADD += $(LIBBITVALUTA_USBDEVICE) $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
 endif
 
 if ENABLE_WALLET
-bench_bench_particl_SOURCES += bench/coin_selection.cpp
-bench_bench_particl_SOURCES += bench/wallet_balance.cpp
-bench_bench_particl_SOURCES += bench/wallet_create.cpp
-bench_bench_particl_SOURCES += bench/wallet_loading.cpp
-bench_bench_particl_SOURCES += bench/wallet_create_tx.cpp
-bench_bench_particl_SOURCES += bench/wallet_ismine.cpp
-bench_bench_particl_SOURCES += bench/particl_add_tx.cpp
+bench_bench_bitvaluta_SOURCES += bench/coin_selection.cpp
+bench_bench_bitvaluta_SOURCES += bench/wallet_balance.cpp
+bench_bench_bitvaluta_SOURCES += bench/wallet_create.cpp
+bench_bench_bitvaluta_SOURCES += bench/wallet_loading.cpp
+bench_bench_bitvaluta_SOURCES += bench/wallet_create_tx.cpp
+bench_bench_bitvaluta_SOURCES += bench/wallet_ismine.cpp
+bench_bench_bitvaluta_SOURCES += bench/bitvaluta_add_tx.cpp
 
-bench_bench_particl_CPPFLAGS += $(BDB_CPPFLAGS) $(SQLITE_CFLAGS)
-bench_bench_particl_LDADD += $(BDB_LIBS) $(SQLITE_LIBS)
+bench_bench_bitvaluta_CPPFLAGS += $(BDB_CPPFLAGS) $(SQLITE_CFLAGS)
+bench_bench_bitvaluta_LDADD += $(BDB_LIBS) $(SQLITE_LIBS)
 endif
 
 CLEAN_BITCOIN_BENCH = bench/*.gcda bench/*.gcno $(GENERATED_BENCH_FILES)
@@ -119,4 +119,4 @@ bench: $(BENCH_BINARY) FORCE
 	$(BENCH_BINARY)
 
 bitcoin_bench_clean : FORCE
-	rm -f $(CLEAN_BITCOIN_BENCH) $(bench_bench_particl_OBJECTS) $(BENCH_BINARY)
+	rm -f $(CLEAN_BITCOIN_BENCH) $(bench_bench_bitvaluta_OBJECTS) $(BENCH_BINARY)

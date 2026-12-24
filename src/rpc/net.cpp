@@ -262,14 +262,14 @@ static RPCHelpMan getpeerinfo()
         obj.pushKV("inbound", stats.fInbound);
         obj.pushKV("bip152_hb_to", stats.m_bip152_highbandwidth_to);
         obj.pushKV("bip152_hb_from", stats.m_bip152_highbandwidth_from);
-        obj.pushKV("banscore", statestats.m_misbehavior_score); // Particl
+        obj.pushKV("banscore", statestats.m_misbehavior_score); // Bitvaluta
         obj.pushKV("startingheight", statestats.m_starting_height);
-        obj.pushKV("currentheight", statestats.m_chain_height); // Particl
+        obj.pushKV("currentheight", statestats.m_chain_height); // Bitvaluta
         obj.pushKV("presynced_headers", statestats.presync_height);
         obj.pushKV("synced_headers", statestats.nSyncHeight);
         obj.pushKV("synced_blocks", statestats.nCommonHeight);
-        obj.pushKV("duplicate_count", statestats.nDuplicateCount); // Particl
-        obj.pushKV("loose_headers", statestats.nLooseHeadersCount); // Particl
+        obj.pushKV("duplicate_count", statestats.nDuplicateCount); // Bitvaluta
+        obj.pushKV("loose_headers", statestats.nLooseHeadersCount); // Bitvaluta
         UniValue heights(UniValue::VARR);
         for (const int height : statestats.vHeightInFlight) {
             heights.push_back(height);
@@ -503,7 +503,7 @@ static RPCHelpMan getaddednodeinfo()
                             {
                                 {RPCResult::Type::OBJ, "", "",
                                 {
-                                    {RPCResult::Type::STR, "address", "The particl server IP and port we're connected to"},
+                                    {RPCResult::Type::STR, "address", "The bitvaluta server IP and port we're connected to"},
                                     {RPCResult::Type::STR, "connected", "connection, inbound or outbound"},
                                 }},
                             }},
@@ -709,7 +709,7 @@ static RPCHelpMan getnetworkinfo()
         obj.pushKV("connections_in", node.connman->GetNodeCount(ConnectionDirection::In));
         obj.pushKV("connections_out", node.connman->GetNodeCount(ConnectionDirection::Out));
     }
-    obj.pushKV("dos_states",    particl::GetNumDOSStates());
+    obj.pushKV("dos_states",    bitvaluta::GetNumDOSStates());
     obj.pushKV("networks",      GetNetworksInfo());
     if (node.mempool) {
         // Those fields can be deprecated, to be replaced by the getmempoolinfo fields
@@ -885,7 +885,7 @@ static RPCHelpMan clearbanned()
 
     {
     LOCK(cs_main);
-    particl::ClearDOSStates();
+    bitvaluta::ClearDOSStates();
     }
 
     return UniValue::VNULL;

@@ -47,7 +47,7 @@ Next Major Version
     signmessage
     signmessagewithprivkey
     devicesignmessage
-    - Switched default message magic string to 'Particl Signed Message:\\n'
+    - Switched default message magic string to 'Bitvaluta Signed Message:\\n'
     - Sign functions accept a message magic parameter.
       Note: The ledger firmware will still use the Bitcoin message magic string.
 - Add experimental support for splitting and joining mnemonics according to
@@ -63,7 +63,7 @@ Next Major Version
 ==============
 
 - smsg: Fix found messages counter when scanning files.
-- qt: Disable 'Make Blank Wallet' option in Particl mode.
+- qt: Disable 'Make Blank Wallet' option in Bitvaluta mode.
 
 
 23.2.7
@@ -277,7 +277,7 @@ Next Major Version
 - Raised min protocol version to 90014
 - Disable p2sh-p2wpkh addresses.
 - qt: 'Import Chain' defaults to disabled.
-- wallet, qt: Default ring size set to 12 to match Particl Desktop.
+- wallet, qt: Default ring size set to 12 to match Bitvaluta Desktop.
 - wallet: Fix BTC segwit address path and label in getaddressinfo.
 - rpc: Fix bug in filtertransactions hiding txns with watchonly inputs and spendable outputs.
 - qt: Fix missing anon outputs in coincontrol.
@@ -411,7 +411,7 @@ Next Major Version
   - list_frozen_outputs: List all spendable and unspendable frozen blinded outputs.
   - spend_frozen_output: Spends the largest spendable frozen blinded output, after next hard fork.
   - trace_frozen_outputs: Dumps amounts, blinding values and optionally spent anon keys to aid in validating frozen outputs.
-    - See: https://github.com/tecnovert/particl_debug_scripts/blob/main/trace_frozen.py
+    - See: https://github.com/tecnovert/bitvaluta_debug_scripts/blob/main/trace_frozen.py
   - detects missing anon spends.
 - New insight -balancesindex
   - New rpc command: getblockbalances
@@ -475,7 +475,7 @@ Next Major Version
 ==============
 
 - Merged Bitcoin 0.19.1 backports.
-- Added generatemnemonic command to particl-wallet.
+- Added generatemnemonic command to bitvaluta-wallet.
 - Qt receiving addresses table displays relative paths.
 - Qt receiving addresses page can verify an address on a hardware device.
   - Window -> Receiving addresses, right click on address -> Verify Address On Hardware Wallet
@@ -583,7 +583,7 @@ Next Major Version
 - Fixed help text for createsignaturewith commands.
 - Added 'pubkey' to output of extkey info extended-secret-key.
 - Fixed help text for getspentinfo.
-- Enabled segwit addresses in Particl mode for easier integrations.
+- Enabled segwit addresses in Bitvaluta mode for easier integrations.
 - Raised minimum peer version to 90009.
 
 

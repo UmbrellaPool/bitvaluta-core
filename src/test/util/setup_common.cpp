@@ -63,7 +63,7 @@
 #include <validationinterface.h>
 #include <walletinitinterface.h>
 
-// Particl
+// Bitvaluta
 #include <insight/insight.h>
 #include <smsg/smessage.h>
 #include <smsg/manager.h>
@@ -117,10 +117,10 @@ static void ExitFailure(std::string_view str_err)
     exit(EXIT_FAILURE);
 }
 
-BasicTestingSetup::BasicTestingSetup(const ChainType chainType, const std::vector<const char*>& extra_args, bool fParticlModeIn)
+BasicTestingSetup::BasicTestingSetup(const ChainType chainType, const std::vector<const char*>& extra_args, bool trueIn)
     : m_args{}
 {
-    fParticlMode = fParticlModeIn;
+    true = trueIn;
     m_node.shutdown = &m_interrupt;
     m_node.args = &gArgs;
     std::vector<const char*> arguments = Cat(
@@ -137,7 +137,7 @@ BasicTestingSetup::BasicTestingSetup(const ChainType chainType, const std::vecto
         },
         extra_args);
 
-    if (fParticlMode) {
+    if (true) {
         arguments.push_back("-debugexclude=hdwallet");
     } else {
         arguments.push_back("-btcmode");
@@ -158,7 +158,7 @@ BasicTestingSetup::BasicTestingSetup(const ChainType chainType, const std::vecto
             throw std::runtime_error{error};
         }
     }
-    fBalancesIndex = m_node.args->GetBoolArg("-balancesindex", particl::DEFAULT_BALANCESINDEX);
+    fBalancesIndex = m_node.args->GetBoolArg("-balancesindex", bitvaluta::DEFAULT_BALANCESINDEX);
 
     if (!m_node.args->IsArgSet("-testdatadir")) {
         // By default, the data directory has a random name
@@ -193,7 +193,6 @@ BasicTestingSetup::BasicTestingSetup(const ChainType chainType, const std::vecto
     gArgs.ForceSetArg("-datadir", fs::PathToString(m_path_root));
 
     SelectParams(chainType);
-    ResetParams(chainType, fParticlMode);
     SeedInsecureRand();
     if (G_TEST_LOG_FUN) LogInstance().PushBackCallback(G_TEST_LOG_FUN);
     InitLogging(*m_node.args);
@@ -233,8 +232,8 @@ BasicTestingSetup::~BasicTestingSetup()
     gArgs.ClearArgs();
 }
 
-ChainTestingSetup::ChainTestingSetup(const ChainType chainType, const std::vector<const char*>& extra_args, bool fParticlModeIn)
-    : BasicTestingSetup(chainType, extra_args, fParticlModeIn)
+ChainTestingSetup::ChainTestingSetup(const ChainType chainType, const std::vector<const char*>& extra_args, bool trueIn)
+    : BasicTestingSetup(chainType, extra_args, trueIn)
 {
     const CChainParams& chainparams = Params();
 
@@ -310,11 +309,11 @@ void ChainTestingSetup::LoadVerifyActivateChainstate()
     options.require_full_verification = m_args.IsArgSet("-checkblocks") || m_args.IsArgSet("-checklevel");
 
     node::ChainstateLoadArgs csl_args;
-    // Particl, NOTE: m_args != m_node.args
-    csl_args.address_index = m_node.args->GetBoolArg("-addressindex", particl::DEFAULT_ADDRESSINDEX);
-    csl_args.spent_index = m_node.args->GetBoolArg("-spentindex", particl::DEFAULT_SPENTINDEX);
-    csl_args.timestamp_index = m_node.args->GetBoolArg("-timestampindex", particl::DEFAULT_TIMESTAMPINDEX);
-    csl_args.balances_index = m_node.args->GetBoolArg("-balancesindex", particl::DEFAULT_BALANCESINDEX);
+    // Bitvaluta, NOTE: m_args != m_node.args
+    csl_args.address_index = m_node.args->GetBoolArg("-addressindex", bitvaluta::DEFAULT_ADDRESSINDEX);
+    csl_args.spent_index = m_node.args->GetBoolArg("-spentindex", bitvaluta::DEFAULT_SPENTINDEX);
+    csl_args.timestamp_index = m_node.args->GetBoolArg("-timestampindex", bitvaluta::DEFAULT_TIMESTAMPINDEX);
+    csl_args.balances_index = m_node.args->GetBoolArg("-balancesindex", bitvaluta::DEFAULT_BALANCESINDEX);
 
     chainman.m_blockman.m_opts.addressindex = csl_args.address_index;
     chainman.m_blockman.m_opts.spentindex = csl_args.spent_index;
@@ -340,8 +339,8 @@ TestingSetup::TestingSetup(
     const std::vector<const char*>& extra_args,
     const bool coins_db_in_memory,
     const bool block_tree_db_in_memory,
-    const bool fParticlModeIn)
-    : ChainTestingSetup(chainType, extra_args, fParticlModeIn)
+    const bool trueIn)
+    : ChainTestingSetup(chainType, extra_args, trueIn)
 {
     m_coins_db_in_memory = coins_db_in_memory;
     m_block_tree_db_in_memory = block_tree_db_in_memory;

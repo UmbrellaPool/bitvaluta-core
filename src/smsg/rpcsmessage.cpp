@@ -142,7 +142,7 @@ static RPCHelpMan smsgenable()
         sFindWallet = request.params[0].get_str();
     }
     for (const auto &pw : vpwallets) {
-        CHDWallet *const ppartw = GetParticlWallet(pw.get());
+        CHDWallet *const ppartw = GetBitvalutaWallet(pw.get());
         if (!ppartw) {
             continue;
         }
@@ -896,7 +896,7 @@ static RPCHelpMan smsgdumpprivkey()
     return RPCHelpMan{"smsgdumpprivkey",
         "\nReveals the private key corresponding to 'address'.\n",
         {
-            {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The particl address for the private key"},
+            {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The bitvaluta address for the private key"},
         },
         RPCResult{
             RPCResult::Type::STR, "key", "The private key"
@@ -911,7 +911,7 @@ static RPCHelpMan smsgdumpprivkey()
     std::string strAddress = request.params[0].get_str();
     CTxDestination dest = DecodeDestination(strAddress);
     if (!IsValidDestination(dest)) {
-        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Particl address");
+        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Bitvaluta address");
     }
 
     if (dest.index() != DI::_PKHash) {
@@ -1030,7 +1030,7 @@ static RPCHelpMan smsgsend()
                     },
                     {"coin_control", RPCArg::Type::OBJ, RPCArg::Default{UniValue::VOBJ}, "",
                         {
-                            {"changeaddress", RPCArg::Type::STR, RPCArg::Default{""}, "The particl address to receive the change"},
+                            {"changeaddress", RPCArg::Type::STR, RPCArg::Default{""}, "The bitvaluta address to receive the change"},
                             {"inputs", RPCArg::Type::ARR, RPCArg::Default{UniValue::VARR}, "A json array of json objects",
                                 {
                                     {"", RPCArg::Type::OBJ, RPCArg::Default{UniValue::VOBJ}, "",
@@ -1221,7 +1221,7 @@ static RPCHelpMan smsgsend()
         if (!smsgModule.pactive_wallet) {
             throw JSONRPCError(RPC_INVALID_PARAMETER, "Active wallet must be set to send a paid smsg.");
         }
-        CHDWallet *const pw = GetParticlWallet(smsgModule.pactive_wallet.get());
+        CHDWallet *const pw = GetBitvalutaWallet(smsgModule.pactive_wallet.get());
         if (!send_opts.fTestFee) {
             EnsureWalletIsUnlocked(pw);
         }
@@ -1298,7 +1298,7 @@ static RPCHelpMan smsgfund()
             },
             {"coin_control", RPCArg::Type::OBJ, RPCArg::Default{UniValue::VOBJ}, "",
                 {
-                    {"changeaddress", RPCArg::Type::STR, RPCArg::Default{""}, "The particl address to receive the change"},
+                    {"changeaddress", RPCArg::Type::STR, RPCArg::Default{""}, "The bitvaluta address to receive the change"},
                     {"inputs", RPCArg::Type::ARR, RPCArg::Default{UniValue::VARR}, "A json array of json objects",
                         {
                             {"", RPCArg::Type::OBJ, RPCArg::Default{UniValue::VOBJ}, "",
@@ -1428,7 +1428,7 @@ static RPCHelpMan smsgfund()
     if (!smsgModule.pactive_wallet) {
         throw JSONRPCError(RPC_INVALID_PARAMETER, "Active wallet must be set.");
     }
-    CHDWallet *const pw = GetParticlWallet(smsgModule.pactive_wallet.get());
+    CHDWallet *const pw = GetBitvalutaWallet(smsgModule.pactive_wallet.get());
     if (!test_fee) {
         EnsureWalletIsUnlocked(pw);
     }
@@ -1742,15 +1742,15 @@ static RPCHelpMan smsginbox()
                 objM.pushKV("version", strprintf("%02x%02x", psmsg->version[0], psmsg->version[1]));
 
                 if (rv == 0) {
-                    particl::PushTime(objM, "received", smsgStored.timeReceived);
-                    particl::PushTime(objM, "sent", msg.timestamp);
+                    bitvaluta::PushTime(objM, "received", smsgStored.timeReceived);
+                    bitvaluta::PushTime(objM, "sent", msg.timestamp);
                     objM.pushKV("paid", UniValue(psmsg->IsPaidVersion()));
 
                     int64_t ttl = psmsg->m_ttl;
                     objM.pushKV("ttl", ttl);
                     int nDaysRetention = ttl / smsg::SMSG_SECONDS_IN_DAY;
                     objM.pushKV("daysretention", nDaysRetention);
-                    particl::PushTime(objM, "expiration", psmsg->timestamp + ttl);
+                    bitvaluta::PushTime(objM, "expiration", psmsg->timestamp + ttl);
 
                     objM.pushKV("payloadsize", (int)nPayload);
                     objM.pushKV("payloadversion", msg_info.payload_version);
@@ -2007,14 +2007,14 @@ static RPCHelpMan smsgoutbox()
                 objM.pushKV("version", strprintf("%02x%02x", psmsg->version[0], psmsg->version[1]));
 
                 if (rv == 0) {
-                    particl::PushTime(objM, "sent", msg.timestamp);
+                    bitvaluta::PushTime(objM, "sent", msg.timestamp);
                     objM.pushKV("paid", UniValue(psmsg->IsPaidVersion()));
 
                     int64_t ttl = psmsg->m_ttl;
                     objM.pushKV("ttl", ttl);
                     int nDaysRetention = ttl / smsg::SMSG_SECONDS_IN_DAY;
                     objM.pushKV("daysretention", nDaysRetention);
-                    particl::PushTime(objM, "expiration", psmsg->timestamp + ttl);
+                    bitvaluta::PushTime(objM, "expiration", psmsg->timestamp + ttl);
 
                     objM.pushKV("payloadsize", (int)nPayload);
                     objM.pushKV("payloadversion", msg_info.payload_version);
@@ -2105,7 +2105,7 @@ static RPCHelpMan smsgbuckets()
                 UniValue objM(UniValue::VOBJ);
                 if (show_buckets) {
                     objM.pushKV("bucket", sBucket);
-                    particl::PushTime(objM, "time", it->first);
+                    bitvaluta::PushTime(objM, "time", it->first);
                     objM.pushKV("no. messages", strprintf("%u", tokenSet.size()));
                     objM.pushKV("active messages", strprintf("%u", nActiveMessages));
                     objM.pushKV("hash", sHash);
@@ -2450,7 +2450,7 @@ static RPCHelpMan smsgview()
                     }
 
                     UniValue objM(UniValue::VOBJ);
-                    particl::PushTime(objM, "sent", msg.timestamp);
+                    bitvaluta::PushTime(objM, "sent", msg.timestamp);
                     objM.pushKV("from", sFrom);
                     objM.pushKV("to", sTo);
                     if (sEnc == "none") {
@@ -2634,19 +2634,19 @@ static RPCHelpMan smsgone()
     result.pushKV("msgid", sMsgId);
     result.pushKV("version", strprintf("%02x%02x", psmsg->version[0], psmsg->version[1]));
     result.pushKV("location", sType);
-    particl::PushTime(result, "received", smsgStored.timeReceived);
+    bitvaluta::PushTime(result, "received", smsgStored.timeReceived);
     result.pushKV("to", EncodeDestination(PKHash(smsgStored.addrTo)));
     //result.pushKV("addressoutbox", CBitcoinAddress(smsgStored.addrOutbox).ToString());
     result.pushKV("read", UniValue(bool(!(smsgStored.status & SMSG_MASK_UNREAD))));
 
-    particl::PushTime(result, "sent", psmsg->timestamp);
+    bitvaluta::PushTime(result, "sent", psmsg->timestamp);
     result.pushKV("paid", UniValue(psmsg->IsPaidVersion()));
 
     int64_t ttl = psmsg->m_ttl;
     result.pushKV("ttl", ttl);
     int nDaysRetention = ttl / smsg::SMSG_SECONDS_IN_DAY;
     result.pushKV("daysretention", nDaysRetention);
-    particl::PushTime(result, "expiration", psmsg->timestamp + ttl);
+    bitvaluta::PushTime(result, "expiration", psmsg->timestamp + ttl);
 
 
     smsg::MessageData msg;
@@ -2970,7 +2970,7 @@ static RPCHelpMan smsggetfeerate()
                 return result;
             }
 
-            result.pushKV("currentrate", particl::GetSmsgFeeRate(chainman, nullptr));
+            result.pushKV("currentrate", bitvaluta::GetSmsgFeeRate(chainman, nullptr));
             int fee_height = (chain_height / consensusParams.smsg_fee_period) * consensusParams.smsg_fee_period;
             result.pushKV("currentrateblockheight", fee_height);
 
@@ -2991,7 +2991,7 @@ static RPCHelpMan smsggetfeerate()
         pblockindex = chainman.ActiveChain()[nHeight];
     }
 
-    return particl::GetSmsgFeeRate(chainman, pblockindex);
+    return bitvaluta::GetSmsgFeeRate(chainman, pblockindex);
 },
     };
 }
@@ -3030,7 +3030,7 @@ static RPCHelpMan smsggetdifficulty()
         }
     }
 
-    uint32_t target_compact = particl::GetSmsgDifficulty(chainman, chain_time);
+    uint32_t target_compact = bitvaluta::GetSmsgDifficulty(chainman, chain_time);
     if (as_compact_target) {
         return (int)target_compact;
     }

@@ -53,7 +53,7 @@ struct CNodeStateStats {
     int64_t presync_height{-1};
     std::chrono::seconds time_offset{0};
 
-    // Particl
+    // Bitvaluta
     int m_chain_height = -1;
     int nDuplicateCount = 0;
     int nLooseHeadersCount = 0;
@@ -82,9 +82,9 @@ public:
         //! Whether or not the internal RNG behaves deterministically (this is
         //! a test-only option).
         bool deterministic_rng{false};
-        //! Particl - Keep banscore
+        //! Bitvaluta - Keep banscore
         size_t banscore{DISCOURAGEMENT_THRESHOLD};
-        bool automaticbans{particl::DEFAULT_AUTOMATIC_BANS};
+        bool automaticbans{bitvaluta::DEFAULT_AUTOMATIC_BANS};
     };
 
     static std::unique_ptr<PeerManager> make(CConnman& connman, AddrMan& addrman,
@@ -122,7 +122,7 @@ public:
     /* Public for unit testing. */
     virtual void UnitTestMisbehaving(NodeId peer_id, int howmuch=100) = 0;
 
-    /* Particl: Keep old functionality */
+    /* Bitvaluta: Keep old functionality */
     virtual void MisbehavingById(const NodeId pnode, const int howmuch, const std::string& message) = 0;
 
     /**
@@ -161,7 +161,7 @@ public:
     */
     virtual ServiceFlags GetDesirableServiceFlags(ServiceFlags services) const = 0;
 
-    /** Particl */
+    /** Bitvaluta */
     virtual NodeId GetBlockSource(const uint256 &hash) = 0;
     virtual void IncPersistentMisbehaviour(NodeId node_id, int howmuch) EXCLUSIVE_LOCKS_REQUIRED(cs_main) = 0;
     virtual bool IncPersistentDiscouraged(NodeId node_id) EXCLUSIVE_LOCKS_REQUIRED(cs_main) = 0;
@@ -177,9 +177,9 @@ public:
 
 NodeId GetBlockSource(const uint256 &hash) EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 
-namespace particl {
+namespace bitvaluta {
 int GetNumDOSStates() EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 void ClearDOSStates() EXCLUSIVE_LOCKS_REQUIRED(cs_main);
-} // namespace particl
+} // namespace bitvaluta
 
 #endif // BITCOIN_NET_PROCESSING_H

@@ -32,7 +32,7 @@
 
 #include <univalue.h>
 
-// Particl
+// Bitvaluta
 #include <key/extkey.h>
 #include <key/stealth.h>
 

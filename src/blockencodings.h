@@ -119,7 +119,7 @@ public:
     SERIALIZE_METHODS(CBlockHeaderAndShortTxIDs, obj)
     {
         READWRITE(obj.header);
-        if (obj.header.IsParticlVersion()) {
+        if (obj.header.IsBitvalutaVersion()) {
             READWRITE(obj.vchBlockSig, obj.nonce, Using<VectorFormatter<CustomUintFormatter<SHORTTXIDS_LENGTH>>>(obj.shorttxids), obj.prefilledtxn);
         } else {
             READWRITE(obj.nonce, Using<VectorFormatter<CustomUintFormatter<SHORTTXIDS_LENGTH>>>(obj.shorttxids), obj.prefilledtxn);
@@ -141,7 +141,7 @@ protected:
     const CTxMemPool* pool;
 public:
     CBlockHeader header;
-    std::vector<uint8_t> vchBlockSig; // Particl
+    std::vector<uint8_t> vchBlockSig; // Bitvaluta
 
     // Can be overridden for testing
     using CheckBlockFn = std::function<bool(const CBlock&, BlockValidationState&, const Consensus::Params&, bool, bool)>;

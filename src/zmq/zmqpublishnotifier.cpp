@@ -36,7 +36,7 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <util/strencodings.h>
 #include <smsg/securemessage.h>
 

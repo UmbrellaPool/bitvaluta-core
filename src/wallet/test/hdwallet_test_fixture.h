@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
-#define PARTICL_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
+#ifndef BITVALUTA_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
+#define BITVALUTA_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
 
 #include <test/util/setup_common.h>
 #include <test/util/random.h>
@@ -13,7 +13,7 @@
 
 class CHDWallet;
 
-/** Testing setup and teardown for particl wallet.
+/** Testing setup and teardown for bitvaluta wallet.
  */
 struct HDWalletTestingSetup: public TestingSetup {
     explicit HDWalletTestingSetup(const ChainType chain_type = ChainType::MAIN);
@@ -36,5 +36,5 @@ void StakeNBlocks(CHDWallet *pwallet, size_t nBlocks);
 bool CreateValidBlock(CHDWallet *pwallet, CBlock &block_out);
 uint256 AddTxn(CHDWallet *pwallet, CTxDestination &dest, OutputTypes input_type, OutputTypes output_type, CAmount amount, CAmount exploit_amount=0, std::string expect_error="");
 
-#endif // PARTICL_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
+#endif // BITVALUTA_WALLET_TEST_HDWALLET_TEST_FIXTURE_H
 

@@ -26,7 +26,7 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <key/stealth.h>               // For CTxDestination
 #include <key/extkey.h>                // For CTxDestination
 #include <wallet/hdwallettypes.h>
@@ -335,14 +335,14 @@ public:
     using ReservedBalanceChangedFn = std::function<void(CAmount value)>;
     virtual std::unique_ptr<Handler> handleReservedBalanceChanged(ReservedBalanceChangedFn fn) = 0;
 
-    virtual bool IsParticlWallet() = 0;
+    virtual bool IsBitvalutaWallet() = 0;
     virtual CAmount getReserveBalance() = 0;
     virtual bool ownDestination(const CTxDestination &dest) = 0;
     virtual bool isUnlockForStakingOnlySet() = 0;
 
     virtual CAmount getAvailableAnonBalance(const wallet::CCoinControl& coin_control) = 0;
     virtual CAmount getAvailableBlindBalance(const wallet::CCoinControl& coin_control) = 0;
-    virtual CHDWallet *getParticlWallet() = 0;
+    virtual CHDWallet *getBitvalutaWallet() = 0;
     virtual bool setReserveBalance(CAmount nValue) = 0;
     virtual void lockWallet() = 0;
     virtual bool setUnlockedForStaking() = 0;
@@ -456,7 +456,7 @@ struct WalletTx
     bool is_coinbase;
     bool operator<(const WalletTx& a) const { return GetHash() < a.GetHash(); }
 
-    // Particl
+    // Bitvaluta
     uint256 GetHash() const { return is_record ? irtx->first : tx->GetHash().ToUint256(); }
     bool is_coinstake{false};
     bool is_record{false};

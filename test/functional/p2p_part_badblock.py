@@ -5,7 +5,7 @@
 
 """Test that a block failing validation can't change or add to the block index."""
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import (
     CBlock,
     CInv,
@@ -21,7 +21,7 @@ from test_framework.util import (
 )
 
 
-class BadBlockTest(ParticlTestFramework):
+class BadBlockTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

@@ -26,32 +26,10 @@
 
 class CBlockIndex;
 
-namespace particl {
+namespace bitvaluta {
 static const uint32_t CHAIN_NO_GENESIS = 444444;
 static const uint32_t CHAIN_NO_STEALTH_SPEND = 444445; // used hardened
-
-class CImportedCoinbaseTxn
-{
-public:
-    CImportedCoinbaseTxn(uint32_t nHeightIn, uint256 hashIn) : nHeight(nHeightIn), hash(hashIn) {};
-    uint32_t nHeight;
-    uint256 hash; // hash of output data
-};
-
-class TreasuryFundSettings
-{
-public:
-    TreasuryFundSettings(std::string sAddrTo, int nMinTreasuryStakePercent_, int nTreasuryOutputPeriod_)
-        : sTreasuryFundAddresses(sAddrTo), nMinTreasuryStakePercent(nMinTreasuryStakePercent_), nTreasuryOutputPeriod(nTreasuryOutputPeriod_) {};
-    TreasuryFundSettings(std::string sAddrTo, int nMinTreasuryStakePercent_, int nTreasuryOutputPeriod_, CAmount nMinPayoutAmount_)
-        : sTreasuryFundAddresses(sAddrTo), nMinTreasuryStakePercent(nMinTreasuryStakePercent_), nTreasuryOutputPeriod(nTreasuryOutputPeriod_), nMinPayoutAmount(nMinPayoutAmount_) {};
-
-    std::string sTreasuryFundAddresses;
-    int nMinTreasuryStakePercent; // [0, 100]
-    int nTreasuryOutputPeriod; // treasury fund output is created every n blocks
-    CAmount nMinPayoutAmount{0};
-};
-} // namespace particl
+} // namespace bitvaluta
 
 typedef std::map<int, uint256> MapCheckpoints;
 
@@ -199,10 +177,8 @@ public:
     static std::unique_ptr<CChainParams> Main();
     static std::unique_ptr<CChainParams> TestNet();
 
-    // Particl
+    // Bitvaluta
     int BIP44ID() const { return nBIP44ID; }
-    void SetOld();
-    Consensus::Params& GetConsensus_nc() { assert(GetChainType() == ChainType::REGTEST); return consensus; }
 
     uint32_t GetModifierInterval() const { return nModifierInterval; }
     uint32_t GetStakeMinConfirmations() const { return nStakeMinConfirmations; }
@@ -211,15 +187,6 @@ public:
 
     uint32_t GetStakeTimestampMask(int nHeight) const { return nStakeTimestampMask; }
     int64_t GetCoinYearReward(int64_t nTime) const;
-
-    const particl::TreasuryFundSettings *GetTreasuryFundSettings(int64_t nTime) const;
-    const std::vector<std::pair<int64_t, particl::TreasuryFundSettings> > &GetTreasuryFundSettings() const {return vTreasuryFundSettings;};
-    bool PushTreasuryFundSettings(int64_t time_from, particl::TreasuryFundSettings &settings);
-
-    int64_t GetMaxSmsgFeeRateDelta(int64_t smsg_fee_prev, int64_t time) const;
-
-    bool CheckImportCoinbase(int nHeight, uint256 &hash) const;
-    uint32_t GetLastImportHeight() const { return consensus.nLastImportHeight; }
 
     const std::vector<unsigned char>& Bech32Prefix(Base58Type type) const { return bech32Prefixes[type]; }
     bool IsBech32Prefix(const std::vector<unsigned char> &vchPrefixIn) const;
@@ -252,14 +219,7 @@ protected:
     std::vector<AssumeutxoData> m_assumeutxo_data;
     ChainTxData chainTxData;
 
-    // Particl
-    void SetLastImportHeight()
-    {
-        consensus.nLastImportHeight = 0;
-        for (const auto cth : vImportedCoinbaseTxns) {
-            consensus.nLastImportHeight = std::max(consensus.nLastImportHeight, cth.nHeight);
-        }
-    }
+    // Bitvaluta
     int nBIP44ID = (int)0x80000001;
     std::vector<unsigned char> bech32Prefixes[MAX_BASE58_TYPES];
     uint32_t nModifierInterval = 10 * 60;    // seconds to elapse before new modifier is computed
@@ -269,9 +229,6 @@ protected:
 
     uint32_t nStakeTimestampMask = (1 << 4) - 1; // 4 bits, every kernel stake hash will change every 16 seconds
     int64_t nCoinYearReward = 2 * CENT; // 2% per year, See GetCoinYearReward
-
-    std::vector<particl::CImportedCoinbaseTxn> vImportedCoinbaseTxns;
-    std::vector<std::pair<int64_t, particl::TreasuryFundSettings> > vTreasuryFundSettings;
 };
 
 std::optional<ChainType> GetNetworkForMagic(const MessageStartChars& pchMessageStart);

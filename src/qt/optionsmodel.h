@@ -149,7 +149,7 @@ private:
     static QString FontChoiceToString(const OptionsModel::FontChoice&);
     static FontChoice FontChoiceFromString(const QString&);
 
-    // Particl
+    // Bitvaluta
     bool fShowIncomingStakeNotifications;
     bool show_zero_value_coinstakes;
     CAmount nReserveBalance;

@@ -31,7 +31,7 @@
 
 #include <univalue.h>
 
-// Particl
+// Bitvaluta
 #include <wallet/hdwallet.h>
 
 
@@ -234,7 +234,7 @@ RPCHelpMan importaddress()
             "Note: Use \"getwalletinfo\" to query the scanning progress.\n"
             "Note: This command is only compatible with legacy wallets. Use \"importdescriptors\" for descriptor wallets.\n",
                 {
-                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The Particl address (or hex-encoded script)"},
+                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The Bitvaluta address (or hex-encoded script)"},
                     {"label", RPCArg::Type::STR, RPCArg::Default{""}, "An optional label"},
                     {"rescan", RPCArg::Type::BOOL, RPCArg::Default{true}, "Scan the chain and mempool for wallet transactions."},
                     {"p2sh", RPCArg::Type::BOOL, RPCArg::Default{false}, "Add the P2SH version of the script as well"},
@@ -307,7 +307,7 @@ RPCHelpMan importaddress()
 
             pwallet->ImportScriptPubKeys(strLabel, scripts, /*have_solving_data=*/false, /*apply_label=*/true, /*timestamp=*/1);
         } else {
-            throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Particl address or script");
+            throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Bitvaluta address or script");
         }
     }
     if (fRescan)
@@ -561,10 +561,10 @@ RPCHelpMan importwallet()
                     UniValue inj;
                     inj.read(sJson);
 
-                    if (!IsParticlWallet(pwallet.get())) {
+                    if (!IsBitvalutaWallet(pwallet.get())) {
                         throw JSONRPCError(RPC_INVALID_PARAMETER, "Legacy wallet");
                     }
-                    if (!GetParticlWallet(pwallet.get())->LoadJson(inj, sError)) {
+                    if (!GetBitvalutaWallet(pwallet.get())->LoadJson(inj, sError)) {
                         throw JSONRPCError(RPC_WALLET_ERROR, "LoadJson failed " + sError);
                     }
                 }
@@ -673,7 +673,7 @@ RPCHelpMan dumpprivkey()
                 "Then the importprivkey can be used with this output\n"
                 "Note: This command is only compatible with legacy wallets.\n",
                 {
-                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The particl address for the private key"},
+                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The bitvaluta address for the private key"},
                 },
                 {
                     RPCResult{"Default", RPCResult::Type::STR, "", "The private key"},
@@ -701,13 +701,13 @@ RPCHelpMan dumpprivkey()
     std::string strAddress = request.params[0].get_str();
     CTxDestination dest = DecodeDestination(strAddress);
     if (!IsValidDestination(dest)) {
-        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Particl address");
+        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Bitvaluta address");
     }
 
-    if (IsParticlWallet(pwallet.get())) {
+    if (IsBitvalutaWallet(pwallet.get())) {
         CExtPubKey *pek = std::get_if<CExtPubKey>(&dest);
         if (pek) {
-            CHDWallet *phdw = GetParticlWallet(pwallet.get());
+            CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
             LOCK_ASSERTION(phdw->cs_wallet);
             CKeyID id = pek->GetID();
             CStoredExtKey sek;
@@ -729,7 +729,7 @@ RPCHelpMan dumpprivkey()
 
         CStealthAddress *psx = std::get_if<CStealthAddress>(&dest);
         if (psx) {
-            const CHDWallet *phdw = GetParticlWallet(pwallet.get());
+            const CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
             CKey kSpend;
             CStealthAddress sx = *psx;
             bool have_scan = phdw->GetStealthAddressScanKey(sx);
@@ -884,12 +884,12 @@ RPCHelpMan dumpwallet()
         }
     }
 
-    if (IsParticlWallet(pwallet.get())) {
+    if (IsBitvalutaWallet(pwallet.get())) {
         std::string sError;
         file << "\n# --- Begin JSON --- \n";
 
         UniValue rv(UniValue::VOBJ);
-        if (!GetParticlWallet(pwallet.get())->DumpJson(rv, sError)) {
+        if (!GetBitvalutaWallet(pwallet.get())->DumpJson(rv, sError)) {
             throw JSONRPCError(RPC_WALLET_ERROR, "DumpJson failed " + sError);
         }
         file << rv.write(1);
@@ -1532,7 +1532,7 @@ RPCHelpMan importmulti()
                                       "block from time %d, which is after or within %d seconds of key creation, and "
                                       "could contain transactions pertaining to the key. As a result, transactions "
                                       "and coins using this key may not appear in the wallet. This error could be "
-                                      "caused by pruning or data corruption (see particld log for details) and could "
+                                      "caused by pruning or data corruption (see bitvalutad log for details) and could "
                                       "be dealt with by downloading and rescanning the relevant blocks (see -reindex "
                                       "option and rescanblockchain RPC).",
                                 GetImportTimestamp(request, now), scannedTime - TIMESTAMP_WINDOW - 1, TIMESTAMP_WINDOW)));
@@ -1830,7 +1830,7 @@ RPCHelpMan importdescriptors()
                                       "block from time %d, which is after or within %d seconds of key creation, and "
                                       "could contain transactions pertaining to the desc. As a result, transactions "
                                       "and coins using this desc may not appear in the wallet. This error could be "
-                                      "caused by pruning or data corruption (see particld log for details) and could "
+                                      "caused by pruning or data corruption (see bitvalutad log for details) and could "
                                       "be dealt with by downloading and rescanning the relevant blocks (see -reindex "
                                       "option and rescanblockchain RPC).",
                                 GetImportTimestamp(request, now), scanned_time - TIMESTAMP_WINDOW - 1, TIMESTAMP_WINDOW)));

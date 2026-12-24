@@ -168,12 +168,12 @@ std::string ShellQuoteIfNeeded(const std::string& s)
 
 std::string HelpExampleCli(const std::string& methodname, const std::string& args)
 {
-    return "> particl-cli " + methodname + " " + args + "\n";
+    return "> bitvaluta-cli " + methodname + " " + args + "\n";
 }
 
 std::string HelpExampleCliNamed(const std::string& methodname, const RPCArgList& args)
 {
-    std::string result = "> particl-cli -named " + methodname;
+    std::string result = "> bitvaluta-cli -named " + methodname;
     for (const auto& argpair: args) {
         const auto& value = argpair.second.isStr()
                 ? argpair.second.get_str()
@@ -1460,7 +1460,7 @@ void PushWarnings(const std::vector<bilingual_str>& warnings, UniValue& obj)
     obj.pushKV("warnings", BilingualStringsToUniValue(warnings));
 }
 
-namespace particl {
+namespace bitvaluta {
 void PushTime(UniValue &o, const char *name, int64_t nTime)
 {
     o.pushKV(name, nTime);
@@ -1489,4 +1489,4 @@ void PushTime(UniValue &o, const char *name, int64_t nTime)
         o.pushKV(sName, cTime);
     }
 }
-} // namespace particl
+} // namespace bitvaluta

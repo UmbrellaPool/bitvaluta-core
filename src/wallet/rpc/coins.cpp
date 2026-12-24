@@ -30,7 +30,7 @@ static CAmount GetReceived(const CWallet& wallet, const UniValue& params, bool b
         // Get the address
         CTxDestination dest = DecodeDestination(params[0].get_str());
         if (!IsValidDestination(dest)) {
-            throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Particl address");
+            throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Bitvaluta address");
         }
         addresses.emplace_back(dest);
     }
@@ -67,7 +67,7 @@ static CAmount GetReceived(const CWallet& wallet, const UniValue& params, bool b
         {
             continue;
         }
-        if (wallet.IsParticlWallet()) {
+        if (wallet.IsBitvalutaWallet()) {
             for (auto &txout : wtx.tx->vpout) {
                 if (txout->IsStandardOutput()) {
                     if (output_scripts.count(*txout->GetPScriptPubKey()) > 0) {
@@ -92,7 +92,7 @@ RPCHelpMan getreceivedbyaddress()
     return RPCHelpMan{"getreceivedbyaddress",
                 "\nReturns the total amount received by the given address in transactions with at least minconf confirmations.\n",
                 {
-                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The particl address for transactions."},
+                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The bitvaluta address for transactions."},
                     {"minconf", RPCArg::Type::NUM, RPCArg::Default{1}, "Only include transactions confirmed at least this many times."},
                     {"include_immature_coinbase", RPCArg::Type::BOOL, RPCArg::Default{false}, "Include immature coinbase transactions."},
                 },
@@ -248,7 +248,7 @@ RPCHelpMan lockunspent()
                 "\nUpdates list of temporarily unspendable outputs.\n"
                 "Temporarily lock (unlock=false) or unlock (unlock=true) specified transaction outputs.\n"
                 "If no transaction outputs are specified when unlocking then all current locked transaction outputs are unlocked.\n"
-                "A locked transaction output will not be chosen by automatic coin selection, when spending particl.\n"
+                "A locked transaction output will not be chosen by automatic coin selection, when spending bitvaluta.\n"
                 "Manually selected coins are automatically unlocked.\n"
                 "Locks are stored in memory only, unless persistent=true, in which case they will be written to the\n"
                 "wallet database and loaded on node start. Unwritten (persistent=false) locks are always cleared\n"
@@ -332,10 +332,10 @@ RPCHelpMan lockunspent()
 
         const COutPoint outpt(txid, nOutput);
 
-        if (IsParticlWallet(pwallet.get()))  {
+        if (IsBitvalutaWallet(pwallet.get()))  {
             const auto it = pwallet->mapWallet.find(outpt.hash);
             if (it == pwallet->mapWallet.end()) {
-                CHDWallet *phdw = GetParticlWallet(pwallet.get());
+                CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
                 const auto it = phdw->mapRecords.find(outpt.hash);
                 if (it == phdw->mapRecords.end()) {
                     throw JSONRPCError(RPC_INVALID_PARAMETER, "Invalid parameter, unknown transaction");
@@ -504,8 +504,8 @@ RPCHelpMan getbalances()
 
     LOCK(wallet.cs_wallet);
 
-    if (IsParticlWallet(&wallet)) {
-        const CHDWallet *pwhd = GetParticlWallet(&wallet);
+    if (IsBitvalutaWallet(&wallet)) {
+        const CHDWallet *pwhd = GetBitvalutaWallet(&wallet);
         CHDWalletBalances bal;
         pwhd->GetBalances(bal);
 
@@ -597,9 +597,9 @@ RPCHelpMan listunspent()
                 {
                     {"minconf", RPCArg::Type::NUM, RPCArg::Default{1}, "The minimum confirmations to filter"},
                     {"maxconf", RPCArg::Type::NUM, RPCArg::Default{9999999}, "The maximum confirmations to filter"},
-                    {"addresses", RPCArg::Type::ARR, RPCArg::Default{UniValue::VARR}, "The particl addresses to filter",
+                    {"addresses", RPCArg::Type::ARR, RPCArg::Default{UniValue::VARR}, "The bitvaluta addresses to filter",
                         {
-                            {"address", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "particl address"},
+                            {"address", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "bitvaluta address"},
                         },
                     },
                     {"include_unsafe", RPCArg::Type::BOOL, RPCArg::Default{true}, "Include outputs that are not safe to spend\n"
@@ -623,8 +623,8 @@ RPCHelpMan listunspent()
                         {
                             {RPCResult::Type::STR_HEX, "txid", "the transaction id"},
                             {RPCResult::Type::NUM, "vout", "the vout value"},
-                            {RPCResult::Type::STR, "address", /*optional=*/true, "the particl address"},
-                            {RPCResult::Type::STR, "coldstaking_address", /*optional=*/true, "the particl address this output must stake on"},
+                            {RPCResult::Type::STR, "address", /*optional=*/true, "the bitvaluta address"},
+                            {RPCResult::Type::STR, "coldstaking_address", /*optional=*/true, "the bitvaluta address this output must stake on"},
                             {RPCResult::Type::STR, "label", /*optional=*/true, "The associated label, or \"\" for the default label"},
                             {RPCResult::Type::STR, "scriptPubKey", "the script key"},
                             {RPCResult::Type::STR_AMOUNT, "amount", "the transaction output amount in " + CURRENCY_UNIT},
@@ -681,7 +681,7 @@ RPCHelpMan listunspent()
             const UniValue& input = inputs[idx];
             CTxDestination dest = DecodeDestination(input.get_str());
             if (!IsValidDestination(dest)) {
-                throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, std::string("Invalid Particl address: ") + input.get_str());
+                throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, std::string("Invalid Bitvaluta address: ") + input.get_str());
             }
             if (!destinations.insert(dest).second) {
                 throw JSONRPCError(RPC_INVALID_PARAMETER, std::string("Invalid parameter, duplicated address: ") + input.get_str());
@@ -860,11 +860,11 @@ RPCHelpMan listunspent()
         if (avoid_reuse) entry.pushKV("reused", reused);
         entry.pushKV("safe", out.safe);
 
-        if (IsParticlWallet(pwallet.get())) {
-            const CHDWallet *phdw = GetParticlWallet(pwallet.get());
+        if (IsBitvalutaWallet(pwallet.get())) {
+            const CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
             LOCK_ASSERTION(phdw->cs_wallet);
             CKeyID stakingKeyID;
-            bool fStakeable = particl::ExtractStakingKeyID(scriptPubKey, stakingKeyID);
+            bool fStakeable = bitvaluta::ExtractStakingKeyID(scriptPubKey, stakingKeyID);
             if (fStakeable) {
                 isminetype mine = phdw->IsMine(stakingKeyID);
                 if (!(mine & ISMINE_SPENDABLE)

@@ -131,7 +131,7 @@ public:
     //! Version
     std::optional<uint32_t> m_version;
 
-    //! Particl
+    //! Bitvaluta
     int nCoinType = OUTPUT_STANDARD;
     mutable bool fHaveAnonOutputs = false;
     mutable bool fNeedHardwareKey = false;
@@ -232,7 +232,7 @@ public:
         return it->second.GetPosition();
     }
 
-    // Particl
+    // Bitvaluta
     size_t NumSelected();
     bool SetKeyFromInputData(const CKeyID &idk, CKey &key) const;
     std::set<int> setSubtractFeeFromOutputs; // Pass through for FundTransaction

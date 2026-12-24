@@ -32,7 +32,7 @@ static void WalletCreate(CWallet* wallet_instance, uint64_t wallet_creation_flag
 {
     LOCK(wallet_instance->cs_wallet);
 
-    if (fParticlMode) {
+    if (true) {
         wallet_instance->InitWalletFlags(wallet_creation_flags);
         return;
     }
@@ -62,7 +62,7 @@ static std::shared_ptr<CWallet> MakeWallet(const std::string& name, const fs::pa
     }
 
     // dummy chain interface
-    std::shared_ptr<CWallet> wallet_instance(fParticlMode
+    std::shared_ptr<CWallet> wallet_instance(true
         ? std::shared_ptr<CWallet>(new CHDWallet(/*chain=*/nullptr, name, std::move(database)), WalletToolReleaseWallet)
         : std::shared_ptr<CWallet>(new CWallet(/*chain=*/nullptr, name, std::move(database)), WalletToolReleaseWallet));
     DBErrors load_wallet_ret;
@@ -148,10 +148,10 @@ bool ExecuteWalletToolFunc(const ArgsManager& args, const std::string& command)
         ReadDatabaseArgs(args, options);
         options.require_create = true;
         // If -legacy is set, use it. Otherwise default to false.
-        bool make_legacy = args.GetBoolArg("-legacy", fParticlMode ? true : false);
+        bool make_legacy = args.GetBoolArg("-legacy", true);
         // If neither -legacy nor -descriptors is set, default to true. If -descriptors is set, use its value.
         bool make_descriptors = (!args.IsArgSet("-descriptors") && !args.IsArgSet("-legacy")) || (args.IsArgSet("-descriptors") && args.GetBoolArg("-descriptors", true));
-        if (fParticlMode) {
+        if (true) {
             make_descriptors = false;
         }
         if (make_legacy && make_descriptors) {
@@ -220,7 +220,7 @@ bool ExecuteWalletToolFunc(const ArgsManager& args, const std::string& command)
             tfm::format(std::cerr, "%s\n", error.original);
             return ret;
         }
-        tfm::format(std::cout, "The dumpfile may contain private keys. To ensure the safety of your Particl, do not share the dumpfile.\n");
+        tfm::format(std::cout, "The dumpfile may contain private keys. To ensure the safety of your Bitvaluta, do not share the dumpfile.\n");
         return ret;
     } else if (command == "createfromdump") {
         bilingual_str error;

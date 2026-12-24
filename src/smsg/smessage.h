@@ -3,8 +3,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_SMSG_SMESSAGE_H
-#define PARTICL_SMSG_SMESSAGE_H
+#ifndef BITVALUTA_SMSG_SMESSAGE_H
+#define BITVALUTA_SMSG_SMESSAGE_H
 
 #include <interfaces/handler.h>
 #include <interfaces/node.h>
@@ -579,4 +579,4 @@ double GetDifficulty(const Consensus::Params &consensus, uint32_t compact);
 
 extern smsg::CSMSG smsgModule;
 
-#endif // PARTICL_SMSG_SMESSAGE_H
+#endif // BITVALUTA_SMSG_SMESSAGE_H

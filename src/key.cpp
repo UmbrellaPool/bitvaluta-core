@@ -17,7 +17,7 @@
 #include <secp256k1_schnorrsig.h>
 #include <secp256k1_ecdh.h>
 
-// Particl
+// Bitvaluta
 #include <blind.h>
 #include <key/stealth.h>
 
@@ -506,13 +506,13 @@ static void ECC_Stop() {
 ECC_Context::ECC_Context()
 {
     ECC_Start();
-    particl::ECC_Start_Stealth();
-    particl::ECC_Start_Blinding();
+    bitvaluta::ECC_Start_Stealth();
+    bitvaluta::ECC_Start_Blinding();
 }
 
 ECC_Context::~ECC_Context()
 {
-    particl::ECC_Stop_Blinding();
-    particl::ECC_Stop_Stealth();
+    bitvaluta::ECC_Stop_Blinding();
+    bitvaluta::ECC_Stop_Stealth();
     ECC_Stop();
 }

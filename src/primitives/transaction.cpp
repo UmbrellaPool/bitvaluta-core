@@ -235,7 +235,7 @@ Txid CMutableTransaction::GetHash() const
 
 bool CTransaction::ComputeHasWitness() const
 {
-    if (IsParticlVersion() && vin.size()) return true;
+    if (IsBitvalutaVersion() && vin.size()) return true;
     return std::any_of(vin.begin(), vin.end(), [](const auto& input) {
         return !input.scriptWitness.IsNull();
     });
@@ -248,7 +248,7 @@ Txid CTransaction::ComputeHash() const
 
 Wtxid CTransaction::ComputeWitnessHash() const
 {
-    if (!IsParticlVersion() && !HasWitness()) {
+    if (!IsBitvalutaVersion() && !HasWitness()) {
         return Wtxid::FromUint256(hash.ToUint256());
     }
     return Wtxid::FromUint256((HashWriter{} << TX_WITH_WITNESS(*this)).GetHash());
@@ -356,7 +356,7 @@ std::string CTransaction::ToString() const
         GetHash().ToString().substr(0,10),
         version,
         vin.size(),
-        (version & 0xFF) < PARTICL_TXN_VERSION ? vout.size() : vpout.size(),
+        (version & 0xFF) < BITVALUTA_TXN_VERSION ? vout.size() : vpout.size(),
         nLockTime);
     for (const auto& tx_in : vin)
         str += "    " + tx_in.ToString() + "\n";

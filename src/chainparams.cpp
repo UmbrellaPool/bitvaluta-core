@@ -134,20 +134,6 @@ void SelectParams(const ChainType chain)
     globalChainParams = CreateChainParams(gArgs, chain);
 }
 
-void SetOldParams(std::unique_ptr<CChainParams> &params)
-{
-    params->SetOld();
-}
-
-void ResetParams(const ChainType chain, bool fParticlModeIn)
-{
-    // Hack to pass old unit tests
-    globalChainParams = CreateChainParams(gArgs, chain);
-    if (!fParticlModeIn) {
-        SetOldParams(globalChainParams);
-    }
-}
-
 bool HaveParams()
 {
     return globalChainParams.get();

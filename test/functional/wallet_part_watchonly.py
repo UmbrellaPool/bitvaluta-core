@@ -3,10 +3,10 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import ParticlTestFramework, isclose
+from test_framework.test_bitvaluta import BitvalutaTestFramework, isclose
 
 
-class WalletParticlWatchOnlyTest(ParticlTestFramework):
+class WalletBitvalutaWatchOnlyTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3
@@ -118,4 +118,4 @@ class WalletParticlWatchOnlyTest(ParticlTestFramework):
 
 
 if __name__ == '__main__':
-    WalletParticlWatchOnlyTest().main()
+    WalletBitvalutaWatchOnlyTest().main()

@@ -183,7 +183,7 @@ void CHDWallet::AddOptions(ArgsManager& argsman)
     argsman.AddArg("-minstakeinterval=<n>", "Minimum time in seconds between successful stakes (default: 0)", ArgsManager::ALLOW_ANY, OptionsCategory::PART_STAKING);
     argsman.AddArg("-minersleep=<n>", "Milliseconds between stake attempts. Lowering this param will not result in more stakes. (default: 500)", ArgsManager::ALLOW_ANY, OptionsCategory::PART_STAKING);
     argsman.AddArg("-reservebalance=<amount>", "Ensure available balance remains above reservebalance. (default: 0)", ArgsManager::ALLOW_ANY, OptionsCategory::PART_STAKING);
-    argsman.AddArg("-treasurydonationpercent=<n>", "Percentage of block reward donated to the treasury fund, overridden by system minimum. (default: 0)", ArgsManager::ALLOW_ANY, OptionsCategory::PART_STAKING);
+
 
     return;
 }
@@ -231,7 +231,6 @@ bool CHDWallet::ProcessStakingSettings(std::string &sError)
     nStakeSplitThreshold = 2000 * COIN;
     m_min_stakeable_value = 1;
     nMaxStakeCombine = 3;
-    nWalletTreasuryFundCedePercent = gArgs.GetIntArg("-treasurydonationpercent", 0);
     m_reward_address = CNoDestination();
     m_smsg_fee_rate_target = 0;
     m_smsg_difficulty_target = 0;
@@ -272,12 +271,6 @@ bool CHDWallet::ProcessStakingSettings(std::string &sError)
         }
 
         if (!json["treasurydonationpercent"].isNull()) {
-            try { nWalletTreasuryFundCedePercent = json["treasurydonationpercent"].getInt<int>();
-            } catch (std::exception &e) {
-                AppendError(sError, "\"treasurydonationpercent\" not an integer.");
-            }
-        }
-
         if (!json["rewardaddress"].isNull()) {
             try { m_reward_address = DecodeDestination(json["rewardaddress"].get_str());
             } catch (std::exception &e) {
@@ -334,17 +327,6 @@ bool CHDWallet::ProcessStakingSettings(std::string &sError)
         nWalletTreasuryFundCedePercent = 0;
     } else
     if (nWalletTreasuryFundCedePercent > 100) {
-        WalletLogPrintf("%s: \"Warning treasurydonationpercent\" out of range %d, clamped to %d\n", __func__, nWalletTreasuryFundCedePercent, 100);
-        nWalletTreasuryFundCedePercent = 100;
-    }
-
-    return true;
-}
-
-bool CHDWallet::ProcessWalletSettings(std::string &sError)
-{
-    LogPrint(BCLog::HDWALLET, "%s ProcessWalletSettings\n", GetDisplayName());
-
     // Set defaults
     m_collapse_spent_mode = 0;
     m_min_collapse_depth = 3;
@@ -1689,7 +1671,7 @@ DBErrors CHDWallet::LoadWallet()
             */
         }
     }
-    if (idDefaultAccount.IsNull() && m_chain && m_warn_no_active_acc) { // If !m_chain, probably running from particl-wallet
+    if (idDefaultAccount.IsNull() && m_chain && m_warn_no_active_acc) { // If !m_chain, probably running from bitvaluta-wallet
         std::string sWarning = "Warning: Wallet " + GetName() + " has no active account, please view the readme.";
 #ifndef ENABLE_QT
         tfm::format(std::cout, "%s\n", sWarning.c_str());
@@ -2319,7 +2301,7 @@ CAmount CHDWallet::GetDebit(const CTxIn &txin, const isminefilter &filter) const
 
 CAmount CHDWallet::GetDebit(const CTransaction& tx, const isminefilter& filter) const
 {
-    if (!tx.IsParticlVersion())
+    if (!tx.IsBitvalutaVersion())
         return CWallet::GetDebit(tx, filter);
 
     CAmount nDebit = 0;
@@ -3480,7 +3462,7 @@ int CHDWallet::PostProcessTempRecipients(std::vector<CTempRecipient> &vecSend)
 bool CheckOutputValue(interfaces::Chain& chain, const CTempRecipient &r, const CTxOutBase *txbout, CAmount nFeeRet, std::string &sError)
 {
     if ((r.nType == OUTPUT_STANDARD &&
-         particl::IsDust(txbout, chain.relayDustFee())) ||
+         bitvaluta::IsDust(txbout, chain.relayDustFee())) ||
          (r.nType != OUTPUT_DATA &&
           r.nAmount < 0)) {
         if (r.fSubtractFeeFromAmount && nFeeRet > 0) {
@@ -3830,7 +3812,7 @@ int CHDWallet::AddStandardInputs(CWalletTx &wtx, CTransactionRecord &rtx,
     wtx.fTimeReceivedIsTxTime = true;
     wtx.fFromMe = true;
     CMutableTransaction txNew;
-    txNew.version = PARTICL_TXN_VERSION;
+    txNew.version = BITVALUTA_TXN_VERSION;
     txNew.vout.clear();
 
     if (coin_control.m_locktime) {
@@ -3960,7 +3942,7 @@ int CHDWallet::AddStandardInputs(CWalletTx &wtx, CTransactionRecord &rtx,
 
                 // Never create dust outputs; if we would, just
                 // add the dust to the fee.
-                if (particl::IsDust(&tempOut, coin_selection_params.m_discard_feerate)) {
+                if (bitvaluta::IsDust(&tempOut, coin_selection_params.m_discard_feerate)) {
                     nChangePosInOut = -1;
                     // Raise the fee after it may be subtracted from outputs
                     extra_fee_from_change += nChange;
@@ -4086,7 +4068,7 @@ int CHDWallet::AddStandardInputs(CWalletTx &wtx, CTransactionRecord &rtx,
                     if (!provider) {
                         return wserrorN(1, sError, __func__, "GetLegacyScriptPubKeyMan failed.");
                     }
-                    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_PARTICL, scriptPubKey, sigdata)) {
+                    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_BITVALUTA, scriptPubKey, sigdata)) {
                         return wserrorN(1, sError, __func__, "Dummy signature failed.");
                     }
                 }
@@ -4467,7 +4449,7 @@ int CHDWallet::AddBlindedInputs(CWalletTx &wtx, CTransactionRecord &rtx,
     wtx.fTimeReceivedIsTxTime = true;
     wtx.fFromMe = true;
     CMutableTransaction txNew;
-    txNew.version = PARTICL_TXN_VERSION;
+    txNew.version = BITVALUTA_TXN_VERSION;
     txNew.vout.clear();
 
     if (coinControl->m_locktime) {
@@ -4656,7 +4638,7 @@ int CHDWallet::AddBlindedInputs(CWalletTx &wtx, CTransactionRecord &rtx,
                     if (!provider) {
                         return wserrorN(1, sError, __func__, "GetSolvingProvider failed.");
                     }
-                    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_PARTICL, scriptPubKey, sigdata)) {
+                    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_BITVALUTA, scriptPubKey, sigdata)) {
                         return wserrorN(1, sError, __func__, "Dummy signature failed.");
                     }
                 }
@@ -5293,7 +5275,7 @@ int CHDWallet::AddAnonInputs(CWalletTx &wtx, CTransactionRecord &rtx,
     wtx.fTimeReceivedIsTxTime = true;
     wtx.fFromMe = true;
     CMutableTransaction txNew;
-    txNew.version = PARTICL_TXN_VERSION;
+    txNew.version = BITVALUTA_TXN_VERSION;
     txNew.vout.clear();
 
     txNew.nLockTime = 0;
@@ -5866,12 +5848,12 @@ bool CHDWallet::LoadToWallet(const uint256& hash, const UpdateWalletTxFn& fill_w
         if (wtxIn.IsCoinStake() && wtxIn.isAbandoned()) {
             int csHeight;
             if (wtxIn.tx->GetCoinStakeHeight(csHeight)
-                && csHeight > nBestHeight - (particl::MAX_STAKE_SEEN_SIZE * 1.5)) {
+                && csHeight > nBestHeight - (bitvaluta::MAX_STAKE_SEEN_SIZE * 1.5)) {
                 // Add to MapStakeSeen to prevent node submitting a block that would be rejected.
                 LOCK(cs_main);
                 const COutPoint &kernel = wtxIn.tx->vin[0].prevout;
                 uint256 hash = wtxIn.GetHash();
-                particl::AddToMapStakeSeen(kernel, hash);
+                bitvaluta::AddToMapStakeSeen(kernel, hash);
             }
         }
     }
@@ -8408,7 +8390,7 @@ int CHDWallet::InitAccountStealthV2Chains(CHDWalletDB *pwdb, CExtKeyAccount *sea
 
     CExtKey evStealthSpend;
     uint32_t nStealthSpend;
-    if (0 != sekAccount->DeriveKey(evStealthSpend, particl::CHAIN_NO_STEALTH_SPEND, nStealthSpend, true)) {
+    if (0 != sekAccount->DeriveKey(evStealthSpend, bitvaluta::CHAIN_NO_STEALTH_SPEND, nStealthSpend, true)) {
         return werrorN(1, "%s: Could not derive account chain keys.", __func__);
     }
 
@@ -9254,7 +9236,7 @@ bool CHDWallet::DummySignInput(CTxIn &tx_in, const CTxOutBaseRef &txout) const
     std::unique_ptr<SigningProvider> provider = GetSolvingProvider(scriptPubKey);
     SignatureData sigdata;
 
-    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_PARTICL, scriptPubKey, sigdata)) {
+    if (!ProduceSignature(*provider, DUMMY_SIGNATURE_CREATOR_BITVALUTA, scriptPubKey, sigdata)) {
         return false;
     }
     UpdateInput(tx_in, sigdata);
@@ -13409,7 +13391,7 @@ void CHDWallet::AvailableCoinsForStaking(std::vector<COutput> &vCoins, int64_t n
                     continue;
                 }
                 COutPoint kernel(Txid::FromUint256(wtxid), i);
-                if (!particl::CheckStakeUnused(kernel) ||
+                if (!bitvaluta::CheckStakeUnused(kernel) ||
                      IsSpent(kernel) ||
                      IsLockedCoin(kernel)) {
                     continue;
@@ -13417,7 +13399,7 @@ void CHDWallet::AvailableCoinsForStaking(std::vector<COutput> &vCoins, int64_t n
 
                 const CScript *pscriptPubKey = txout->GetPScriptPubKey();
                 CKeyID keyID;
-                if (!particl::ExtractStakingKeyID(*pscriptPubKey, keyID)) {
+                if (!bitvaluta::ExtractStakingKeyID(*pscriptPubKey, keyID)) {
                     continue;
                 }
 
@@ -13467,14 +13449,14 @@ void CHDWallet::AvailableCoinsForStaking(std::vector<COutput> &vCoins, int64_t n
                     continue;
                 }
                 COutPoint kernel(Txid::FromUint256(txid), r.n);
-                if (!particl::CheckStakeUnused(kernel) ||
+                if (!bitvaluta::CheckStakeUnused(kernel) ||
                     IsSpent(kernel) ||
                     IsLockedCoin(kernel)) {
                     continue;
                 }
 
                 CKeyID keyID;
-                if (!particl::ExtractStakingKeyID(r.scriptPubKey, keyID)) {
+                if (!bitvaluta::ExtractStakingKeyID(r.scriptPubKey, keyID)) {
                     continue;
                 }
 
@@ -13618,7 +13600,7 @@ bool CHDWallet::CreateCoinStake(unsigned int nBits, int64_t nTime, int nBlockHei
             whichType = Solver(*pscriptPubKey, vSolutions);
 
             if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
-                WalletLogPrintf("%s: Parsed kernel type=%d.\n", __func__, particl::FromTxoutType(whichType));
+                WalletLogPrintf("%s: Parsed kernel type=%d.\n", __func__, bitvaluta::FromTxoutType(whichType));
             }
             CKeyID spendId;
             if (whichType == TxoutType::PUBKEYHASH) {
@@ -13628,14 +13610,14 @@ bool CHDWallet::CreateCoinStake(unsigned int nBits, int64_t nTime, int nBlockHei
                 spendId = CKeyID(uint256(vSolutions[0]));
             } else {
                 if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
-                    WalletLogPrintf("%s: No support for kernel type=%d.\n", __func__, particl::FromTxoutType(whichType));
+                    WalletLogPrintf("%s: No support for kernel type=%d.\n", __func__, bitvaluta::FromTxoutType(whichType));
                 }
                 break;  // only support pay to address (pay to pubkey hash)
             }
 
             if (!GetKey(spendId, key)) {
                 if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
-                    WalletLogPrintf("%s: Failed to get key for kernel type=%d.\n", __func__, particl::FromTxoutType(whichType));
+                    WalletLogPrintf("%s: Failed to get key for kernel type=%d.\n", __func__, bitvaluta::FromTxoutType(whichType));
                 }
                 break;  // unable to find corresponding key
             }
@@ -13694,7 +13676,7 @@ bool CHDWallet::CreateCoinStake(unsigned int nBits, int64_t nTime, int nBlockHei
             txNew.vpout.clear();
 
             // Mark as coin stake transaction
-            txNew.version = PARTICL_TXN_VERSION;
+            txNew.version = BITVALUTA_TXN_VERSION;
             txNew.SetType(TXN_COINSTAKE);
 
             txNew.vin.push_back(CTxIn(pcoin.outpoint));
@@ -13791,68 +13773,16 @@ bool CHDWallet::CreateCoinStake(unsigned int nBits, int64_t nTime, int nBlockHei
         return false;
     }
 
-    // Process development fund
+    // No treasury fund - full reward to staker
     CTransactionRef txPrevCoinstake = nullptr;
-    CAmount nRewardOut;
-    const particl::TreasuryFundSettings *pTreasuryFundSettings = Params().GetTreasuryFundSettings(nTime);
-    if (!pTreasuryFundSettings || pTreasuryFundSettings->nMinTreasuryStakePercent < 0) {
-        nRewardOut = nReward;
-    } else {
-        int64_t nStakeSplit = std::max(pTreasuryFundSettings->nMinTreasuryStakePercent, nWalletTreasuryFundCedePercent);
-
-        CAmount nTreasuryPart = (nReward * nStakeSplit) / 100;
-        nRewardOut = nReward - nTreasuryPart;
-
-        CAmount nTreasuryBfwd = 0;
-        if (nBlockHeight > 1) { // genesis block is pow
-            LOCK(cs_main);
-            if (!particl::coinStakeCache.GetCoinStake(chain().getChainman()->ActiveChainstate(), pindexPrev->GetBlockHash(), txPrevCoinstake)) {
-                return werror("%s: Failed to get previous coinstake: %s.", __func__, pindexPrev->GetBlockHash().ToString());
-            }
-
-            if (!txPrevCoinstake->GetTreasuryFundCfwd(nTreasuryBfwd)) {
-                nTreasuryBfwd = 0;
-            }
-        }
-
-        CAmount nTreasuryCfwd = nTreasuryBfwd + nTreasuryPart;
-        if (nBlockHeight % pTreasuryFundSettings->nTreasuryOutputPeriod == 0 &&
-            nTreasuryBfwd >= pTreasuryFundSettings->nMinPayoutAmount) {
-            // Place treasury fund output
-            OUTPUT_PTR<CTxOutStandard> outTreasurySplit = MAKE_OUTPUT<CTxOutStandard>();
-            outTreasurySplit->nValue = nTreasuryCfwd;
-
-            CTxDestination dfDest = DecodeDestination(pTreasuryFundSettings->sTreasuryFundAddresses);
-            if (dfDest.index() == DI::_CNoDestination) {
-                return werror("%s: Failed to get treasury fund destination: %s.", __func__, pTreasuryFundSettings->sTreasuryFundAddresses);
-            }
-            outTreasurySplit->scriptPubKey = GetScriptForDestination(dfDest);
-
-            txNew.vpout.insert(txNew.vpout.begin() + 1, outTreasurySplit);
-        } else {
-            // Add to carried forward
-            std::vector<uint8_t> vCfwd(1), &vData = *txNew.vpout[0]->GetPData();
-            vCfwd[0] = DO_TREASURY_FUND_CFWD;
-            if (0 != part::PutVarInt(vCfwd, nTreasuryCfwd)) {
-                return werror("%s: PutVarInt failed: %d.", __func__, nTreasuryCfwd);
-            }
-            vData.insert(vData.end(), vCfwd.begin(), vCfwd.end());
-            CAmount test_cfwd = 0;
-            assert(ExtractCoinStakeInt64(vData, DO_TREASURY_FUND_CFWD, test_cfwd));
-            assert(test_cfwd == nTreasuryCfwd);
-        }
-        if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
-            WalletLogPrintf("%s: Coinstake reward split %d%%, treasury %s, reward %s.\n",
-                __func__, nStakeSplit, FormatMoney(nTreasuryPart), FormatMoney(nRewardOut));
-        }
-    }
+    CAmount nRewardOut = nReward;
 
     // Place SMSG fee rate
     if (nTime >= consensusParams.smsg_fee_time) {
         CAmount smsg_fee_rate = consensusParams.smsg_fee_msg_per_day_per_k;
         if (nBlockHeight > 1) { // genesis block is pow
             LOCK(cs_main);
-            if (!txPrevCoinstake && !particl::coinStakeCache.GetCoinStake(chain().getChainman()->ActiveChainstate(), pindexPrev->GetBlockHash(), txPrevCoinstake)) {
+            if (!txPrevCoinstake && !bitvaluta::coinStakeCache.GetCoinStake(chain().getChainman()->ActiveChainstate(), pindexPrev->GetBlockHash(), txPrevCoinstake)) {
                 return werror("%s: Failed to get previous coinstake: %s.", __func__, pindexPrev->GetBlockHash().ToString());
             }
             txPrevCoinstake->GetSmsgFeeRate(smsg_fee_rate);
@@ -13888,7 +13818,7 @@ bool CHDWallet::CreateCoinStake(unsigned int nBits, int64_t nTime, int nBlockHei
         uint32_t last_compact = consensusParams.smsg_min_difficulty, next_compact = m_smsg_difficulty_target;
         if (nBlockHeight > 1) { // genesis block is pow
             LOCK(cs_main);
-            if (!txPrevCoinstake && !particl::coinStakeCache.GetCoinStake(chain().getChainman()->ActiveChainstate(), pindexPrev->GetBlockHash(), txPrevCoinstake)) {
+            if (!txPrevCoinstake && !bitvaluta::coinStakeCache.GetCoinStake(chain().getChainman()->ActiveChainstate(), pindexPrev->GetBlockHash(), txPrevCoinstake)) {
                 return werror("%s: Failed to get previous coinstake: %s.", __func__, pindexPrev->GetBlockHash().ToString());
             }
             txPrevCoinstake->GetSmsgDifficulty(last_compact);
@@ -13994,8 +13924,8 @@ bool CHDWallet::SignBlock(node::CBlockTemplate *pblocktemplate, int nHeight, int
     CBlockIndex *pindexPrev = chain().getTip();
 
     CKey key;
-    pblock->nVersion = PARTICL_BLOCK_VERSION;
-    pblock->nBits = particl::GetNextTargetRequired(pindexPrev, consensusParams);
+    pblock->nVersion = BITVALUTA_BLOCK_VERSION;
+    pblock->nBits = bitvaluta::GetNextTargetRequired(pindexPrev, consensusParams);
     if (LogAcceptCategory(BCLog::POS, BCLog::Level::Debug)) {
         WalletLogPrintf("%s, nBits %d\n", __func__, pblock->nBits);
     }
@@ -14294,12 +14224,12 @@ void RestartStakingThreads(wallet::WalletContext &wallet_context, ChainstateMana
     StartThreadStakeMiner(wallet_context, chainman);
 }
 
-bool IsParticlWallet(const WalletStorage *win)
+bool IsBitvalutaWallet(const WalletStorage *win)
 {
     return win && dynamic_cast<const CHDWallet*>(win);
 }
 
-CHDWallet *GetParticlWallet(WalletStorage *win)
+CHDWallet *GetBitvalutaWallet(WalletStorage *win)
 {
     CHDWallet *rv;
     if (!win) {
@@ -14311,7 +14241,7 @@ CHDWallet *GetParticlWallet(WalletStorage *win)
     return rv;
 }
 
-const CHDWallet *GetParticlWallet(const WalletStorage *win)
+const CHDWallet *GetBitvalutaWallet(const WalletStorage *win)
 {
     const CHDWallet *rv;
     if (!win) {

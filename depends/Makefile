@@ -47,7 +47,7 @@ MULTIPROCESS ?=
 LTO ?=
 NO_HARDEN ?=
 FALLBACK_DOWNLOAD_PATH ?= https://bitcoincore.org/depends-sources
-# Particl
+# Bitvaluta
 PROTOBUF ?=
 NO_USB ?=
 

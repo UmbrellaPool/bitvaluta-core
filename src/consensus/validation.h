@@ -166,7 +166,6 @@ public:
     bool fBulletproofsActive = false;
     bool rct_active = false;
     int m_spend_height = 0;
-    bool m_particl_mode = false;
     bool m_skip_rangeproof = false;
     const Consensus::Params *m_consensus_params = nullptr;
     bool m_preserve_state = false; // Don't clear error during ActivateBestChain (debug)
@@ -188,7 +187,7 @@ public:
     CAmount tx_balances[6] = {0};
     std::set<CCmpPubKey> m_setHaveKI;
 
-    void SetStateInfo(int64_t time, int spend_height, const Consensus::Params& consensusParams, bool particl_mode, bool skip_rangeproof, bool in_block=false)
+    void SetStateInfo(int64_t time, int spend_height, const Consensus::Params& consensusParams, bool skip_rangeproof, bool in_block=false)
     {
         m_time = time;
         m_in_block = in_block;
@@ -199,7 +198,6 @@ public:
         if (spend_height > -1) {
             m_spend_height = spend_height; // Pass through connectblock->checkblock
         }
-        m_particl_mode = particl_mode;
         m_skip_rangeproof = skip_rangeproof;
 
         m_clamp_tx_version = time >= consensusParams.clamp_tx_version_time;
@@ -225,7 +223,6 @@ public:
         rct_active = state_from.rct_active;
         m_spend_height = state_from.m_spend_height;
 
-        m_particl_mode = state_from.m_particl_mode;
         m_skip_rangeproof = state_from.m_skip_rangeproof;
 
         m_clamp_tx_version = state_from.m_clamp_tx_version;

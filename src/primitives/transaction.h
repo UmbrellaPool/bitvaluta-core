@@ -25,14 +25,14 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <pubkey.h>
 #include <consensus/consensus.h>
 #include <secp256k1_rangeproof.h>
 
-static const uint8_t PARTICL_BLOCK_VERSION = 0xA0;
-static const uint8_t PARTICL_TXN_VERSION = 0xA0;
-static const uint8_t MAX_PARTICL_TXN_VERSION = 0xBF;
+static const uint8_t BITVALUTA_BLOCK_VERSION = 0xA0;
+static const uint8_t BITVALUTA_TXN_VERSION = 0xA0;
+static const uint8_t MAX_BITVALUTA_TXN_VERSION = 0xBF;
 static const uint8_t BTC_TXN_VERSION = 0x02;
 
 enum OutputTypes
@@ -84,9 +84,9 @@ inline const char* GetOutputTypeName(uint8_t type)
 bool ExtractCoinStakeInt64(const std::vector<uint8_t> &vData, DataOutputTypes get_type, CAmount &out);
 bool ExtractCoinStakeUint32(const std::vector<uint8_t> &vData, DataOutputTypes get_type, uint32_t &out);
 
-inline bool IsParticlTxVersion(uint32_t version)
+inline bool IsBitvalutaTxVersion(uint32_t version)
 {
-    return (version & 0xFF) >= PARTICL_TXN_VERSION && (version & 0xFF) <= MAX_PARTICL_TXN_VERSION;
+    return (version & 0xFF) >= BITVALUTA_TXN_VERSION && (version & 0xFF) <= MAX_BITVALUTA_TXN_VERSION;
 }
 
 /** An outpoint - a combination of a transaction hash and an index n into its vout */
@@ -730,7 +730,7 @@ void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& p
     tx.version = 0;
     s >> bv;
 
-    if (bv >= PARTICL_TXN_VERSION && bv <= MAX_PARTICL_TXN_VERSION) {
+    if (bv >= BITVALUTA_TXN_VERSION && bv <= MAX_BITVALUTA_TXN_VERSION) {
         tx.version = bv;
 
         s >> bv;
@@ -820,7 +820,7 @@ void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParam
 {
     const bool fAllowWitness = params.allow_witness;
 
-    if (IsParticlTxVersion(tx.version)) {
+    if (IsBitvalutaTxVersion(tx.version)) {
         uint8_t bv = tx.version & 0xFF;
         s << bv;
 
@@ -885,7 +885,7 @@ class CTransaction
 public:
     // Default transaction version.
     static const uint32_t CURRENT_VERSION=2;
-    static const uint32_t CURRENT_PARTICL_VERSION=0xA0;
+    static const uint32_t CURRENT_BITVALUTA_VERSION=0xA0;
 
     // The local variables are made const to prevent unintended modification
     // without updating the cached hash value. However, CTransaction is not
@@ -930,11 +930,11 @@ public:
         return vin.empty() && vout.empty() && vpout.empty();
     }
 
-    bool IsParticlVersion() const {
-        return IsParticlTxVersion(version);
+    bool IsBitvalutaVersion() const {
+        return IsBitvalutaTxVersion(version);
     }
 
-    int GetParticlVersion() const {
+    int GetBitvalutaVersion() const {
         return version & 0xFF;
     }
 
@@ -944,7 +944,7 @@ public:
 
     size_t GetNumVOuts() const
     {
-        return IsParticlTxVersion(version) ? vpout.size() : vout.size();
+        return IsBitvalutaTxVersion(version) ? vpout.size() : vout.size();
     }
 
     const Txid& GetHash() const LIFETIMEBOUND { return hash; }
@@ -968,7 +968,7 @@ public:
 
     bool IsCoinBase() const
     {
-        if (IsParticlVersion()) {
+        if (IsBitvalutaVersion()) {
             return (GetType() == TXN_COINBASE &&
                     vin.size() == 1 && vin[0].prevout.IsNull());
         }
@@ -1083,11 +1083,11 @@ struct CMutableTransaction
         version |= (type & 0xFF) << 8;
     }
 
-    bool IsParticlVersion() const {
-        return IsParticlTxVersion(version);
+    bool IsBitvalutaVersion() const {
+        return IsBitvalutaTxVersion(version);
     }
 
-    int GetParticlVersion() const {
+    int GetBitvalutaVersion() const {
         return version & 0xFF;
     }
 
@@ -1105,7 +1105,7 @@ struct CMutableTransaction
 
     size_t GetNumVOuts() const
     {
-        return IsParticlTxVersion(version) ? vpout.size() : vout.size();
+        return IsBitvalutaTxVersion(version) ? vpout.size() : vout.size();
     }
 
     /** Compute the hash of this CMutableTransaction. This is computed on the

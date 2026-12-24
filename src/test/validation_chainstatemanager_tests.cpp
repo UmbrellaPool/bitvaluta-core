@@ -25,7 +25,7 @@
 
 #include <boost/test/unit_test.hpp>
 
-// Particl
+// Bitvaluta
 #include <smsg/manager.h>
 
 using node::BlockManager;

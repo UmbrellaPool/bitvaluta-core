@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_INSIGHT_BALANCEINDEX_H
-#define PARTICL_INSIGHT_BALANCEINDEX_H
+#ifndef BITVALUTA_INSIGHT_BALANCEINDEX_H
+#define BITVALUTA_INSIGHT_BALANCEINDEX_H
 
 enum BalanceIndexType {
     BAL_IND_PLAIN_ADDED                 = 0,
@@ -40,4 +40,4 @@ public:
     }
 };
 
-#endif // PARTICL_INSIGHT_BALANCEINDEX_H
+#endif // BITVALUTA_INSIGHT_BALANCEINDEX_H

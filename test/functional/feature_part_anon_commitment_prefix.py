@@ -19,7 +19,7 @@ still verify), re-signs so the input signatures are valid over the modified
 transaction, and asserts consensus rejects it on the commitment alone.
 """
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.util import assert_raises_rpc_error
 
 
@@ -30,7 +30,7 @@ def flip_prefix(commit_hex: str) -> str:
     return mapping[pfx] + commit_hex[2:]
 
 
-class AnonCommitmentPrefixTest(ParticlTestFramework):
+class AnonCommitmentPrefixTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 1

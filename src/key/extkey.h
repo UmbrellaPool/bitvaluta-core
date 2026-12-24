@@ -3,8 +3,8 @@
 // Distributed under the MIT/X11 software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_KEY_EXTKEY_H
-#define PARTICL_KEY_EXTKEY_H
+#ifndef BITVALUTA_KEY_EXTKEY_H
+#define BITVALUTA_KEY_EXTKEY_H
 
 #include <config/bitcoin-config.h> // IWYU pragma: keep
 
@@ -947,4 +947,4 @@ std::string HDKeyIDToString(const CKeyID &id);
 
 std::string GetDefaultAccountPath();
 
-#endif // PARTICL_KEY_EXTKEY_H
+#endif // BITVALUTA_KEY_EXTKEY_H

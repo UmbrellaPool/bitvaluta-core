@@ -88,7 +88,7 @@ WalletTx MakeWalletTx(CWallet& wallet, const CWalletTx& wtx)
     for (const auto& txin : wtx.tx->vin) {
         result.txin_is_mine.emplace_back(InputIsMine(wallet, txin));
     }
-    if (wtx.tx->IsParticlVersion()) {
+    if (wtx.tx->IsBitvalutaVersion()) {
         size_t nv = wtx.tx->GetNumVOuts();
         result.txout_is_mine.reserve(nv);
         result.txout_address.reserve(nv);
@@ -227,8 +227,8 @@ class WalletImpl : public Wallet
 public:
     explicit WalletImpl(WalletContext& context, const std::shared_ptr<CWallet>& wallet) : m_context(context), m_wallet(wallet)
     {
-        if (::IsParticlWallet(wallet.get())) {
-            m_wallet_part = GetParticlWallet(wallet.get());
+        if (::IsBitvalutaWallet(wallet.get())) {
+            m_wallet_part = GetBitvalutaWallet(wallet.get());
         }
     }
 
@@ -328,7 +328,7 @@ public:
     {
         LOCK(m_wallet->cs_wallet);
         std::vector<WalletAddress> result;
-        if (::IsParticlWallet(m_wallet.get())) {
+        if (::IsBitvalutaWallet(m_wallet.get())) {
             for (const auto& item : m_wallet->m_address_book) {
                 if (item.second.IsChange()) continue;
                 std::string str_path;
@@ -438,7 +438,7 @@ public:
         CAmount& new_fee,
         CMutableTransaction& mtx) override
     {
-        if (::IsParticlWallet(m_wallet.get())) {
+        if (::IsBitvalutaWallet(m_wallet.get())) {
             return feebumper::CreateTotalBumpTransaction(m_wallet.get(), txid, coin_control, errors, old_fee, new_fee, mtx) ==
                 feebumper::Result::OK;
         } else {
@@ -794,7 +794,7 @@ public:
         return MakeSignalHandler(m_wallet_part->NotifyReservedBalanceChanged.connect(fn));
     }
 
-    bool IsParticlWallet() override
+    bool IsBitvalutaWallet() override
     {
         return m_wallet_part;
     }
@@ -836,7 +836,7 @@ public:
         return m_wallet_part->GetAvailableBlindBalance(&coin_control);
     }
 
-    CHDWallet *getParticlWallet() override
+    CHDWallet *getBitvalutaWallet() override
     {
         return m_wallet_part;
     }

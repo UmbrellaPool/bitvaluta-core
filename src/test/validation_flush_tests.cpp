@@ -36,7 +36,7 @@ BOOST_AUTO_TEST_CASE(getcoinscachesizestate)
         BOOST_TEST_MESSAGE("CCoinsViewCache memory usage: " << view.DynamicMemoryUsage());
     };
 
-    constexpr size_t MAX_COINS_CACHE_BYTES = 262144 + 512 + 64; // Inc for Particl
+    constexpr size_t MAX_COINS_CACHE_BYTES = 262144 + 512 + 64; // Inc for Bitvaluta
 
     // Without any coins in the cache, we shouldn't need to flush.
     BOOST_TEST(

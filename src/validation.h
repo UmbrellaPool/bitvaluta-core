@@ -1310,7 +1310,7 @@ public:
 
     ~ChainstateManager();
 
-    // Particl
+    // Bitvaluta
     bool HaveActiveChainstate() const EXCLUSIVE_LOCKS_REQUIRED(::cs_main) { return m_active_chainstate; };
     int64_t GetAdjustedTimeInt() const;
 };
@@ -1340,7 +1340,7 @@ bool IsBIP30Repeat(const CBlockIndex& block_index);
 /** Identifies blocks which coinbase output was subsequently overwritten in the UTXO set (see BIP30) */
 bool IsBIP30Unspendable(const CBlockIndex& block_index);
 
-namespace particl {
+namespace bitvaluta {
 static constexpr size_t MAX_STAKE_SEEN_SIZE = 1000;
 inline int64_t FutureDrift(int64_t nTime) { return nTime + 15; } // FutureDriftV2
 
@@ -1415,9 +1415,9 @@ bool RebuildRollingIndices(ChainstateManager &chainman, CTxMemPool *mempool);
 int64_t GetSmsgFeeRate(ChainstateManager &chainman, const CBlockIndex *pindex, bool reduce_height=false) EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 uint32_t GetSmsgDifficulty(ChainstateManager &chainman, uint64_t time, bool verify=false) EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 
-} // namespace particl
+} // namespace bitvaluta
 
-/** Exposed for Particl tests */
+/** Exposed for Bitvaluta tests */
 bool FlushStateToDisk(const CChainParams& chainParams, BlockValidationState &state, FlushStateMode mode, int nManualPruneHeight=0);
 bool FlushView(CCoinsViewCache *view, BlockValidationState& state, Chainstate &chainstate, bool fDisconnecting);
 

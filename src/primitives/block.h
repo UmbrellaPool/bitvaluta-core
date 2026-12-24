@@ -37,7 +37,7 @@ public:
 
     SERIALIZE_METHODS(CBlockHeader, obj) {
         READWRITE(obj.nVersion, obj.hashPrevBlock, obj.hashMerkleRoot);
-        if (obj.IsParticlVersion()) {
+        if (obj.IsBitvalutaVersion()) {
             READWRITE(obj.hashWitnessMerkleRoot);
         }
         READWRITE(obj.nTime, obj.nBits, obj.nNonce);
@@ -71,9 +71,9 @@ public:
         return (int64_t)nTime;
     }
 
-    bool IsParticlVersion() const
+    bool IsBitvalutaVersion() const
     {
-        return nVersion == PARTICL_BLOCK_VERSION;
+        return nVersion == BITVALUTA_BLOCK_VERSION;
     }
 };
 
@@ -130,7 +130,7 @@ public:
     SERIALIZE_METHODS(CBlock, obj)
     {
         READWRITE(AsBase<CBlockHeader>(obj), obj.vtx);
-        if (obj.nVersion == PARTICL_BLOCK_VERSION) {
+        if (obj.nVersion == BITVALUTA_BLOCK_VERSION) {
             READWRITE(obj.vchBlockSig);
         }
     }

@@ -76,7 +76,7 @@
 #include <tuple>
 #include <utility>
 
-// Particl
+// Bitvaluta
 #include <script/solver.h>
 #include <key_io.h>
 #include <net.h>
@@ -149,7 +149,7 @@ const CBlockIndex* Chainstate::FindForkInGlobalIndex(const CBlockLocator& locato
     return m_chain.Genesis();
 }
 
-namespace particl {
+namespace bitvaluta {
 static bool DelayBlock(BlockManager &blockman, const std::shared_ptr<const CBlock> &pblock, BlockValidationState &state) EXCLUSIVE_LOCKS_REQUIRED(cs_main);
 static void CheckDelayedBlocks(BlockManager &blockman, BlockValidationState &state, const uint256 &block_hash) LOCKS_EXCLUDED(cs_main);
 static void ClearSpentCache(Chainstate &chainstate, CDBBatch &batch, int height);
@@ -181,7 +181,7 @@ bool fVerifyingDB = false;
 static bool attempted_rct_index_repair = false;
 std::atomic_bool fSkipRangeproof(false);
 std::atomic_bool fBusyImporting(false);        // covers ActivateBestChain too
-} // namespace particl
+} // namespace bitvaluta
 
 
 bool CheckInputScripts(const CTransaction& tx, TxValidationState& state,
@@ -481,7 +481,7 @@ static bool CheckInputsFromMempoolAndCache(const CTransaction& tx, TxValidationS
         if (txFrom) {
             assert(txFrom->GetHash() == txin.prevout.hash);
             assert(txFrom->GetNumVOuts() > txin.prevout.n);
-            if (txFrom->IsParticlVersion()) {
+            if (txFrom->IsBitvalutaVersion()) {
                 assert(coin.Matches(txFrom->vpout[txin.prevout.n].get()));
             } else {
                 assert(txFrom->vout[txin.prevout.n] == coin.out);
@@ -550,7 +550,7 @@ public:
         /** Whether CPFP carveout and RBF carveout are granted. */
         const bool m_allow_carveouts;
 
-        /** Particl - test if tx would get in the mempool without considering locks */
+        /** Bitvaluta - test if tx would get in the mempool without considering locks */
         const bool m_ignore_locks;
 
         /** Parameters for single transaction mempool validation. */
@@ -857,7 +857,7 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
     std::unique_ptr<CTxMemPoolEntry>& entry = ws.m_entry;
 
     const Consensus::Params &consensus = Params().GetConsensus();
-    state.SetStateInfo(nAcceptTime, m_active_chainstate.m_chain.Height(), consensus, fParticlMode, (particl::fBusyImporting && particl::fSkipRangeproof));
+    state.SetStateInfo(nAcceptTime, m_active_chainstate.m_chain.Height(), consensus, (bitvaluta::fBusyImporting && bitvaluta::fSkipRangeproof));
 
     if (!CheckTransaction(tx, state)) {
         return false; // state filled in by CheckTransaction
@@ -878,7 +878,7 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
     }
 
     // Transactions smaller than 65 non-witness bytes are not relayed to mitigate CVE-2017-12842.
-    if (::GetSerializeSize(TX_NO_WITNESS(tx)) < (fParticlMode ? MIN_STANDARD_TX_NONWITNESS_SIZE_PART : MIN_STANDARD_TX_NONWITNESS_SIZE))
+    if (::GetSerializeSize(TX_NO_WITNESS(tx)) < (MIN_STANDARD_TX_NONWITNESS_SIZE_PART))
         return state.Invalid(TxValidationResult::TX_NOT_STANDARD, "tx-size-small");
 
     // Only accept nLockTime-using transactions that can be mined in the next
@@ -968,10 +968,10 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
     }
 
     if (state.m_has_anon_input && m_active_chainstate.m_blockman.m_opts.checkpeerheight &&
-        m_active_chainstate.m_chain.Height() < particl::GetNumBlocksOfPeers() - 1 &&
-        particl::PeerHeightsCredible(m_active_chainstate.m_chain.Tip())) {
+        m_active_chainstate.m_chain.Height() < bitvaluta::GetNumBlocksOfPeers() - 1 &&
+        bitvaluta::PeerHeightsCredible(m_active_chainstate.m_chain.Tip())) {
         LogPrintf("%s: Ignoring anon transaction while chain syncs height %d - peers %d.\n",
-            __func__, m_active_chainstate.m_chain.Height(), particl::GetNumBlocksOfPeers());
+            __func__, m_active_chainstate.m_chain.Height(), bitvaluta::GetNumBlocksOfPeers());
         return state.Error("Syncing");
     }
 
@@ -996,7 +996,7 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
     // Pass in m_view which has all of the relevant inputs cached. Note that, since m_view's
     // backend was removed, it no longer pulls coins from the mempool.
     const std::optional<LockPoints> lock_points{CalculateLockPointsAtTip(m_active_chainstate.m_chain.Tip(), m_view, tx)};
-    if (!args.m_test_accept || !args.m_ignore_locks)  // Particl: Only check m_ignore_locks when m_test_accept is true
+    if (!args.m_test_accept || !args.m_ignore_locks)  // Bitvaluta: Only check m_ignore_locks when m_test_accept is true
     if (!lock_points.has_value() || !CheckSequenceLocksAtTip(m_active_chainstate.m_chain.Tip(), *lock_points)) {
         return state.Invalid(TxValidationResult::TX_PREMATURE_SPEND, "non-BIP68-final");
     }
@@ -2136,13 +2136,13 @@ bool ChainstateManager::IsInitialBlockDownload() const
         return true;
     if (chain.Tip()->nChainWork < MinimumChainWork())
         return true;
-    if ((!fParticlMode || chain.Tip()->nHeight > COINBASE_MATURITY) &&
+    if ((!true || chain.Tip()->nHeight > COINBASE_MATURITY) &&
         chain.Tip()->Time() < Now<NodeSeconds>() - m_options.max_tip_age)
         return true;
-    if (fParticlMode && check_peer_height &&
-        (particl::GetNumPeers() < 1 ||
-         (chain.Tip()->nHeight < particl::GetNumBlocksOfPeers() - 10 &&
-          particl::PeerHeightsCredible(chain.Tip()))))
+    if (true && check_peer_height &&
+        (bitvaluta::GetNumPeers() < 1 ||
+         (chain.Tip()->nHeight < bitvaluta::GetNumBlocksOfPeers() - 10 &&
+          bitvaluta::PeerHeightsCredible(chain.Tip()))))
         return true;
     LogPrintf("Leaving InitialBlockDownload (latching to false)\n");
     m_cached_finished_ibd.store(true, std::memory_order_relaxed);
@@ -2411,8 +2411,8 @@ int ApplyTxInUndo(Coin&& undo, CCoinsViewCache& view, const COutPoint& out)
 
     if (view.HaveCoin(out)) fClean = false; // overwriting transaction output
 
-    if (undo.nHeight == 0 && // Genesis block txns are spendable in Particl
-        (!fParticlMode || out.hash != Params().GenesisBlock().vtx[0]->GetHash())) {
+    if (undo.nHeight == 0 && // Genesis block txns are spendable in Bitvaluta
+        (!true || out.hash != Params().GenesisBlock().vtx[0]->GetHash())) {
         // Missing undo metadata (height and coinbase). Older versions included this
         // information only in undo records for the last spend of a transactions'
         // outputs. This implies that it must be present for some other output of the same tx.
@@ -2452,8 +2452,7 @@ DisconnectResult Chainstate::DisconnectBlock(const CBlock& block, const CBlockIn
         return DISCONNECT_FAILED;
     }
 
-    if (fParticlMode) {
-        if (blockUndo.vtxundo.size() != block.vtx.size()) {
+    if (blockUndo.vtxundo.size() != block.vtx.size()) {
             // Count non coinbase txns, this should only happen in early blocks.
             size_t nExpectTxns = 0;
             for (auto &tx : block.vtx) {
@@ -2466,11 +2465,6 @@ DisconnectResult Chainstate::DisconnectBlock(const CBlock& block, const CBlockIn
                 return DISCONNECT_FAILED;
             }
         }
-    } else
-    if (blockUndo.vtxundo.size() + 1 != block.vtx.size()) {
-        LogError("DisconnectBlock(): block and undo data inconsistent\n");
-        return DISCONNECT_FAILED;
-    }
 
     int nVtxundo = (int)blockUndo.vtxundo.size()-1;
 
@@ -2480,7 +2474,7 @@ DisconnectResult Chainstate::DisconnectBlock(const CBlock& block, const CBlockIn
     // Note: the blocks specified here are different than the ones used in ConnectBlock because DisconnectBlock
     // unwinds the blocks in reverse. As a result, the inconsistency is not discovered until the earlier
     // blocks with the duplicate coinbase transactions are disconnected.
-    bool fEnforceBIP30 = fParticlMode || (!((pindex->nHeight==91842 && pindex->GetBlockHash() == uint256S("0x00000000000a4d0a398161ffc163c503763b1f4360639393e0e4c8e300e0caec")) ||
+    bool fEnforceBIP30 = true || (!((pindex->nHeight==91842 && pindex->GetBlockHash() == uint256S("0x00000000000a4d0a398161ffc163c503763b1f4360639393e0e4c8e300e0caec")) ||
                            (pindex->nHeight==91880 && pindex->GetBlockHash() == uint256S("0x00000000000743f190a18c5577a3c2d2a1f610ae9601ac046a38084ccb7cd721"))));
 
     // undo transactions in reverse order
@@ -2585,7 +2579,7 @@ DisconnectResult Chainstate::DisconnectBlock(const CBlock& block, const CBlockIn
         }
 
 
-        if (fParticlMode) {
+        if (true) {
             // Restore inputs
             if (!tx.IsCoinBase()) {
                 if (nVtxundo < 0 || nVtxundo >= (int)blockUndo.vtxundo.size()) {
@@ -2712,20 +2706,18 @@ static unsigned int GetBlockScriptFlags(const CBlockIndex& block_index, const Ch
 {
     const Consensus::Params& consensusparams = chainman.GetConsensus();
 
-    if (fParticlMode) {
-        unsigned int flags = SCRIPT_VERIFY_P2SH;
-        flags |= SCRIPT_VERIFY_DERSIG;
-        flags |= SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY;
-        flags |= SCRIPT_VERIFY_CHECKSEQUENCEVERIFY;
-        flags |= SCRIPT_VERIFY_WITNESS;
-        flags |= SCRIPT_VERIFY_NULLDUMMY;
+    unsigned int flags = SCRIPT_VERIFY_P2SH;
+    flags |= SCRIPT_VERIFY_DERSIG;
+    flags |= SCRIPT_VERIFY_CHECKLOCKTIMEVERIFY;
+    flags |= SCRIPT_VERIFY_CHECKSEQUENCEVERIFY;
+    flags |= SCRIPT_VERIFY_WITNESS;
+    flags |= SCRIPT_VERIFY_NULLDUMMY;
 
-        if (block_index.nTime >= consensusparams.m_taproot_time) {
-            flags |= SCRIPT_VERIFY_TAPROOT;
-        }
-
-        return flags;
+    if (block_index.nTime >= consensusparams.m_taproot_time) {
+        flags |= SCRIPT_VERIFY_TAPROOT;
     }
+
+    return flags;
 
     // BIP16 didn't become active until Apr 1 2012 (on mainnet, and
     // retroactively applied to testnet)
@@ -2791,7 +2783,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
     const CChainParams& params{m_chainman.GetParams()};
 
     const Consensus::Params &consensus = Params().GetConsensus();
-    state.SetStateInfo(block.nTime, pindex->nHeight, consensus, fParticlMode, (particl::fBusyImporting && particl::fSkipRangeproof), true);
+    state.SetStateInfo(block.nTime, pindex->nHeight, consensus, (bitvaluta::fBusyImporting && bitvaluta::fSkipRangeproof), true);
 
     // Check it again in case a previous version let a bad block in
     // NOTE: We don't currently (re-)invoke ContextualCheckBlock() or
@@ -2838,7 +2830,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
 
     // Special case for the genesis block, skipping connection of its transactions
     // (its coinbase is unspendable)
-    if (!fParticlMode &&    // genesis coinbase is spendable when in Particl mode
+    if (!true &&    // genesis coinbase is spendable when in Bitvaluta mode
         fIsGenesisBlock) {
         if (!fJustCheck)
             view.SetBestBlock(pindex->GetBlockHash(), pindex->nHeight);
@@ -2893,7 +2885,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
     // Now that the whole chain is irreversibly beyond that time it is applied to all blocks except the
     // two in the chain that violate it. This prevents exploiting the issue against nodes during their
     // initial block download.
-    bool fEnforceBIP30 = fParticlMode || !IsBIP30Repeat(*pindex);
+    bool fEnforceBIP30 = true || !IsBIP30Repeat(*pindex);
 
     // Once BIP34 activated it was not possible to create new duplicate coinbases and thus other than starting
     // with the 2 existing duplicate coinbase pairs, not possible to create overwriting txs.  But by the
@@ -3003,7 +2995,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
     int64_t nAnonIn = 0;
     int64_t nStakeReward = 0;
 
-    blockundo.vtxundo.reserve(block.vtx.size() - (fParticlMode ? 0 : 1));
+    blockundo.vtxundo.reserve(block.vtx.size() - (0));
 
     // NOTE: Block reward is based on nMoneySupply
     CAmount nMoneyCreated = 0;
@@ -3018,7 +3010,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
         nInputs += tx.vin.size();
 
         TxValidationState tx_state;
-        tx_state.SetStateInfo(block.nTime, pindex->nHeight, consensus, fParticlMode, (particl::fBusyImporting && particl::fSkipRangeproof), true);
+        tx_state.SetStateInfo(block.nTime, pindex->nHeight, consensus, (bitvaluta::fBusyImporting && bitvaluta::fSkipRangeproof), true);
         tx_state.m_chainman = state.m_chainman;
         tx_state.m_chainstate = this;
         if (!tx.IsCoinBase())
@@ -3069,7 +3061,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
                 return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-txns-nonfinal");
             }
 
-            if (tx.IsParticlVersion()) {
+            if (tx.IsBitvalutaVersion()) {
                 // Update spent inputs
                 for (size_t j = 0; j < tx.vin.size(); j++) {
                     const CTxIn input = tx.vin[j];
@@ -3185,19 +3177,19 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
                 CTxOutRingCT *txout = (CTxOutRingCT*)tx.vpout[k].get();
 
                 int64_t nTestExists;
-                if (!particl::fVerifyingDB && m_blockman.m_block_tree_db->ReadRCTOutputLink(txout->pk, nTestExists)) {
+                if (!bitvaluta::fVerifyingDB && m_blockman.m_block_tree_db->ReadRCTOutputLink(txout->pk, nTestExists)) {
                     control.Wait();
 
                     if (nTestExists > pindex->pprev->nAnonOutputs) {
                         // The anon index can diverge from the chain index if shutdown does not complete
                         LogPrintf("%s: Duplicate anon-output %s, index %d, above last index %d.\n", __func__, HexStr(txout->pk), nTestExists, pindex->pprev->nAnonOutputs);
 
-                        if (!particl::attempted_rct_index_repair) {
+                        if (!bitvaluta::attempted_rct_index_repair) {
                             LogPrintf("Attempting to repair anon index.\n");
                             assert(state.m_chainman);
                             std::set<CCmpPubKey> setKi; // unused
                             RollBackRCTIndex(*state.m_chainman, pindex->pprev->nAnonOutputs, nTestExists, pindex->pprev->nHeight, setKi);
-                            particl::attempted_rct_index_repair = true;
+                            bitvaluta::attempted_rct_index_repair = true;
                             return false;
                         } else {
                             LogPrintf("Not attempting anon index repair, already tried once.\n");
@@ -3207,7 +3199,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
                     LogError("%s: Duplicate anon-output (db) %s, index %d.", __func__, HexStr(txout->pk), nTestExists);
                     return false;
                 }
-                if (!particl::fVerifyingDB && view.ReadRCTOutputLink(txout->pk, nTestExists)) {
+                if (!bitvaluta::fVerifyingDB && view.ReadRCTOutputLink(txout->pk, nTestExists)) {
                     control.Wait();
                     LogError("%s: Duplicate anon-output (view) %s, index %d.", __func__, HexStr(txout->pk), nTestExists);
                     return false;
@@ -3266,158 +3258,20 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
         return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "block-validation-failed");
     }
 
-    if (fParticlMode) {
-        if (block.nTime >= consensus.clamp_tx_version_time) {
-            nMoneyCreated -= nFees;  // nStakeReward includes fees
-            nMoneyCreated -= nMoneyBurned;
+    if (block.IsProofOfStake()) {
+        // Only the genesis block isn't proof of stake
+        CTransactionRef txCoinstake = block.vtx[0];
+        const CAmount nCalculatedStakeReward = GetProofOfStakeReward(params, pindex->pprev, nFees);
+        if (nStakeReward < 0 || nStakeReward > nCalculatedStakeReward) {
+            LogPrintf("ERROR: %s: Coinstake pays too much(actual=%d vs calculated=%d)\n", __func__, nStakeReward, nCalculatedStakeReward);
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-amount");
         }
-        if (block.IsProofOfStake()) { // Only the genesis block isn't proof of stake
-            CTransactionRef txCoinstake = block.vtx[0];
-            CTransactionRef txPrevCoinstake = nullptr;
-            const particl::TreasuryFundSettings *pTreasuryFundSettings = params.GetTreasuryFundSettings(block.nTime);
-            const CAmount nCalculatedStakeReward = GetProofOfStakeReward(params, pindex->pprev, nFees);
-
-            if (block.nTime >= consensus.smsg_fee_time) {
-                CAmount smsg_fee_new, smsg_fee_prev = consensus.smsg_fee_msg_per_day_per_k;
-                if (pindex->pprev->nHeight > 0 && // Skip genesis block (POW)
-                    pindex->pprev->nTime >= consensus.smsg_fee_time) {
-                    if (!particl::coinStakeCache.GetCoinStake(*this, pindex->pprev->GetBlockHash(), txPrevCoinstake) ||
-                        !txPrevCoinstake->GetSmsgFeeRate(smsg_fee_prev)) {
-                        LogPrintf("ERROR: %s: Failed to get previous smsg fee.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-fee-prev");
-                    }
-                }
-
-                if (!txCoinstake->GetSmsgFeeRate(smsg_fee_new)) {
-                    LogPrintf("ERROR: %s: Failed to get smsg fee.\n", __func__);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-fee");
-                }
-                if (smsg_fee_new < 1) {
-                    LogPrintf("ERROR: %s: Smsg fee < 1.\n", __func__);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-fee");
-                }
-                int64_t delta = std::abs(smsg_fee_new - smsg_fee_prev);
-                int64_t max_delta = params.GetMaxSmsgFeeRateDelta(smsg_fee_prev, pindex->nTime);
-                if (delta > max_delta) {
-                    LogPrintf("ERROR: %s: Bad smsg-fee (delta=%d, max_delta=%d)\n", __func__, delta, max_delta);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-fee");
-                }
-            }
-
-            if (block.nTime >= consensus.smsg_difficulty_time) {
-                uint32_t smsg_difficulty_new, smsg_difficulty_prev = consensus.smsg_min_difficulty;
-                if (pindex->pprev->nHeight > 0 && // Skip genesis block (POW)
-                    pindex->pprev->nTime >= consensus.smsg_difficulty_time) {
-                    if (!particl::coinStakeCache.GetCoinStake(*this, pindex->pprev->GetBlockHash(), txPrevCoinstake) ||
-                        !txPrevCoinstake->GetSmsgDifficulty(smsg_difficulty_prev)) {
-                        LogPrintf("ERROR: %s: Failed to get previous smsg difficulty.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-diff-prev");
-                    }
-                }
-
-                if (!txCoinstake->GetSmsgDifficulty(smsg_difficulty_new)) {
-                    LogPrintf("ERROR: %s: Failed to get smsg difficulty.\n", __func__);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-diff");
-                }
-                if (smsg_difficulty_new < 1 || smsg_difficulty_new > consensus.smsg_min_difficulty) {
-                    LogPrintf("ERROR: %s: Smsg difficulty out of range.\n", __func__);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-diff");
-                }
-                int delta = int(smsg_difficulty_prev) - int(smsg_difficulty_new);
-                if (abs(delta) > int(consensus.smsg_difficulty_max_delta)) {
-                    LogPrintf("ERROR: %s: Smsg difficulty change out of range.\n", __func__);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-smsg-diff");
-                }
-            }
-
-            if (!pTreasuryFundSettings || pTreasuryFundSettings->nMinTreasuryStakePercent < 0) {
-                if (nStakeReward < 0 || nStakeReward > nCalculatedStakeReward) {
-                    LogPrintf("ERROR: %s: Coinstake pays too much(actual=%d vs calculated=%d)\n", __func__, nStakeReward, nCalculatedStakeReward);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-amount");
-                }
-            } else {
-                assert(pTreasuryFundSettings->nMinTreasuryStakePercent <= 100);
-
-                CAmount nTreasuryBfwd = 0, nTreasuryCfwdCheck = 0;
-                CAmount nMinTreasuryPart = (nCalculatedStakeReward * pTreasuryFundSettings->nMinTreasuryStakePercent) / 100;
-                CAmount nMaxHolderPart = nCalculatedStakeReward - nMinTreasuryPart;
-                if (nMinTreasuryPart < 0 || nMaxHolderPart < 0) {
-                    LogPrintf("ERROR: %s: Bad coinstake split amount (treasury=%d vs reward=%d)\n", __func__, nMinTreasuryPart, nMaxHolderPart);
-                    return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-amount");
-                }
-
-                if (pindex->pprev->nHeight > 0) { // Genesis block is pow
-                    if (!txPrevCoinstake &&
-                        !particl::coinStakeCache.GetCoinStake(*this, pindex->pprev->GetBlockHash(), txPrevCoinstake)) {
-                        LogPrintf("ERROR: %s: Failed to get previous coinstake.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-prev");
-                    }
-
-                    assert(txPrevCoinstake->IsCoinStake()); // Sanity check
-                    if (!txPrevCoinstake->GetTreasuryFundCfwd(nTreasuryBfwd)) {
-                        nTreasuryBfwd = 0;
-                    }
-                }
-
-                if (pindex->nHeight % pTreasuryFundSettings->nTreasuryOutputPeriod == 0 &&
-                    nTreasuryBfwd >= pTreasuryFundSettings->nMinPayoutAmount) {
-                    // Fund output must exist and match cfwd, cfwd data output must be unset
-                    // nStakeReward must == nTreasuryBfwd + nCalculatedStakeReward
-
-                    if (nStakeReward != nTreasuryBfwd + nCalculatedStakeReward) {
-                        LogPrintf("ERROR: %s: Bad stake-reward (actual=%d vs expected=%d)\n", __func__, nStakeReward, nTreasuryBfwd + nCalculatedStakeReward);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-amount");
-                    }
-
-                    CTxDestination dfDest = DecodeDestination(pTreasuryFundSettings->sTreasuryFundAddresses);
-                    if (std::get_if<CNoDestination>(&dfDest)) {
-                        LogError("%s: Failed to get treasury fund destination: %s.", __func__, pTreasuryFundSettings->sTreasuryFundAddresses);
-                        return false;
-                    }
-                    CScript fundScriptPubKey = GetScriptForDestination(dfDest);
-
-                    // Output 1 must be to the treasury fund
-                    const CTxOutStandard *outputDF = txCoinstake->vpout[1]->GetStandardOutput();
-                    if (!outputDF) {
-                        LogPrintf("ERROR: %s: Bad treasury fund output.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs");
-                    }
-                    if (outputDF->scriptPubKey != fundScriptPubKey) {
-                        LogPrintf("ERROR: %s: Bad treasury fund output script.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs");
-                    }
-                    if (outputDF->nValue < nTreasuryBfwd + nMinTreasuryPart) { // Max value is clamped already
-                        LogPrintf("ERROR: %s: Bad treasury-reward (actual=%d vs minfundpart=%d)\n", __func__, nStakeReward, nTreasuryBfwd + nMinTreasuryPart);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-fund-amount");
-                    }
-                    if (txCoinstake->GetTreasuryFundCfwd(nTreasuryCfwdCheck)) {
-                        LogPrintf("ERROR: %s: Coinstake treasury cfwd must be unset.\n", __func__);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-cfwd");
-                    }
-                } else {
-                    // Ensure cfwd data output is correct and nStakeReward is <= nHolderPart
-                    // cfwd must == nTreasuryBfwd + (nCalculatedStakeReward - nStakeReward) // Allowing users to set a higher split
-
-                    CAmount nTreasuryCfwd = nTreasuryBfwd + nCalculatedStakeReward - nStakeReward;
-                    if (nStakeReward < 0 || nStakeReward > nMaxHolderPart) {
-                        LogPrintf("ERROR: %s: Bad stake-reward (actual=%d vs maxholderpart=%d)\n", __func__, nStakeReward, nMaxHolderPart);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-amount");
-                    }
-                    if (!txCoinstake->GetTreasuryFundCfwd(nTreasuryCfwdCheck) ||
-                        nTreasuryCfwdCheck != nTreasuryCfwd) {
-                        LogPrintf("ERROR: %s: Coinstake treasury fund carried forward mismatch (actual=%d vs expected=%d)\n", __func__, nTreasuryCfwdCheck, nTreasuryCfwd);
-                        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs-cfwd");
-                    }
-                }
-            }
-            particl::coinStakeCache.InsertCoinStake(blockHash, txCoinstake);
-        } else {
-            if (blockHash != params.GetConsensus().hashGenesisBlock) {
-                LogPrintf("ERROR: %s: Block isn't coinstake or genesis.\n", __func__);
-                return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs");
-            }
-        }
+        bitvaluta::coinStakeCache.InsertCoinStake(blockHash, txCoinstake);
     } else {
+        if (blockHash != params.GetConsensus().hashGenesisBlock) {
+            LogPrintf("ERROR: %s: Block isn't coinstake or genesis.\n", __func__);
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cs");
+        }
         CAmount blockReward = nFees + GetBlockSubsidy(pindex->nHeight, params.GetConsensus());
         if (block.vtx[0]->GetValueOut() > blockReward) {
             LogPrintf("ERROR: ConnectBlock(): coinbase pays too much (actual=%d vs limit=%d)\n", block.vtx[0]->GetValueOut(), blockReward);
@@ -3438,7 +3292,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
 
     if (consensus.exploit_fix_2_height && pindex->nHeight == (int)consensus.exploit_fix_2_height) {
         // Set moneysupply to utxoset sum
-        pindex->nMoneySupply = particl::GetUTXOSum(*this) + nMoneyCreated;
+        pindex->nMoneySupply = bitvaluta::GetUTXOSum(*this) + nMoneyCreated;
         LogPrintf("RCT mint fix HF2, set nMoneySupply to: %d\n", pindex->nMoneySupply);
         reset_balances = true;
         block_balances[BAL_IND_PLAIN] = pindex->nMoneySupply;
@@ -3448,7 +3302,7 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
     pindex->nAnonOutputs = view.nLastRCTOutput;
     m_blockman.m_dirty_blockindex.insert(pindex); // pindex has changed, must save to disk
 
-    if ((!fIsGenesisBlock || fParticlMode) &&
+    if ((!fIsGenesisBlock || true) &&
         !m_blockman.WriteUndoDataForBlock(blockundo, state, *pindex)) {
         return false;
     }
@@ -3797,7 +3651,7 @@ bool FlushView(CCoinsViewCache *view, BlockValidationState& state, Chainstate &c
             batch.Write(key, 1);
         }
         if (state.m_spend_height > (int)MIN_BLOCKS_TO_KEEP) {
-            particl::ClearSpentCache(chainstate, batch, state.m_spend_height - (MIN_BLOCKS_TO_KEEP+1));
+            bitvaluta::ClearSpentCache(chainstate, batch, state.m_spend_height - (MIN_BLOCKS_TO_KEEP+1));
         }
         if (!pblocktree->WriteBatch(batch)) {
             LogError("%s: Write index data failed.", __func__);
@@ -3859,7 +3713,7 @@ void Chainstate::UpdateTip(const CBlockIndex* pindexNew)
         return;
     }
 
-    particl::TipChanged();
+    bitvaluta::TipChanged();
 
     // New best block
     if (m_mempool) {
@@ -4494,7 +4348,7 @@ bool Chainstate::ActivateBestChain(BlockValidationState& state, std::shared_ptr<
     }
 
     for (const auto &block_hash : connected_blocks) {
-        particl::CheckDelayedBlocks(m_blockman, state, block_hash);
+        bitvaluta::CheckDelayedBlocks(m_blockman, state, block_hash);
     }
 
     return true;
@@ -4805,12 +4659,12 @@ void ChainstateManager::ReceivedBlockTransactions(const CBlock& block, CBlockInd
 
 static bool CheckBlockHeader(const CBlockHeader& block, BlockValidationState& state, const Consensus::Params& consensusParams, bool fCheckPOW = true)
 {
-    if (fParticlMode &&
-        !block.IsParticlVersion())
+    if (true &&
+        !block.IsBitvalutaVersion())
         return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "block-version", "bad block version");
 
     // Check proof of work matches claimed amount
-    if (!fParticlMode &&
+    if (!true &&
         fCheckPOW && !CheckProofOfWork(block.GetHash(), block.nBits, consensusParams))
         return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "high-hash", "proof of work failed");
 
@@ -4910,7 +4764,7 @@ bool CheckBlock(const CBlock& block, BlockValidationState& state, const Consensu
     if (!CheckBlockHeader(block, state, consensusParams, fCheckPOW))
         return false;
 
-    state.SetStateInfo(block.nTime, -1, consensusParams, fParticlMode, (particl::fBusyImporting && particl::fSkipRangeproof), true);
+    state.SetStateInfo(block.nTime, -1, consensusParams, (bitvaluta::fBusyImporting && bitvaluta::fSkipRangeproof), true);
 
     // Signet only: check block solution
     if (consensusParams.signet_blocks && fCheckPOW && !CheckSignetBlockSolution(block, consensusParams)) {
@@ -4932,38 +4786,29 @@ bool CheckBlock(const CBlock& block, BlockValidationState& state, const Consensu
     if (block.vtx.empty() || block.vtx.size() * WITNESS_SCALE_FACTOR > MAX_BLOCK_WEIGHT || ::GetSerializeSize(TX_NO_WITNESS(block)) * WITNESS_SCALE_FACTOR > MAX_BLOCK_WEIGHT)
         return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-blk-length", "size limits failed");
 
-    if (fParticlMode) {
-        // First transaction must be coinbase (genesis only) or coinstake
-        // 2nd txn may be coinbase in early blocks: check further in ContextualCheckBlock
-        if (!(block.vtx[0]->IsCoinBase() || block.vtx[0]->IsCoinStake())) { // only genesis can be coinbase, check in ContextualCheckBlock
-            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-missing", "first tx is not coinbase");
-        }
+    // First transaction must be coinbase (genesis only) or coinstake
+    // 2nd txn may be coinbase in early blocks: check further in ContextualCheckBlock
+    if (!(block.vtx[0]->IsCoinBase() || block.vtx[0]->IsCoinStake())) { // only genesis can be coinbase, check in ContextualCheckBlock
+        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-missing", "first tx is not coinbase");
+    }
 
-        // 2nd txn may never be coinstake, remaining txns must not be coinbase/stake
-        for (size_t i = 1; i < block.vtx.size(); i++) {
-            if ((i > 1 && block.vtx[i]->IsCoinBase()) || block.vtx[i]->IsCoinStake()) {
-                return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-multiple", "more than one coinbase or coinstake");
-            }
+    // 2nd txn may never be coinstake, remaining txns must not be coinbase/stake
+    for (size_t i = 1; i < block.vtx.size(); i++) {
+        if ((i > 1 && block.vtx[i]->IsCoinBase()) || block.vtx[i]->IsCoinStake()) {
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-multiple", "more than one coinbase or coinstake");
         }
+    }
 
-        if (!particl::CheckBlockSignature(block)) {
-            // The block hash does not commit to the signature, so a copy with a bad one says nothing about the block
-            return state.Invalid(BlockValidationResult::BLOCK_MUTATED, "bad-block-signature", "bad block signature");
-        }
-    } else {
-        // First transaction must be coinbase, the rest must not be
-        if (block.vtx.empty() || !block.vtx[0]->IsCoinBase())
-            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-missing", "first tx is not coinbase");
-        for (unsigned int i = 1; i < block.vtx.size(); i++)
-        if (block.vtx[i]->IsCoinBase())
-            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-multiple", "more than one coinbase");
+    if (!bitvaluta::CheckBlockSignature(block)) {
+        // The block hash does not commit to the signature, so a copy with a bad one says nothing about the block
+        return state.Invalid(BlockValidationResult::BLOCK_MUTATED, "bad-block-signature", "bad block signature");
     }
 
     // Check transactions
     // Must check for duplicate inputs (see CVE-2018-17144)
     for (const auto& tx : block.vtx) {
         TxValidationState tx_state;
-        tx_state.SetStateInfo(block.nTime, -1, consensusParams, fParticlMode, (particl::fBusyImporting && particl::fSkipRangeproof), true);
+        tx_state.SetStateInfo(block.nTime, -1, consensusParams, (bitvaluta::fBusyImporting && bitvaluta::fSkipRangeproof), true);
         tx_state.m_chainman = state.m_chainman;
         if (state.m_chainman) {
             tx_state.m_chainstate = &state.m_chainman->ActiveChainstate();
@@ -5005,9 +4850,6 @@ void ChainstateManager::UpdateUncommittedBlockStructures(CBlock& block, const CB
 std::vector<unsigned char> ChainstateManager::GenerateCoinbaseCommitment(CBlock& block, const CBlockIndex* pindexPrev) const
 {
     std::vector<unsigned char> commitment;
-    if (fParticlMode) {
-        return commitment;
-    }
 
     int commitpos = GetWitnessCommitmentIndex(block);
     std::vector<unsigned char> ret(32, 0x00);
@@ -5097,9 +4939,9 @@ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidatio
 
     // Check proof of work
     const Consensus::Params& consensusParams = chainman.GetConsensus();
-    if (fParticlMode && pindexPrev) {
+    if (true && pindexPrev) {
         // Check proof-of-stake
-        if (block.nBits != particl::GetNextTargetRequired(pindexPrev, consensusParams))
+        if (block.nBits != bitvaluta::GetNextTargetRequired(pindexPrev, consensusParams))
             return state.Invalid(BlockValidationResult::BLOCK_INVALID_HEADER, "bad-diffbits-pos", "incorrect proof of stake");
     } else {
         // Check proof of work
@@ -5126,7 +4968,7 @@ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidatio
     // Check timestamp
     auto unix_timestamp = TicksSinceEpoch<std::chrono::seconds>(NodeClock::now());
     if (!block.hashPrevBlock.IsNull() && // allow genesis block to be created in the future
-        (fParticlMode ? (block.GetBlockTime() > particl::FutureDrift(unix_timestamp)) : (block.Time() > NodeClock::now() + std::chrono::seconds{MAX_FUTURE_BLOCK_TIME}))) {
+        (block.GetBlockTime() > bitvaluta::FutureDrift(unix_timestamp))) {
         return state.Invalid(BlockValidationResult::BLOCK_TIME_FUTURE, "time-too-new", "block timestamp too far in the future");
     }
 
@@ -5171,10 +5013,10 @@ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& stat
     }
 
     const CChainParams& params{chainman.GetParams()};
-    if (fParticlMode) {
+    if (true) {
         if (block.IsProofOfStake()) {
             if (!chainman.IsInitialBlockDownload() &&
-                !particl::CheckStakeUnique(block, /*fUpdate=*/false)) {
+                !bitvaluta::CheckStakeUnique(block, /*fUpdate=*/false)) {
                 //state.DoS(10, false, "bad-cs-duplicate", false, "duplicate coinstake");
 
                 state.nFlags |= BLOCK_FAILED_DUPLICATE_STAKE;
@@ -5231,7 +5073,7 @@ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& stat
             }
 
             // Check timestamp against prev
-            if (block.GetBlockTime() <= pindexPrev->GetPastTimeLimit() || particl::FutureDrift(block.GetBlockTime()) < pindexPrev->GetBlockTime()) {
+            if (block.GetBlockTime() <= pindexPrev->GetPastTimeLimit() || bitvaluta::FutureDrift(block.GetBlockTime()) < pindexPrev->GetBlockTime()) {
                 return state.Invalid(BlockValidationResult::DOS_50, "bad-block-time", strprintf("%s: block's timestamp is too early", __func__));
             }
 
@@ -5249,7 +5091,7 @@ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& stat
 
             // Recorded only after the stake is verified, or a block that cannot spend the kernel could claim it first
             if (!chainman.IsInitialBlockDownload() && !(state.nFlags & BLOCK_FAILED_DUPLICATE_STAKE)) {
-                particl::CheckStakeUnique(block);
+                bitvaluta::CheckStakeUnique(block);
             }
         } else {
             bool fCheckPOW = true; // TODO: pass properly
@@ -5340,7 +5182,7 @@ bool ChainstateManager::AcceptBlockHeader(const CBlockHeader& block, BlockValida
             if (state.m_chainman && !state.m_peerman) {
                 state.m_peerman = state.m_chainman->m_peerman;
             }
-            if (fParticlMode && !fRequested &&
+            if (true && !fRequested &&
                 !state.m_chainman->IsInitialBlockDownload() && state.nodeId >= 0 &&
                 !state.m_peerman->IncDuplicateHeaders(state.nodeId)) {
                 state.m_punish_for_duplicates = true;
@@ -5432,7 +5274,7 @@ bool ChainstateManager::AcceptBlockHeader(const CBlockHeader& block, BlockValida
     }
 
     bool force_accept = true;
-    if (fParticlMode &&
+    if (true &&
         state.nodeId >= 0 &&
         state.m_chainman->HaveActiveChainstate() &&
         !state.m_chainman->IsInitialBlockDownload()) {
@@ -5581,7 +5423,7 @@ bool ChainstateManager::AcceptBlock(const std::shared_ptr<const CBlock>& pblock,
 
     const CChainParams& params{GetParams()};
 
-    // Particl: ContextualCheckBlock is run below, after checking if the block should be delayed
+    // Bitvaluta: ContextualCheckBlock is run below, after checking if the block should be delayed
     if (!CheckBlock(block, state, params.GetConsensus())) {
         if (state.IsInvalid() && state.GetResult() != BlockValidationResult::BLOCK_MUTATED) {
             pindex->nStatus |= BLOCK_FAILED_VALID;
@@ -5598,14 +5440,14 @@ bool ChainstateManager::AcceptBlock(const std::shared_ptr<const CBlock>& pblock,
             (pindex->pprev->bnStakeModifier.IsNull() &&
              pindex->pprev->GetBlockHash() != params.GetConsensus().hashGenesisBlock)) {
             // Block received out of order
-            if (fParticlMode && !IsInitialBlockDownload()) {
+            if (true && !IsInitialBlockDownload()) {
                 if (pindex->nFlags & BLOCK_DELAYED) {
                     // Block is already delayed
                     state.nFlags |= BLOCK_DELAYED;
                     return true;
                 }
                 pindex->nFlags |= BLOCK_DELAYED;
-                return particl::DelayBlock(m_blockman, pblock, state);
+                return bitvaluta::DelayBlock(m_blockman, pblock, state);
             }
         } else {
             pindex->bnStakeModifier = ComputeStakeModifierV2(pindex->pprev, pindex->prevoutStake.hash);
@@ -5722,7 +5564,7 @@ bool ChainstateManager::ProcessNewBlock(const std::shared_ptr<const CBlock>& blo
             return true;
         }
         if (!ret) {
-            if (fParticlMode) {
+            if (true) {
                 // Stops re-requests, so only for an entry without data and a failure of data the block hash commits to
                 const BlockValidationResult result{state.GetResult()};
                 const bool may_be_valid{result == BlockValidationResult::BLOCK_MISSING_PREV ||
@@ -5781,7 +5623,7 @@ bool ChainstateManager::ProcessNewBlock(const std::shared_ptr<const CBlock>& blo
     {
         assert(pindex);
         // Check here for blocks not connected to the chain, TODO: move to a timer.
-        particl::CheckDelayedBlocks(ActiveChainstate().m_blockman, state, pindex->GetBlockHash());
+        bitvaluta::CheckDelayedBlocks(ActiveChainstate().m_blockman, state, pindex->GetBlockHash());
     }
 
     return true;
@@ -5900,7 +5742,7 @@ VerifyDBResult CVerifyDB::VerifyDB(
         return VerifyDBResult::SUCCESS;
     }
 
-    particl::fVerifyingDB = true;
+    bitvaluta::fVerifyingDB = true;
 
     // Verify blocks in the best chain
     if (nCheckDepth <= 0 || nCheckDepth > chainstate.m_chain.Height()) {
@@ -6010,7 +5852,7 @@ VerifyDBResult CVerifyDB::VerifyDB(
                 LogPrintf("Verification error: ReadBlockFromDisk failed at %d, hash=%s\n", pindex->nHeight, pindex->GetBlockHash().ToString());
                 return VerifyDBResult::CORRUPTED_BLOCK_DB;
             }
-            // Particl: Clear state, data from VerifyDB is not written to disk.
+            // Bitvaluta: Clear state, data from VerifyDB is not written to disk.
             BlockValidationState state;
             coins.ClearFlushed();
             if (!chainstate.ConnectBlock(block, state, pindex, coins)) {
@@ -6021,7 +5863,7 @@ VerifyDBResult CVerifyDB::VerifyDB(
         }
     }
 
-    particl::fVerifyingDB = false;
+    bitvaluta::fVerifyingDB = false;
     LogPrintf("Verification: No coin database inconsistencies in last %i blocks (%i transactions)\n", block_count, nGoodTransactions);
 
     if (skipped_l3_checks) {
@@ -7751,7 +7593,7 @@ int64_t ChainstateManager::GetAdjustedTimeInt() const
 }
 
 
-namespace particl {
+namespace bitvaluta {
 
 class HeightEntry {
 public:
@@ -8021,9 +7863,6 @@ static bool DelayBlock(BlockManager &blockman, const std::shared_ptr<const CBloc
 
 static void CheckDelayedBlocks(BlockManager &blockman, BlockValidationState &state, const uint256 &block_hash) LOCKS_EXCLUDED(cs_main)
 {
-    if (!fParticlMode) {
-        return;
-    }
     assert(state.m_chainman);
     if (!state.m_peerman) {
         state.m_peerman = state.m_chainman->m_peerman;
@@ -8280,7 +8119,7 @@ bool ProcessDuplicateStakeHeader(BlockManager &blockman, CBlockIndex *pindex, No
 
                     if (!pindexPrev->prevoutStake.IsNull()) {
                         uint256 prevhash = pindexPrev->GetBlockHash();
-                        particl::AddToMapStakeSeen(pindexPrev->prevoutStake, prevhash);
+                        bitvaluta::AddToMapStakeSeen(pindexPrev->prevoutStake, prevhash);
                     }
 
                     pindexPrev->nStatus &= (~BLOCK_FAILED_CHILD);
@@ -8293,7 +8132,7 @@ bool ProcessDuplicateStakeHeader(BlockManager &blockman, CBlockIndex *pindex, No
         //};
 
         if (!pindex->prevoutStake.IsNull()) {
-            particl::AddToMapStakeSeen(pindex->prevoutStake, hash);
+            bitvaluta::AddToMapStakeSeen(pindex->prevoutStake, hash);
         }
         return true;
     }
@@ -8342,7 +8181,7 @@ bool CheckStakeUnique(const CBlock &block, bool fUpdate)
         return true;
     }
 
-    while (listStakeSeen.size() > particl::MAX_STAKE_SEEN_SIZE) {
+    while (listStakeSeen.size() > bitvaluta::MAX_STAKE_SEEN_SIZE) {
         const COutPoint &oldest = listStakeSeen.front();
         if (1 != mapStakeSeen.erase(oldest)) {
             LogPrintf("%s: Warning: mapStakeSeen did not erase %s %n\n", __func__, oldest.hash.ToString(), oldest.n);
@@ -8512,4 +8351,4 @@ uint32_t GetSmsgDifficulty(ChainstateManager &chainman, uint64_t time, bool veri
     return consensusParams.smsg_min_difficulty - consensusParams.smsg_difficulty_max_delta;
 }
 
-} // namespace particl
+} // namespace bitvaluta

@@ -7,8 +7,8 @@ export LC_ALL=C
 set -e
 
 ROOTDIR=dist
-BUNDLE="${ROOTDIR}/Particl-Qt.app"
-BINARY="${BUNDLE}/Contents/MacOS/Particl-Qt"
+BUNDLE="${ROOTDIR}/Bitvaluta-Qt.app"
+BINARY="${BUNDLE}/Contents/MacOS/Bitvaluta-Qt"
 SIGNAPPLE=signapple
 TEMPDIR=sign.temp
 ARCH=$(${SIGNAPPLE} info ${BINARY} | head -n 1 | cut -d " " -f 1)

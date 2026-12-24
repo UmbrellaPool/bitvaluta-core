@@ -272,7 +272,7 @@ public:
         return false;
     }
 
-    virtual bool IsParticlVersion() const
+    virtual bool IsBitvalutaVersion() const
     {
         return false;
     }
@@ -321,9 +321,9 @@ public:
         return txTo && txTo->IsCoinStake();
     }
 
-    bool IsParticlVersion() const override
+    bool IsBitvalutaVersion() const override
     {
-        return txTo && txTo->IsParticlVersion();
+        return txTo && txTo->IsBitvalutaVersion();
     }
 };
 

@@ -56,7 +56,7 @@ public:
     //! Callback function for after TopUp completes containing any scripts that were added by a SPKMan
     virtual void TopUpCallback(const std::set<CScript>&, ScriptPubKeyMan*) = 0;
 
-    virtual bool IsParticlWallet() const = 0;
+    virtual bool IsBitvalutaWallet() const = 0;
     virtual bool HaveKey(const CKeyID &address) const = 0;
     virtual isminetype IsMine(const CKeyID &address) const = 0;
     virtual bool GetKey(const CKeyID &address, CKey &keyOut) const = 0;

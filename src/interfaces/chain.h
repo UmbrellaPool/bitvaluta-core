@@ -382,7 +382,7 @@ public:
     //! accessible across processes.
     virtual node::NodeContext* context() { return nullptr; }
 
-    //! Particl Specific
+    //! Bitvaluta Specific
     virtual int getHeightInt() = 0;
     virtual size_t getAnonOutputs() = 0;
     virtual int64_t getSmsgFeeRate(ChainstateManager &chainman, const CBlockIndex *pindex, bool reduce_height=false) = 0;
@@ -428,7 +428,7 @@ public:
     //! Mock the scheduler to fast forward in time.
     virtual void schedulerMockForward(std::chrono::seconds delta_seconds) = 0;
 
-    //! Particl: Offset the time by (current_epoch - value)
+    //! Bitvaluta: Offset the time by (current_epoch - value)
     virtual void setMockTimeOffset(int64_t offset_value) = 0;
 };
 

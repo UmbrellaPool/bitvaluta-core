@@ -5,12 +5,12 @@
 
 import random
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.authproxy import JSONRPCException
 from test_framework.util import assert_is_hex_string
 
 
-class MnemonicTest(ParticlTestFramework):
+class MnemonicTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 1

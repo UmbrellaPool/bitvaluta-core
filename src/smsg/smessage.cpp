@@ -1051,7 +1051,7 @@ bool CSMSG::Start(std::shared_ptr<wallet::CWallet> pwalletIn, std::vector<std::s
     UnloadAllWallets();
 
     for (const auto &pw : vpwallets) {
-        CHDWallet *const ppartw = GetParticlWallet(pw.get());
+        CHDWallet *const ppartw = GetBitvalutaWallet(pw.get());
         if (!ppartw || !ppartw->m_smsg_enabled) {
             continue;
         }
@@ -2379,7 +2379,7 @@ static bool ScanBlock(CSMSG &smsg, const CBlock &block, SecMsgDB &addrpkdb,
     for (const auto &tx : block.vtx) {
         // Harvest public keys from coinstake txns
 
-        if (!tx->IsParticlVersion()) {
+        if (!tx->IsBitvalutaVersion()) {
             continue;
         }
 
@@ -3774,7 +3774,7 @@ int CSMSG::Receive(PeerManager *peerLogic, CNode *pfrom, std::vector<uint8_t> &v
                 GetPowHash(&smsg, pPayload, smsg.nPayload, msg_hash);
                 {
                     LOCK(cs_main);
-                    target.SetCompact(particl::GetSmsgDifficulty(*m_node->chainman, now, true));
+                    target.SetCompact(bitvaluta::GetSmsgDifficulty(*m_node->chainman, now, true));
                 }
 
                 if (UintToArith256(msg_hash) > target) {
@@ -4232,7 +4232,7 @@ int CSMSG::CheckFundingTx(const Consensus::Params &consensusParams, const Secure
             pindex = &mi->second;
             if (pindex && m_node->chainman->ActiveChain().Contains(pindex)) {
                 blockDepth = m_node->chainman->ActiveChain().Height() - pindex->nHeight + 1;
-                nMsgFeePerKPerDay = particl::GetSmsgFeeRate(*m_node->chainman, pindex);
+                nMsgFeePerKPerDay = bitvaluta::GetSmsgFeeRate(*m_node->chainman, pindex);
             }
         }
     }
@@ -4255,7 +4255,7 @@ int CSMSG::CheckFundingTx(const Consensus::Params &consensusParams, const Secure
                 // Grace period after fee period transition where prev fee is still allowed
                 bool matched_last_fee = false;
                 if (pindex->nHeight % consensusParams.smsg_fee_period < 10) {
-                    int64_t nMsgFeePerKPerDayLast = particl::GetSmsgFeeRate(*m_node->chainman, pindex, true);
+                    int64_t nMsgFeePerKPerDayLast = bitvaluta::GetSmsgFeeRate(*m_node->chainman, pindex, true);
                     int64_t nExpectFeeLast = ((nMsgFeePerKPerDayLast * nMsgBytes) / 1000) * nDaysRetention;
 
                     if (nAmount >= nExpectFeeLast) {
@@ -4491,7 +4491,7 @@ int CSMSG::Validate(const SecureMessage *psmsg, const uint8_t *pPayload, uint32_
     arith_uint256 target;
     {
     LOCK(cs_main);
-    target.SetCompact(particl::GetSmsgDifficulty(*m_node->chainman, psmsg->timestamp, true));
+    target.SetCompact(bitvaluta::GetSmsgDifficulty(*m_node->chainman, psmsg->timestamp, true));
     }
 
     if (UintToArith256(msg_hash) <= target) {
@@ -4609,7 +4609,7 @@ int CSMSG::SetHash(SecureMessage *psmsg, uint8_t *pPayload, uint32_t nPayload)
     arith_uint256 target_difficulty;
     {
     LOCK(cs_main);
-    target_difficulty.SetCompact(particl::GetSmsgDifficulty(*m_node->chainman, psmsg->timestamp));
+    target_difficulty.SetCompact(bitvaluta::GetSmsgDifficulty(*m_node->chainman, psmsg->timestamp));
     }
     // No hash meets a zero target, and with maxSendWork at 0 nothing else would end the search
     if (target_difficulty == 0) {
@@ -4686,7 +4686,7 @@ static bool CompressedPubKey(const CPubKey &pk, uint8_t *out)
 //! The hash the sender of a 2.3 message signs, tagged so no 2.1 hash can match it
 static uint256 HeaderSignedHash(const uint8_t *header, const uint8_t *pubkey_to, Span<const unsigned char> message)
 {
-    static const std::string tag{"Particl SMSG 2.3"};
+    static const std::string tag{"Bitvaluta SMSG 2.3"};
     uint8_t tag_hash[CSHA256::OUTPUT_SIZE];
     CSHA256().Write(reinterpret_cast<const unsigned char*>(tag.data()), tag.size()).Finalize(tag_hash);
     uint256 result;
@@ -5077,7 +5077,7 @@ int CSMSG::Send(CKeyID &addressFrom, CKeyID &addressTo, std::string &message,
         arith_uint256 target;
         {
             LOCK(cs_main);
-            target.SetCompact(particl::GetSmsgDifficulty(*m_node->chainman, smsg.timestamp));
+            target.SetCompact(bitvaluta::GetSmsgDifficulty(*m_node->chainman, smsg.timestamp));
         }
         if (target == 0) {
             sError = GetString(SMSG_DIFFICULTY_TARGET_ZERO);
@@ -5247,7 +5247,7 @@ int CSMSG::HashMsg(const SecureMessage &smsg, const uint8_t *pPayload, uint32_t 
 int CSMSG::FundMsgs(std::vector<SecureMessage*> v_smsgs, std::string &sError, bool fTestFee, CAmount *nFee, size_t *nTxBytes, bool fund_from_rct, size_t nRingSize, wallet::CCoinControl *coin_control)
 {
     // smsg.pPayload must have smsg.nPayload + 32 bytes allocated
-    // Packs the fee into 4 bytes (per smsg), max 42.94967295 PART
+    // Packs the fee into 4 bytes (per smsg), max 42.94967295 BTV
 #ifdef ENABLE_WALLET
     assert(coin_control);
 
@@ -5306,7 +5306,7 @@ int CSMSG::FundMsgs(std::vector<SecureMessage*> v_smsgs, std::string &sError, bo
         tr.vData = vData;
         vec_send.push_back(tr);
 
-        CHDWallet *const pw = GetParticlWallet(pactive_wallet.get());
+        CHDWallet *const pw = GetBitvalutaWallet(pactive_wallet.get());
         CTransactionRef tx_new;
         wallet::CWalletTx wtx(tx_new, TxStateInactive{});
 

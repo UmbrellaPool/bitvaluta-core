@@ -1,6 +1,6 @@
 # Dependencies
 
-These are the dependencies used by Particl Core.
+These are the dependencies used by Bitvaluta Core.
 You can find installation instructions in the `build-*.md` file for your platform.
 "Runtime" and "Version Used" are both in reference to the release binaries.
 
@@ -52,5 +52,5 @@ You can find installation instructions in the `build-*.md` file for your platfor
 ### USB Devices
 | Dependency | Version used | Minimum required | Runtime |
 | [protobuf](https://github.com/google/protobuf/releases) | 2.6.1 | 2.6.1 | No |
-| [hidapi](https://github.com/particl/hidapi/releases) | 0.9.0-rc1 | 0.9.0-rc1 | No |
+| [hidapi](https://github.com/bitvaluta/hidapi/releases) | 0.9.0-rc1 | 0.9.0-rc1 | No |
 | [libusb](https://github.com/libusb/libusb/releases) | 1.0.23 | 1.0.23 | No |

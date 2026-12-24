@@ -272,7 +272,7 @@ bool OptionsModel::Init(bilingual_str& error)
 
     m_mask_values = settings.value("mask_values", false).toBool();
 
-    // Particl Reserve Balance
+    // Bitvaluta Reserve Balance
     if (!settings.contains("reservebalance")) {
         settings.setValue("reservebalance", "0");
     }

@@ -14,7 +14,7 @@ RPCHelpMan walletpassphrase()
 {
     return RPCHelpMan{"walletpassphrase",
                 "\nStores the wallet decryption key in memory for 'timeout' seconds.\n"
-                "This is needed prior to performing transactions related to private keys such as sending particl\n"
+                "This is needed prior to performing transactions related to private keys such as sending bitvaluta\n"
             "\nNote:\n"
             "Issuing the walletpassphrase command while the wallet is already unlocked will set a new unlock\n"
             "time that overrides the old one.\n"
@@ -97,8 +97,8 @@ RPCHelpMan walletpassphrase()
         LOCK(pwallet->cs_wallet);
         pwallet->TopUpKeyPool();
 
-        if (pwallet->IsParticlWallet()) {
-            CHDWallet *phdw = GetParticlWallet(pwallet);
+        if (pwallet->IsBitvalutaWallet()) {
+            CHDWallet *phdw = GetBitvalutaWallet(pwallet);
             phdw->fUnlockForStakingOnly = fWalletUnlockStakingOnly;
         }
         pwallet->nRelockTime = GetTime() + nSleepTime;
@@ -259,7 +259,7 @@ RPCHelpMan encryptwallet()
                 RPCExamples{
             "\nEncrypt your wallet\n"
             + HelpExampleCli("encryptwallet", "\"my pass phrase\"") +
-            "\nNow set the passphrase to use the wallet, such as for signing or sending particl\n"
+            "\nNow set the passphrase to use the wallet, such as for signing or sending bitvaluta\n"
             + HelpExampleCli("walletpassphrase", "\"my pass phrase\"") +
             "\nNow we can do something like sign\n"
             + HelpExampleCli("signmessage", "\"address\" \"test message\"") +
@@ -299,7 +299,7 @@ RPCHelpMan encryptwallet()
         throw JSONRPCError(RPC_WALLET_ENCRYPTION_FAILED, "Error: Failed to encrypt the wallet.");
     }
 
-    // In particl the keypool isn't used and the root key won't change after encryption, is the backup warning even necessary?
+    // In bitvaluta the keypool isn't used and the root key won't change after encryption, is the backup warning even necessary?
     return "wallet encrypted; You should make a new backup.";
     //return "wallet encrypted; The keypool has been flushed and a new HD seed was generated. You need to make a new backup with the backupwallet RPC.";
 },

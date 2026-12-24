@@ -8,7 +8,7 @@
 Each node connects to two random others. Links drop and reconnect, the network splits and rejoins,
 nodes restart, locked wallets receive and unlock later, a Python peer answers slowly, wrongly or not
 at all. Nothing is asserted: the run is recorded and reported.
-Run on request: test_runner.py --particllong --withstdout, or directly with --hours, --nodes, --rate.
+Run on request: test_runner.py --bitvalutalong --withstdout, or directly with --hours, --nodes, --rate.
 """
 
 import json
@@ -23,7 +23,7 @@ from io import BytesIO
 
 from test_framework.messages import deser_string
 from test_framework.p2p import p2p_lock
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 
 import p2p_part_smsg as _smsg
 
@@ -74,7 +74,7 @@ class BadPeer(_smsg.SmsgPeer):
         self.send_smsg('smsgMsg', _smsg.batch_data(bucket, raws))
 
 
-class SmsgSyncStressTest(ParticlTestFramework):
+class SmsgSyncStressTest(BitvalutaTestFramework):
     def add_options(self, parser):
         super().add_options(parser)
         parser.add_argument('--nodes', type=int, default=12, help='Nodes (default: %(default)s)')
@@ -82,9 +82,9 @@ class SmsgSyncStressTest(ParticlTestFramework):
         parser.add_argument('--rate', type=float, default=24, help='Messages a minute (default: %(default)s)')
         parser.add_argument('--paidpercent', type=float, default=5, help='Percent of the messages from the funded nodes that are paid (default: %(default)s)')
         parser.add_argument('--lockednodes', type=int, default=2, help='Nodes with a locked wallet (default: %(default)s)')
-        parser.add_argument('--oldnodes', type=int, default=2, help='Nodes run with --oldparticld or --oldversion (default: %(default)s)')
-        parser.add_argument('--oldparticld', default='', help='Path to an older particld for the old nodes')
-        parser.add_argument('--oldversion', type=int, default=0, help='Version of the older particld, as 27020600, for its startup arguments and --previous-releases')
+        parser.add_argument('--oldnodes', type=int, default=2, help='Nodes run with --oldbitvalutad or --oldversion (default: %(default)s)')
+        parser.add_argument('--oldbitvalutad', default='', help='Path to an older bitvalutad for the old nodes')
+        parser.add_argument('--oldversion', type=int, default=0, help='Version of the older bitvalutad, as 27020600, for its startup arguments and --previous-releases')
         parser.add_argument('--linkinterval', type=float, default=60, help='Seconds between dropping a link and making another (default: %(default)s)')
         parser.add_argument('--partitioninterval', type=float, default=1800, help='Seconds between splits (default: %(default)s)')
         parser.add_argument('--partitionlength', type=float, default=600, help='Seconds a split lasts (default: %(default)s)')
@@ -110,12 +110,12 @@ class SmsgSyncStressTest(ParticlTestFramework):
         self.old_nodes = set()
         versions = [None] * n
         binary = None
-        if self.options.oldparticld or self.options.oldversion:
+        if self.options.oldbitvalutad or self.options.oldversion:
             self.old_nodes = set(range(n - self.options.oldnodes, n))
             for i in self.old_nodes:
                 versions[i] = self.options.oldversion or None
-            if self.options.oldparticld:
-                binary = [self.options.oldparticld if i in self.old_nodes else self.options.bitcoind for i in range(n)]
+            if self.options.oldbitvalutad:
+                binary = [self.options.oldbitvalutad if i in self.old_nodes else self.options.bitcoind for i in range(n)]
         self.add_nodes(n, extra_args=self.extra_args, binary=binary, versions=versions)
         self.start_nodes()
 
@@ -445,7 +445,7 @@ class SmsgSyncStressTest(ParticlTestFramework):
         self.stake_target = None
         self.samples_path = os.path.join(self.options.tmpdir, 'smsg_sync_samples.jsonl')
         self.node_summary = {i: {'max_misbehaving': 0, 'ignored_samples': 0, 'max_rss_kb': 0} for i in range(n)}
-        params = {k: getattr(self.options, k) for k in ('nodes', 'hours', 'rate', 'paidpercent', 'lockednodes', 'oldnodes', 'oldparticld', 'oldversion',
+        params = {k: getattr(self.options, k) for k in ('nodes', 'hours', 'rate', 'paidpercent', 'lockednodes', 'oldnodes', 'oldbitvalutad', 'oldversion',
                   'linkinterval', 'partitioninterval', 'partitionlength', 'restartinterval', 'unlockinterval', 'unlockseconds', 'peerinterval',
                   'stakeinterval', 'sampleinterval', 'quietseconds')}
         self.log.info('Parameters: %s' % json.dumps(params))

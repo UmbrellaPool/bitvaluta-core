@@ -28,6 +28,6 @@ CPPFLAGS='-DARENA_DEBUG -DDEBUG_LOCKORDER' \
 CC='clang-18 -ftrivial-auto-var-init=pattern' CXX='clang++-18 -ftrivial-auto-var-init=pattern'"
 export CCACHE_MAXSIZE=300M
 
-# Particl
+# Bitvaluta
 export DEP_OPTS="PROTOBUF=1"
 export PACKAGES="$PACKAGES libprotobuf-dev protobuf-compiler"

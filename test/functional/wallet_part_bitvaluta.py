@@ -10,7 +10,7 @@ import subprocess
 
 from test_framework.util import assert_raises_rpc_error, assert_equal
 from test_framework.authproxy import JSONRPCException
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 
 
 def read_dump(file_name):
@@ -35,7 +35,7 @@ def read_dump(file_name):
     return sJson, nLines
 
 
-class WalletParticlTest(ParticlTestFramework):
+class WalletBitvalutaTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 4
@@ -49,13 +49,13 @@ class WalletParticlTest(ParticlTestFramework):
         self.add_nodes(self.num_nodes, extra_args=self.extra_args)
         self.start_nodes()
 
-    def particl_wallet_process(self, *args):
-        binary = self.config["environment"]["BUILDDIR"] + '/src/particl-wallet' + self.config["environment"]["EXEEXT"]
+    def bitvaluta_wallet_process(self, *args):
+        binary = self.config["environment"]["BUILDDIR"] + '/src/bitvaluta-wallet' + self.config["environment"]["EXEEXT"]
         args = ['-datadir={}'.format(self.nodes[0].datadir_path), '-regtest'] + list(args)
         return subprocess.Popen([binary] + args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
 
     def assert_tool_output(self, output, *args):
-        p = self.particl_wallet_process(*args)
+        p = self.bitvaluta_wallet_process(*args)
         stdout, stderr = p.communicate()
         assert_equal(p.poll(), 0)
         assert_equal(stderr, '')
@@ -327,7 +327,7 @@ class WalletParticlTest(ParticlTestFramework):
 
         Bitcoin Testnet
         Purpose: 44
-        Coin: 1 (Particl testnet)
+        Coin: 1 (Bitvaluta testnet)
         Account: 0
         Ext/Internal: 0
 
@@ -753,7 +753,7 @@ class WalletParticlTest(ParticlTestFramework):
         ek_list_after = w_rpc.extkey('list', True)
         assert (json.dumps(ek_list_before) == json.dumps(ek_list_after))
 
-        self.log.info('Test particl-wallet')
+        self.log.info('Test bitvaluta-wallet')
         out = textwrap.dedent('''\
             Wallet info
             ===========
@@ -802,18 +802,18 @@ class WalletParticlTest(ParticlTestFramework):
         assert_raises_rpc_error(-3, 'Unexpected key foo', nodes[1].debugwallet, {'foo':'bar'})
 
         self.log.info('Test wallet-tool generatemnemonic')
-        p = self.particl_wallet_process('-h', 'generatemnemonic')
+        p = self.bitvaluta_wallet_process('-h', 'generatemnemonic')
         stdout, stderr = p.communicate()
         assert_equal(p.poll(), 0)
         assert_equal(stderr, '')
         assert ('1. language' in stdout)
-        p = self.particl_wallet_process('generatemnemonic')
+        p = self.bitvaluta_wallet_process('generatemnemonic')
         stdout, stderr = p.communicate()
         assert_equal(p.poll(), 0)
         assert_equal(stderr, '')
         assert (len(stdout.split(' ')) == 24)
 
-        p = self.particl_wallet_process('generatemnemonic', 'spanish', '16')
+        p = self.bitvaluta_wallet_process('generatemnemonic', 'spanish', '16')
         stdout, stderr = p.communicate()
         assert_equal(p.poll(), 0)
         assert_equal(stderr, '')
@@ -838,4 +838,4 @@ class WalletParticlTest(ParticlTestFramework):
 
 
 if __name__ == '__main__':
-    WalletParticlTest().main()
+    WalletBitvalutaTest().main()

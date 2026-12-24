@@ -40,7 +40,7 @@
 #include <utility>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <insight/addressindex.h>
 #include <insight/spentindex.h>
 
@@ -463,7 +463,7 @@ public:
 
     const Options m_opts;
 
-    // Particl
+    // Bitvaluta
     std::map<CCmpPubKey, uint256> mapKeyImages;
     std::set<uint256> setBlindedFlags GUARDED_BY(cs);
 
@@ -532,7 +532,7 @@ public:
     void ApplyDelta(const uint256& hash, CAmount &nFeeDelta) const EXCLUSIVE_LOCKS_REQUIRED(cs);
     void ClearPrioritisation(const uint256& hash) EXCLUSIVE_LOCKS_REQUIRED(cs);
 
-    bool HaveKeyImage(const CCmpPubKey &ki, uint256 &hash) const; // Particl
+    bool HaveKeyImage(const CCmpPubKey &ki, uint256 &hash) const; // Bitvaluta
 
     struct delta_info {
         /** Whether this transaction is in the mempool. */

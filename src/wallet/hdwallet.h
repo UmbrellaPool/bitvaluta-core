@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_WALLET_HDWALLET_H
-#define PARTICL_WALLET_HDWALLET_H
+#ifndef BITVALUTA_WALLET_HDWALLET_H
+#define BITVALUTA_WALLET_HDWALLET_H
 
 #include <key/extkey.h>
 #include <key_io.h>
@@ -47,7 +47,7 @@ public:
     CHDWallet(interfaces::Chain* chain, const std::string& name, std::unique_ptr<WalletDatabase> database, bool warn_no_active_acc=true) : CWallet(chain, name, std::move(database))
     {
         m_warn_no_active_acc = warn_no_active_acc;
-        m_default_address_type = OutputType::LEGACY; // In Particl segwit is enabled for all types
+        m_default_address_type = OutputType::LEGACY; // In Bitvaluta segwit is enabled for all types
         m_fallback_fee = CFeeRate(DEFAULT_FALLBACK_FEE_PART);
     }
 
@@ -56,7 +56,7 @@ public:
         Finalise();
     }
 
-    bool IsParticlWallet() const override { return true; };
+    bool IsBitvalutaWallet() const override { return true; };
 
     int Finalise();
     int FreeExtKeyMaps();
@@ -553,7 +553,7 @@ public:
     CAmount nStakeCombineThreshold;
     CAmount nStakeSplitThreshold;
     size_t nMaxStakeCombine = 3;
-    int nWalletTreasuryFundCedePercent;
+
     CTxDestination m_reward_address = CNoDestination();
     int nStakeLimitHeight = 0; // for regtest, don't stake above nStakeLimitHeight
 
@@ -635,9 +635,9 @@ int64_t CalculateMaximumSignedTxSize(const CTransaction &tx, const CHDWallet *wa
 
 void RestartStakingThreads(WalletContext &wallet_context, ChainstateManager &chainman);
 
-bool IsParticlWallet(const WalletStorage *win);
-CHDWallet *GetParticlWallet(WalletStorage *win);
-const CHDWallet *GetParticlWallet(const WalletStorage *win);
+bool IsBitvalutaWallet(const WalletStorage *win);
+CHDWallet *GetBitvalutaWallet(WalletStorage *win);
+const CHDWallet *GetBitvalutaWallet(const WalletStorage *win);
 
 
-#endif // PARTICL_WALLET_HDWALLET_H
+#endif // BITVALUTA_WALLET_HDWALLET_H

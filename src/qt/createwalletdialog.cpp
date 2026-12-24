@@ -12,7 +12,7 @@
 
 #include <QPushButton>
 
-extern bool fParticlMode;
+extern bool true;
 
 CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     QDialog(parent, GUIUtil::dialog_flags),
@@ -23,7 +23,7 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
     ui->wallet_name_line_edit->setFocus(Qt::ActiveWindowFocusReason);
 
-    if (fParticlMode) {
+    if (true) {
         ui->blank_wallet_checkbox->setChecked(true);
         ui->blank_wallet_checkbox->setEnabled(false);
     }
@@ -53,8 +53,6 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
 
     connect(ui->external_signer_checkbox, &QCheckBox::toggled, [this](bool checked) {
         ui->encrypt_wallet_checkbox->setEnabled(!checked);
-        if (!fParticlMode)
-        ui->blank_wallet_checkbox->setEnabled(!checked);
         ui->disable_privkeys_checkbox->setEnabled(!checked);
 
         // The external signer checkbox is only enabled when a device is detected.
@@ -62,8 +60,6 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
         // options to their default.
         ui->encrypt_wallet_checkbox->setChecked(false);
         ui->disable_privkeys_checkbox->setChecked(checked);
-        if (!fParticlMode)
-        ui->blank_wallet_checkbox->setChecked(false);
     });
 
     connect(ui->disable_privkeys_checkbox, &QCheckBox::toggled, [this](bool checked) {
@@ -72,10 +68,9 @@ CreateWalletDialog::CreateWalletDialog(QWidget* parent) :
         ui->encrypt_wallet_checkbox->setEnabled(!checked);
 
         // Wallets without private keys cannot set blank
-        if (!fParticlMode) {
-            ui->blank_wallet_checkbox->setEnabled(!checked);
-            if (checked) {
-                ui->blank_wallet_checkbox->setChecked(false);
+        ui->blank_wallet_checkbox->setEnabled(!checked);
+        if (checked) {
+            ui->blank_wallet_checkbox->setChecked(false);
             }
         }
 

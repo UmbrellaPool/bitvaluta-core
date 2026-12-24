@@ -304,7 +304,7 @@ util::Result<PreSelectedInputs> FetchSelectedInputs(const CWallet& wallet, const
             input_bytes = CalculateMaximumSignedInputSize(txout, outpoint, &coin_control.m_external_provider, can_grind_r, &coin_control);
         }
 
-        if (input_bytes == -1 && !wallet.IsParticlWallet()) {
+        if (input_bytes == -1 && !wallet.IsBitvalutaWallet()) {
             return util::Error{strprintf(_("Not solvable pre-selected input %s"), outpoint.ToString())}; // Not solvable, can't estimate size for fee
         }
 
@@ -325,8 +325,8 @@ CoinsResult AvailableCoins(const CWallet& wallet,
 
     CoinsResult result;
 
-    if (wallet.IsParticlWallet()) {
-        const CHDWallet *phdw = GetParticlWallet(&wallet);
+    if (wallet.IsBitvalutaWallet()) {
+        const CHDWallet *phdw = GetBitvalutaWallet(&wallet);
         LOCK(phdw->cs_wallet); // LockAssertion
         return phdw->AvailableCoins(coinControl, feerate, params);
     }
@@ -516,8 +516,8 @@ const CTxOut& FindNonChangeParentOutput(const CWallet& wallet, const COutPoint& 
 std::map<CTxDestination, std::vector<COutput>> ListCoins(const CWallet& wallet)
 {
     AssertLockHeld(wallet.cs_wallet);
-    if (wallet.IsParticlWallet()) {
-        const CHDWallet *phdw = GetParticlWallet(&wallet);
+    if (wallet.IsBitvalutaWallet()) {
+        const CHDWallet *phdw = GetBitvalutaWallet(&wallet);
         LOCK(phdw->cs_wallet); // LockAssertion
         return phdw->ListCoins();
     }
@@ -784,8 +784,8 @@ util::Result<SelectionResult> SelectCoins(const CWallet& wallet, CoinsResult& av
                                           const CAmount& nTargetValue, const CCoinControl& coin_control,
                                           const CoinSelectionParams& coin_selection_params)
 {
-    if (wallet.IsParticlWallet()) {
-        const CHDWallet *phdw = GetParticlWallet(&wallet);
+    if (wallet.IsBitvalutaWallet()) {
+        const CHDWallet *phdw = GetBitvalutaWallet(&wallet);
         LOCK(phdw->cs_wallet); // LockAssertion
         return phdw->SelectCoins(available_coins.All(), nTargetValue, coin_control, coin_selection_params);
     }
@@ -1020,9 +1020,9 @@ static util::Result<CreatedTransactionResult> CreateTransactionInternal(
 {
     AssertLockHeld(wallet.cs_wallet);
 
-    if (wallet.IsParticlWallet()) {
+    if (wallet.IsBitvalutaWallet()) {
         CAmount nFeeRet;
-        CHDWallet *phdw = GetParticlWallet(&wallet);
+        CHDWallet *phdw = GetBitvalutaWallet(&wallet);
 
         bilingual_str error; // possible error str
         FeeCalculation feeCalc;
@@ -1453,8 +1453,8 @@ util::Result<CreatedTransactionResult> FundTransaction(CWallet& wallet, const CM
     // Set the user desired version
     coinControl.m_version = tx.version;
 
-    if (wallet.IsParticlWallet()) {
-        CHDWallet *phdw = GetParticlWallet(&wallet);
+    if (wallet.IsBitvalutaWallet()) {
+        CHDWallet *phdw = GetBitvalutaWallet(&wallet);
         CAmount nFeeRet{0};
         bilingual_str error; // possible error str
         CTransactionRef tx_new;

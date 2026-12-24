@@ -75,10 +75,10 @@ public:
     /** The fee necessary to bump this UTXO's ancestor transactions to the target feerate */
     CAmount ancestor_bump_fees{0};
 
-    /** Particl: If the output is mature. */
+    /** Bitvaluta: If the output is mature. */
     bool mature = false;
 
-    /** Particl: If the output requires a signature from a key on a hardware device. */
+    /** Bitvaluta: If the output requires a signature from a key on a hardware device. */
     bool need_hardware_key = false;
 
     COutput(const COutPoint& outpoint, const CTxOut& txout, int depth, int input_bytes, bool spendable, bool solvable, bool safe, int64_t time, bool from_me, const std::optional<CFeeRate> feerate = std::nullopt, bool mature=true, bool need_hardware_key=false)

@@ -77,7 +77,7 @@ shift-base:streams.h
 shift-base:FormatHDKeypath
 shift-base:xoroshiro128plusplus.h
 
-# Particl specific
+# Bitvaluta specific
 unsigned-integer-overflow:xxhash/
 implicit-signed-integer-truncation,implicit-integer-sign-change:unilib/
 implicit-integer-sign-change:key/extkey*

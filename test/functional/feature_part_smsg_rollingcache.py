@@ -5,8 +5,8 @@
 
 import time
 
-from test_framework.test_particl import (
-    ParticlTestFramework,
+from test_framework.test_bitvaluta import (
+    BitvalutaTestFramework,
     isclose
 )
 
@@ -14,7 +14,7 @@ from test_framework.test_particl import (
 KEEP_FUNDING_TX_DATA = 86400 * 31
 
 
-class SmsgRollingCacheTest(ParticlTestFramework):
+class SmsgRollingCacheTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True  # Don't copy from cache
         self.num_nodes = 3

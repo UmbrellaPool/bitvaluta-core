@@ -21,7 +21,7 @@
 #include <validation.h>
 #include <validationinterface.h>
 
-// Particl
+// Bitvaluta
 #include <smsg/manager.h>
 
 namespace node {

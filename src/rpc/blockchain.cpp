@@ -154,8 +154,8 @@ UniValue blockheaderToJSON(const CBlockIndex& tip, const CBlockIndex& blockindex
     result.pushKV("versionHex", strprintf("%08x", blockindex.nVersion));
     result.pushKV("merkleroot", blockindex.hashMerkleRoot.GetHex());
     result.pushKV("witnessmerkleroot", blockindex.hashWitnessMerkleRoot.GetHex());
-    particl::PushTime(result, "time", blockindex.nTime);
-    particl::PushTime(result, "mediantime", blockindex.GetMedianTimePast());
+    bitvaluta::PushTime(result, "time", blockindex.nTime);
+    bitvaluta::PushTime(result, "mediantime", blockindex.GetMedianTimePast());
     result.pushKV("nonce", (uint64_t)blockindex.nNonce);
     result.pushKV("bits", strprintf("%08x", blockindex.nBits));
     result.pushKV("difficulty", GetDifficulty(blockindex));
@@ -198,10 +198,10 @@ UniValue blockToJSON(BlockManager& blockman, const CBlock& block, const CBlockIn
                 // coinbase transaction (i.e. i == 0) doesn't have undo data
                 const CTxUndo* txundo = (have_undo && i > 0) ? &blockUndo.vtxundo.at(i - 1) : nullptr;
 
-                // Particl blocks above the last import height have no coinbase tx.
+                // Bitvaluta blocks above the last import height have no coinbase tx.
                 if (have_undo) {
                     int last_import_height{int(Params().GetLastImportHeight())};
-                    if (blockindex.IsParticlVersion() && blockindex.nHeight > last_import_height) {
+                    if (blockindex.IsBitvalutaVersion() && blockindex.nHeight > last_import_height) {
                         txundo = &blockUndo.vtxundo.at(i);
                     }
                 }
@@ -613,7 +613,7 @@ static RPCHelpMan getblockheader()
                             {RPCResult::Type::STR_HEX, "chainwork", "Expected number of hashes required to produce the current chain"},
                             {RPCResult::Type::NUM, "nTx", "The number of transactions in the block"},
                             {RPCResult::Type::NUM, "anonoutputs", /*optional=*/true, "The number of RCT outputs in the chain at this block"},
-                            {RPCResult::Type::STR_AMOUNT, "moneysupply", "The total amount of particl in the chain at this block"},
+                            {RPCResult::Type::STR_AMOUNT, "moneysupply", "The total amount of bitvaluta in the chain at this block"},
                             {RPCResult::Type::STR_HEX, "previousblockhash", /*optional=*/true, "The hash of the previous block (if available)"},
                             {RPCResult::Type::STR_HEX, "nextblockhash", /*optional=*/true, "The hash of the next block (if available)"},
                         }},
@@ -737,7 +737,7 @@ const RPCResult getblock_vin{
                     {RPCResult::Type::STR, "asm", "Disassembly of the public key script"},
                     {RPCResult::Type::STR, "desc", "Inferred descriptor for the output"},
                     {RPCResult::Type::STR_HEX, "hex", "The raw public key script bytes, hex-encoded"},
-                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Particl address (only if a well-defined address exists)"},
+                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitvaluta address (only if a well-defined address exists)"},
                     {RPCResult::Type::STR, "type", "The type (one of: " + GetAllOutputTypes() + ")"},
                 }},
             }},
@@ -1080,7 +1080,7 @@ static RPCHelpMan gettxoutsetinfo()
         ret.pushKV("height", (int64_t)stats.nHeight);
         ret.pushKV("bestblock", stats.hashBlock.GetHex());
         ret.pushKV("txouts", (int64_t)stats.nTransactionOutputs);
-        if (fParticlMode) {
+        if (true) {
             ret.pushKV("txouts_blinded", (int64_t)stats.nBlindTransactionOutputs);
         }
         ret.pushKV("bogosize", (int64_t)stats.nBogoSize);
@@ -1150,8 +1150,8 @@ static RPCHelpMan gettxout()
                     {RPCResult::Type::STR, "desc", "Inferred descriptor for the output"},
                     {RPCResult::Type::STR_HEX, "hex", "The raw public key script bytes, hex-encoded"},
                     {RPCResult::Type::STR, "type", "The type, eg pubkeyhash"},
-                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Particl address (only if a well-defined address exists)"},
-                    {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Particl stake address (only if a well-defined stakeaddress exists)"},
+                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitvaluta address (only if a well-defined address exists)"},
+                    {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Bitvaluta stake address (only if a well-defined stakeaddress exists)"},
                 }},
                 {RPCResult::Type::BOOL, "coinbase", "Coinbase or not"},
             }},
@@ -1386,14 +1386,14 @@ RPCHelpMan getblockchaininfo()
     obj.pushKV("blocks", height);
     obj.pushKV("headers", chainman.m_best_header ? chainman.m_best_header->nHeight : -1);
     obj.pushKV("bestblockhash", tip.GetBlockHash().GetHex());
-    if (fParticlMode) {
+    if (true) {
         obj.pushKV("moneysupply", ValueFromAmount(tip.nMoneySupply));
         obj.pushKV("blockindexsize", (int)chainman.BlockIndex().size());
-        obj.pushKV("delayedblocks", (int)particl::CountDelayedBlocks());
+        obj.pushKV("delayedblocks", (int)bitvaluta::CountDelayedBlocks());
     }
     obj.pushKV("difficulty", GetDifficulty(tip));
-    particl::PushTime(obj, "time", tip.GetBlockTime());
-    particl::PushTime(obj, "mediantime", tip.GetMedianTimePast());
+    bitvaluta::PushTime(obj, "time", tip.GetBlockTime());
+    bitvaluta::PushTime(obj, "mediantime", tip.GetMedianTimePast());
     obj.pushKV("verificationprogress", GuessVerificationProgress(chainman.GetParams().TxData(), &tip));
     obj.pushKV("initialblockdownload", chainman.IsInitialBlockDownload());
     obj.pushKV("chainwork", tip.nChainWork.GetHex());
@@ -2061,7 +2061,7 @@ static RPCHelpMan getblockstats()
 
         if (loop_inputs) {
             CAmount tx_total_in = 0;
-            const auto& txundo = blockUndo.vtxundo.at(fParticlMode ? i : i - 1); // Particl includes coinstake in undo data
+            const auto& txundo = blockUndo.vtxundo.at(i); // Bitvaluta includes coinstake in undo data
             for (const Coin& coin: txundo.vprevout) {
                 const CTxOut& prevoutput = coin.out;
 
@@ -2462,7 +2462,7 @@ static RPCHelpMan scanblocks()
 {
     return RPCHelpMan{"scanblocks",
         "\nReturn relevant blockhashes for given descriptors (requires blockfilterindex).\n"
-        "This call may take several minutes. Make sure to use no RPC timeout (particl-cli -rpcclienttimeout=0)",
+        "This call may take several minutes. Make sure to use no RPC timeout (bitvaluta-cli -rpcclienttimeout=0)",
         {
             scan_action_arg_desc,
             scan_objects_arg_desc,

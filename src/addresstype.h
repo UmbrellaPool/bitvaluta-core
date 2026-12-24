@@ -15,7 +15,7 @@
 #include <variant>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <key/extkey.h>
 #include <key/stealth.h>
 

@@ -5,13 +5,13 @@
 
 """Test that the chain heights peers claim can't stop a synced node staking."""
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import msg_ping
 from test_framework.p2p import P2PInterface
 from test_framework.util import assert_equal
 
 
-class PeerHeightTest(ParticlTestFramework):
+class PeerHeightTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

@@ -198,7 +198,7 @@ static void TxToUnivExpanded(const CTransaction& tx, const uint256& block_hash, 
         vout.push_back(out);
     }
 
-    if (!tx.IsParticlVersion())
+    if (!tx.IsBitvalutaVersion())
     for (unsigned int i = 0; i < tx.vout.size(); i++) {
         const CTxOut& txout = tx.vout[i];
 
@@ -246,7 +246,7 @@ static void TxToJSON(const CTransaction& tx, const uint256 hashBlock, UniValue& 
     // available to code in bitcoin-common, so we query them here and push the
     // data into the returned UniValue.
 
-    if (fParticlMode) {
+    if (true) {
         TxToUnivExpanded(tx, /*block_hash=*/uint256(), entry, /*include_hex=*/true, txundo, verbosity, pchainman, pmempool, raw_verbosity);
     } else {
         TxToUniv(tx, /*block_hash=*/uint256(), entry, /*include_hex=*/true, txundo, verbosity);
@@ -261,8 +261,8 @@ static void TxToJSON(const CTransaction& tx, const uint256 hashBlock, UniValue& 
             if (active_chainstate.m_chain.Contains(pindex)) {
                 entry.pushKV("height", pindex->nHeight);
                 entry.pushKV("confirmations", 1 + active_chainstate.m_chain.Height() - pindex->nHeight);
-                particl::PushTime(entry, "time", pindex->GetBlockTime());
-                particl::PushTime(entry, "blocktime", pindex->GetBlockTime());
+                bitvaluta::PushTime(entry, "time", pindex->GetBlockTime());
+                bitvaluta::PushTime(entry, "blocktime", pindex->GetBlockTime());
             } else
             {
                 entry.pushKV("height", -1);
@@ -280,7 +280,7 @@ static std::vector<RPCResult> ScriptPubKeyDoc() {
              {RPCResult::Type::STR_HEX, "hex", "The raw public key script bytes, hex-encoded"},
              {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitcoin address (only if a well-defined address exists)"},
              {RPCResult::Type::STR, "type", "The type (one of: " + GetAllOutputTypes() + ")"},
-             {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Particl stake address (only if a well-defined stakeaddress exists)"},
+             {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Bitvaluta stake address (only if a well-defined stakeaddress exists)"},
          };
 }
 
@@ -311,7 +311,7 @@ static std::vector<RPCResult> DecodeTxDoc(const std::string& txid_field_doc)
                     {RPCResult::Type::STR_HEX, "hex", "hex-encoded witness data (if any)"},
                 }},
                 {RPCResult::Type::NUM, "sequence", "The script sequence number"},
-                // Particl
+                // Bitvaluta
                 {RPCResult::Type::STR, "type", /*optional=*/true, "anon"},
                 {RPCResult::Type::NUM, "num_inputs", /*optional=*/true, "Number of inputs in ring signature"},
                 {RPCResult::Type::NUM, "ring_size", /*optional=*/true, "Number of columns in ring signature"},
@@ -336,7 +336,7 @@ static std::vector<RPCResult> DecodeTxDoc(const std::string& txid_field_doc)
                 {RPCResult::Type::STR_AMOUNT, "value", /*optional=*/true, "The value in " + CURRENCY_UNIT},
                 {RPCResult::Type::NUM, "n", "index"},
                 {RPCResult::Type::OBJ, "scriptPubKey", /*optional=*/true, "", ScriptPubKeyDoc()},
-                // Particl
+                // Bitvaluta
                 {RPCResult::Type::STR, "type", /*optional=*/true, "anon/blind/standard."},
                 {RPCResult::Type::NUM, "valueSat", /*optional=*/true, "The value in sats"},  // TODO: Remove
                 {RPCResult::Type::STR_HEX, "data_hex", /*optional=*/true, "Data component"},
@@ -379,7 +379,7 @@ static std::vector<RPCArg> CreateTxDoc()
             {
                 {"", RPCArg::Type::OBJ_USER_KEYS, RPCArg::Optional::OMITTED, "",
                     {
-                        {"address", RPCArg::Type::AMOUNT, RPCArg::Optional::NO, "A key-value pair. The key (string) is the particl address, the value (float or string) is the amount in " + CURRENCY_UNIT},
+                        {"address", RPCArg::Type::AMOUNT, RPCArg::Optional::NO, "A key-value pair. The key (string) is the bitvaluta address, the value (float or string) is the amount in " + CURRENCY_UNIT},
                     },
                 },
                 {"", RPCArg::Type::OBJ, RPCArg::Optional::OMITTED, "",
@@ -559,7 +559,7 @@ static RPCHelpMan getrawtransaction()
     uint256 hash = ParseHashV(request.params[0], "parameter 1");
     const CBlockIndex* blockindex = nullptr;
 
-    if (!fParticlMode &&
+    if (!true &&
         hash == chainman.GetParams().GenesisBlock().hashMerkleRoot) {
         // Special exception for the genesis block coinbase transaction
         throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "The genesis block coinbase is not considered an ordinary transaction and cannot be retrieved");
@@ -642,8 +642,8 @@ static RPCHelpMan getrawtransaction()
     auto it = std::find_if(block.vtx.begin(), block.vtx.end(), [tx](CTransactionRef t){ return *t == *tx; });
     if (it != block.vtx.end()) {
         size_t shift = 1;
-        if (blockindex->IsParticlVersion() && blockindex->nHeight > int(chainman.GetParams().GetLastImportHeight())) {
-            // Particl blocks above the last import height have no coinbase tx.
+        if (blockindex->IsBitvalutaVersion() && blockindex->nHeight > int(chainman.GetParams().GetLastImportHeight())) {
+            // Bitvaluta blocks above the last import height have no coinbase tx.
             shift = 0;
         }
         // -1 as blockundo does not have coinbase tx
@@ -741,7 +741,7 @@ static RPCHelpMan decodescript()
                 {RPCResult::Type::STR, "asm", "Script public key"},
                 {RPCResult::Type::STR, "desc", "Inferred descriptor for the script"},
                 {RPCResult::Type::STR, "type", "The output type (e.g. " + GetAllOutputTypes() + ")"},
-                {RPCResult::Type::STR, "address", /*optional=*/true, "The Particl address (only if a well-defined address exists)"},
+                {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitvaluta address (only if a well-defined address exists)"},
                 {RPCResult::Type::STR, "p2sh", /*optional=*/true,
                  "address of P2SH script wrapping this redeem script (not returned for types that should not be wrapped)"},
                 {RPCResult::Type::OBJ, "segwit", /*optional=*/true,
@@ -750,8 +750,8 @@ static RPCHelpMan decodescript()
                      {RPCResult::Type::STR, "asm", "String representation of the script public key"},
                      {RPCResult::Type::STR_HEX, "hex", "Hex string of the script public key"},
                      {RPCResult::Type::STR, "type", "The type of the script public key (e.g. witness_v0_keyhash or witness_v0_scripthash)"},
-                     {RPCResult::Type::STR, "address", /*optional=*/true, "The Particl address (only if a well-defined address exists)"},
-                     {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Particl stake address (only if a well-defined stakeaddress exists)"},
+                     {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitvaluta address (only if a well-defined address exists)"},
+                     {RPCResult::Type::STR, "stakeaddress", /*optional=*/true, "The Bitvaluta stake address (only if a well-defined stakeaddress exists)"},
                      {RPCResult::Type::STR, "desc", "Inferred descriptor for the script"},
                      {RPCResult::Type::STR, "p2sh-segwit", "address of the P2SH script wrapping this witness redeem script"},
                  }},
@@ -790,7 +790,7 @@ static RPCHelpMan decodescript()
         case TxoutType::SCRIPTHASH:
         case TxoutType::WITNESS_UNKNOWN:
         case TxoutType::WITNESS_V1_TAPROOT:
-        // Particl extra types
+        // Bitvaluta extra types
         case TxoutType::SCRIPTHASH256:
         case TxoutType::PUBKEYHASH256:
         case TxoutType::TIMELOCKED_SCRIPTHASH:
@@ -840,7 +840,7 @@ static RPCHelpMan decodescript()
             case TxoutType::WITNESS_V0_KEYHASH:
             case TxoutType::WITNESS_V0_SCRIPTHASH:
             case TxoutType::WITNESS_V1_TAPROOT:
-            // Particl extra types
+            // Bitvaluta extra types
             case TxoutType::SCRIPTHASH256:
             case TxoutType::PUBKEYHASH256:
             case TxoutType::TIMELOCKED_SCRIPTHASH:
@@ -1208,7 +1208,7 @@ const RPCResult decodepsbt_inputs{
                     {RPCResult::Type::STR, "desc", "Inferred descriptor for the output"},
                     {RPCResult::Type::STR_HEX, "hex", "The raw public key script bytes, hex-encoded"},
                     {RPCResult::Type::STR, "type", "The type, eg 'pubkeyhash'"},
-                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Particl address (only if a well-defined address exists)"},
+                    {RPCResult::Type::STR, "address", /*optional=*/true, "The Bitvaluta address (only if a well-defined address exists)"},
                 }},
             }},
             {RPCResult::Type::OBJ_DYN, "partial_signatures", /*optional=*/true, "",
@@ -1388,7 +1388,7 @@ static RPCHelpMan decodepsbt()
 {
     return RPCHelpMan{
         "decodepsbt",
-        "Return a JSON object representing the serialized, base64-encoded partially signed Particl transaction.",
+        "Return a JSON object representing the serialized, base64-encoded partially signed Bitvaluta transaction.",
                 {
                     {"psbt", RPCArg::Type::STR, RPCArg::Optional::NO, "The PSBT base64 string"},
                 },
@@ -1511,7 +1511,7 @@ static RPCHelpMan decodepsbt()
             have_a_utxo = true;
         }
         if (input.non_witness_utxo) {
-            if (input.non_witness_utxo->IsParticlVersion()) {
+            if (input.non_witness_utxo->IsBitvalutaVersion()) {
                 const uint32_t prevout_n = psbtx.tx->vin[i].prevout.n;
                 if (prevout_n < input.non_witness_utxo->vpout.size() &&
                     input.non_witness_utxo->vpout[prevout_n]->IsType(OUTPUT_STANDARD)) {
@@ -1816,7 +1816,7 @@ static RPCHelpMan decodepsbt()
         outputs.push_back(std::move(out));
 
         CAmount vout_i_value{0};
-        if (psbtx.tx->IsParticlVersion()) {
+        if (psbtx.tx->IsBitvalutaVersion()) {
             vout_i_value = psbtx.tx->vpout[i]->GetValue();
         } else {
             vout_i_value = psbtx.tx->vout[i].nValue;
@@ -1843,7 +1843,7 @@ static RPCHelpMan decodepsbt()
 static RPCHelpMan combinepsbt()
 {
     return RPCHelpMan{"combinepsbt",
-                "\nCombine multiple partially signed Particl transactions into one transaction.\n"
+                "\nCombine multiple partially signed Bitvaluta transactions into one transaction.\n"
                 "Implements the Combiner role.\n",
                 {
                     {"txs", RPCArg::Type::ARR, RPCArg::Optional::NO, "The base64 strings of partially signed transactions",

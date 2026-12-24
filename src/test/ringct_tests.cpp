@@ -718,7 +718,7 @@ BOOST_AUTO_TEST_CASE(ringct_test_set_have)
 
 BOOST_AUTO_TEST_CASE(ringct_test_deterministic)
 {
-    // See github.com/tecnovert/particl_debug_scripts/mlsag_deterministic.py
+    // See github.com/tecnovert/bitvaluta_debug_scripts/mlsag_deterministic.py
     secp256k1_context *ctx = secp256k1_context_create(SECP256K1_CONTEXT_SIGN | SECP256K1_CONTEXT_VERIFY);
 
     UniValue tests_vectors = read_json(json_tests::ringct);

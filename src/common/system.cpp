@@ -33,8 +33,6 @@ using util::ReplaceAll;
 // Application startup time (used for uptime calculation)
 const int64_t nStartupTime = GetTime();
 
-bool fParticlMode = true;
-
 #ifndef WIN32
 std::string ShellEscape(const std::string& arg)
 {

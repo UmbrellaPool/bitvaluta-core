@@ -1155,7 +1155,7 @@ static DBErrors LoadDecryptionKeys(CWallet* pwallet, DatabaseBatch& batch) EXCLU
 {
     AssertLockHeld(pwallet->cs_wallet);
 
-    if (fParticlMode) {
+    if (true) {
         //
         return DBErrors::LOAD_OK;
     }
@@ -1175,7 +1175,7 @@ bool WalletBatch::IsKeyType(const std::string& strType)
 {
     return (strType == DBKeys::KEY ||
             strType == DBKeys::MASTER_KEY || strType == DBKeys::CRYPTED_KEY) ||
-            (fParticlMode &&
+            (true &&
              (strType == DBKeys::PART_EXTACC ||
               strType == DBKeys::PART_EXTKEY ||
               strType == DBKeys::PART_EXTKEYNAMED ||

@@ -17,7 +17,6 @@ BOOST_FIXTURE_TEST_SUITE(pow_tests, BasicTestingSetup)
 BOOST_AUTO_TEST_CASE(get_next_work)
 {
     auto chainParams = CreateChainParams(*m_node.args, ChainType::MAIN);
-    SetOldParams(chainParams);
     int64_t nLastRetargetTime = 1261130161; // Block #30240
     CBlockIndex pindexLast;
     pindexLast.nHeight = 32255;
@@ -37,7 +36,6 @@ BOOST_AUTO_TEST_CASE(get_next_work)
 BOOST_AUTO_TEST_CASE(get_next_work_pow_limit)
 {
     auto chainParams = CreateChainParams(*m_node.args, ChainType::MAIN);
-    SetOldParams(chainParams);
     int64_t nLastRetargetTime = 1231006505; // Block #0
     CBlockIndex pindexLast;
     pindexLast.nHeight = 2015;
@@ -52,7 +50,6 @@ BOOST_AUTO_TEST_CASE(get_next_work_pow_limit)
 BOOST_AUTO_TEST_CASE(get_next_work_lower_limit_actual)
 {
     auto chainParams = CreateChainParams(*m_node.args, ChainType::MAIN);
-    SetOldParams(chainParams);
     int64_t nLastRetargetTime = 1279008237; // Block #66528
     CBlockIndex pindexLast;
     pindexLast.nHeight = 68543;
@@ -70,7 +67,6 @@ BOOST_AUTO_TEST_CASE(get_next_work_lower_limit_actual)
 BOOST_AUTO_TEST_CASE(get_next_work_upper_limit_actual)
 {
     auto chainParams = CreateChainParams(*m_node.args, ChainType::MAIN);
-    SetOldParams(chainParams);
     int64_t nLastRetargetTime = 1263163443; // NOTE: Not an actual block time
     CBlockIndex pindexLast;
     pindexLast.nHeight = 46367;
@@ -141,7 +137,6 @@ BOOST_AUTO_TEST_CASE(CheckProofOfWork_test_zero_target)
 BOOST_AUTO_TEST_CASE(GetBlockProofEquivalentTime_test)
 {
     auto chainParams = CreateChainParams(*m_node.args, ChainType::MAIN);
-    SetOldParams(chainParams);
     std::vector<CBlockIndex> blocks(10000);
     for (int i = 0; i < 10000; i++) {
         blocks[i].pprev = i ? &blocks[i - 1] : nullptr;

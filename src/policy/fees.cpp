@@ -32,7 +32,7 @@
 #include <stdexcept>
 #include <utility>
 
-// Particl
+// Bitvaluta
 #include <policy/policy.h>
 
 static constexpr double INF_FEERATE = 1e99;

@@ -300,9 +300,9 @@ public:
         return GetBlockTime();
     }
 
-    bool IsParticlVersion() const
+    bool IsBitvalutaVersion() const
     {
-        return nVersion == PARTICL_BLOCK_VERSION;
+        return nVersion == BITVALUTA_BLOCK_VERSION;
     }
 
     bool IsProofOfStake() const
@@ -439,7 +439,7 @@ public:
         READWRITE(obj.nVersion);
         READWRITE(obj.hashPrev);
         READWRITE(obj.hashMerkleRoot);
-        if (obj.nVersion == PARTICL_BLOCK_VERSION) {
+        if (obj.nVersion == BITVALUTA_BLOCK_VERSION) {
             READWRITE(obj.hashWitnessMerkleRoot);
         }
         READWRITE(obj.nTime);

@@ -29,7 +29,7 @@
 #include <memory>
 #include <vector>
 
-// Particl
+// Bitvaluta
 #include <insight/insight.h>
 
 namespace node {
@@ -79,7 +79,7 @@ static ChainstateLoadResult CompleteChainstateInitialization(
         return {ChainstateLoadStatus::FAILURE_INCOMPATIBLE_DB, _("Incorrect or no genesis block found. Wrong datadir for network?")};
     }
 
-    // Particl: Check for changed index states
+    // Bitvaluta: Check for changed index states
     if (fAddressIndex != options.args.address_index) {
         return {ChainstateLoadStatus::FAILURE, _("You need to rebuild the database using -reindex to change -addressindex.  This will redownload the entire blockchain")};
     }
@@ -263,7 +263,7 @@ ChainstateLoadResult LoadChainstate(ChainstateManager& chainman, const CacheSize
 
     } // cs_main
     // Initialise temporary indices if required
-    if (!::particl::RebuildRollingIndices(chainman, options.mempool)) {
+    if (!::bitvaluta::RebuildRollingIndices(chainman, options.mempool)) {
         return {ChainstateLoadStatus::FAILURE, _("Rebuilding rolling indices failed")};
     }
 
@@ -282,7 +282,7 @@ ChainstateLoadResult VerifyLoadedChainstate(ChainstateManager& chainman, const C
         if (!is_coinsview_empty(chainstate)) {
             const CBlockIndex* tip = chainstate->m_chain.Tip();
             if (tip &&
-                tip != chainstate->m_chain.Genesis() && // Particl: Genesis block can be set in the future
+                tip != chainstate->m_chain.Genesis() && // Bitvaluta: Genesis block can be set in the future
                 tip->nTime > GetTime() + MAX_FUTURE_BLOCK_TIME) {
                 return {ChainstateLoadStatus::FAILURE, _("The block database contains a block which appears to be from the future. "
                                                          "This may be due to your computer's date and time being set incorrectly. "
@@ -313,7 +313,7 @@ ChainstateLoadResult VerifyLoadedChainstate(ChainstateManager& chainman, const C
     return {ChainstateLoadStatus::SUCCESS, {}};
 }
 
-namespace particl {
+namespace bitvaluta {
 bool ShouldAutoReindex(ChainstateManager &chainman, const CacheSizes& cache_sizes, const ChainstateLoadOptions& options)
 {
     LOCK(cs_main);
@@ -343,5 +343,5 @@ bool ShouldAutoReindex(ChainstateManager &chainman, const CacheSizes& cache_size
     pblocktree.reset();
     return false;
 };
-} // namespace particl
+} // namespace bitvaluta
 } // namespace node

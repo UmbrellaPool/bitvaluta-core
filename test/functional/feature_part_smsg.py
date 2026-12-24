@@ -9,7 +9,7 @@ import json
 import struct
 import time
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.authproxy import JSONRPCException
 from test_framework.util import assert_raises_rpc_error
 
@@ -21,7 +21,7 @@ def is_hex(s):
     return all(c in allowed for c in s)
 
 
-class SmsgTest(ParticlTestFramework):
+class SmsgTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True  # Don't copy from cache
         self.num_nodes = 3

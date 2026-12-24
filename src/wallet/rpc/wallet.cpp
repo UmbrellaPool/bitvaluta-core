@@ -109,9 +109,9 @@ static RPCHelpMan getwalletinfo()
     obj.pushKV("walletversion", pwallet->GetVersion());
     obj.pushKV("format", pwallet->GetDatabase().Format());
 
-    if (pwallet->IsParticlWallet()) {
+    if (pwallet->IsBitvalutaWallet()) {
         CHDWalletBalances bal;
-        GetParticlWallet(pwallet.get())->GetBalances(bal);
+        GetBitvalutaWallet(pwallet.get())->GetBalances(bal);
 
         obj.pushKV("total_balance",         ValueFromAmount(
             bal.nPart + bal.nPartUnconf + bal.nPartStaked + bal.nPartImmature
@@ -144,12 +144,12 @@ static RPCHelpMan getwalletinfo()
         obj.pushKV("immature_balance", ValueFromAmount(bal.m_mine_immature));
     }
 
-    int nTxCount = (int)pwallet->mapWallet.size() + (pwallet->IsParticlWallet() ? (int)GetParticlWallet(pwallet.get())->mapRecords.size() : 0);
+    int nTxCount = (int)pwallet->mapWallet.size() + (pwallet->IsBitvalutaWallet() ? (int)GetBitvalutaWallet(pwallet.get())->mapRecords.size() : 0);
     obj.pushKV("txcount",       (int)nTxCount);
 
     CKeyID seed_id;
-    if (IsParticlWallet(pwallet.get())) {
-        const CHDWallet *pwhd = GetParticlWallet(pwallet.get());
+    if (IsBitvalutaWallet(pwallet.get())) {
+        const CHDWallet *pwhd = GetBitvalutaWallet(pwallet.get());
 
         obj.pushKV("keypoololdest", pwhd->GetOldestActiveAccountTime());
         obj.pushKV("keypoolsize",   pwhd->CountActiveAccountKeys());
@@ -282,7 +282,7 @@ static RPCHelpMan loadwallet()
 {
     return RPCHelpMan{"loadwallet",
                 "\nLoads a wallet from a wallet file or directory."
-                "\nNote that all wallet command-line options used when starting particld will be"
+                "\nNote that all wallet command-line options used when starting bitvalutad will be"
                 "\napplied to the new wallet.\n",
                 {
                     {"filename", RPCArg::Type::STR, RPCArg::Optional::NO, "The wallet directory or .dat file."},
@@ -461,7 +461,7 @@ static RPCHelpMan createwallet()
         flags |= WALLET_FLAG_AVOID_REUSE;
     }
     // if (self.Arg<bool>("descriptors")) {
-    bool descriptor_mode = request.params[5].isNull() ? fParticlMode ? false : true : request.params[5].get_bool();
+    bool descriptor_mode = request.params[5].isNull() ? false : request.params[5].get_bool();
     if (descriptor_mode) {
 #ifndef USE_SQLITE
         throw JSONRPCError(RPC_WALLET_ERROR, "Compiled without sqlite support (required for descriptor wallets)");
@@ -562,7 +562,7 @@ static RPCHelpMan unloadwallet()
         }
     }
 
-    if (wallet->IsParticlWallet()) {
+    if (wallet->IsBitvalutaWallet()) {
         ChainstateManager *chainman = wallet->HaveChain() ? wallet->chain().getChainman() : nullptr;
         if (chainman) {
             RestartStakingThreads(context, *chainman);
@@ -621,8 +621,8 @@ static RPCHelpMan sethdseed()
         throw JSONRPCError(RPC_WALLET_ERROR, "Cannot set an HD seed on a non-HD wallet. Use the upgradewallet RPC in order to upgrade a non-HD wallet to HD");
     }
 
-    if (IsParticlWallet(pwallet.get()))
-        throw JSONRPCError(RPC_WALLET_ERROR, "Not necessary in Particl mode.");
+    if (IsBitvalutaWallet(pwallet.get()))
+        throw JSONRPCError(RPC_WALLET_ERROR, "Not necessary in Bitvaluta mode.");
 
     EnsureWalletIsUnlocked(*pwallet);
 

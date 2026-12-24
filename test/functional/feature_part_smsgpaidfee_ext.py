@@ -3,14 +3,14 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import (
-    ParticlTestFramework,
+from test_framework.test_bitvaluta import (
+    BitvalutaTestFramework,
     isclose,
 )
 from test_framework.messages import COIN
 
 
-class SmsgPaidFeeExtTest(ParticlTestFramework):
+class SmsgPaidFeeExtTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

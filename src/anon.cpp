@@ -66,7 +66,7 @@ bool VerifyMLSAG(const CTransaction &tx, TxValidationState &state)
     const Consensus::Params &consensus = Params().GetConsensus();
 
     if (state.m_exploit_fix_1 &&
-        !gArgs.GetBoolArg("-acceptanontxn", particl::DEFAULT_ACCEPT_ANON_TX)) {
+        !gArgs.GetBoolArg("-acceptanontxn", bitvaluta::DEFAULT_ACCEPT_ANON_TX)) {
         return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-anon-disabled");
     }
 

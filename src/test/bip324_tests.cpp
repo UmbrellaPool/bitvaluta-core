@@ -164,7 +164,6 @@ BOOST_AUTO_TEST_CASE(packet_test_vectors) {
     // BIP324 key derivation uses network magic in the HKDF process. We use mainnet params here
     // as that is what the test vectors are written for.
     SelectParams(ChainType::MAIN);
-    ResetParams(ChainType::MAIN, false);  // Set Bitcoin params
 
     // The test vectors are converted using the following Python code in the BIP bip-0324/ directory:
     //

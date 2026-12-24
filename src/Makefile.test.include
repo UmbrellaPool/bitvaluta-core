@@ -7,11 +7,11 @@ noinst_PROGRAMS += test/fuzz/fuzz
 endif
 
 if ENABLE_TESTS
-bin_PROGRAMS += test/test_particl
+bin_PROGRAMS += test/test_bitvaluta
 endif
 
 TEST_SRCDIR = test
-TEST_BINARY=test/test_particl$(EXEEXT)
+TEST_BINARY=test/test_bitvaluta$(EXEEXT)
 FUZZ_BINARY=test/fuzz/fuzz$(EXEEXT)
 
 JSON_TEST_FILES = \
@@ -41,16 +41,16 @@ BITCOIN_TEST_SUITE = \
 FUZZ_SUITE_LD_COMMON = \
  $(LIBTEST_UTIL) \
  $(LIBTEST_FUZZ) \
- $(LIBPARTICL_NODE) \
- $(LIBPARTICL_WALLET) \
- $(LIBPARTICL_SMSG) \
- $(LIBPARTICL_MNEMONIC) \
- $(LIBPARTICL_USBDEVICE) \
- $(LIBPARTICL_COMMON) \
- $(LIBPARTICL_UTIL) \
- $(LIBPARTICL_CONSENSUS) \
- $(LIBPARTICL_CRYPTO) \
- $(LIBPARTICL_CLI) \
+ $(LIBBITVALUTA_NODE) \
+ $(LIBBITVALUTA_WALLET) \
+ $(LIBBITVALUTA_SMSG) \
+ $(LIBBITVALUTA_MNEMONIC) \
+ $(LIBBITVALUTA_USBDEVICE) \
+ $(LIBBITVALUTA_COMMON) \
+ $(LIBBITVALUTA_UTIL) \
+ $(LIBBITVALUTA_CONSENSUS) \
+ $(LIBBITVALUTA_CRYPTO) \
+ $(LIBBITVALUTA_CLI) \
  $(LIBUNIVALUE) \
  $(LIBLEVELDB) \
  $(LIBMEMENV) \
@@ -188,7 +188,7 @@ BITCOIN_TESTS =\
   test/extkey_tests.cpp \
   test/ct_tests.cpp \
   test/ringct_tests.cpp \
-  test/particlchain_tests.cpp
+  test/bitvalutachain_tests.cpp
 
 if ENABLE_WALLET
 BITCOIN_TESTS += \
@@ -249,18 +249,18 @@ BITCOIN_TESTS += test/ipc_tests.cpp
 
 # Build ipc_test code in a separate library so it can be compiled with custom
 # LIBMULTIPROCESS_CFLAGS without those flags affecting other tests
-LIBPARTICL_IPC_TEST=libparticl_ipc_test.a
-EXTRA_LIBRARIES += $(LIBPARTICL_IPC_TEST)
-libparticl_ipc_test_a_SOURCES = \
+LIBBITVALUTA_IPC_TEST=libbitvaluta_ipc_test.a
+EXTRA_LIBRARIES += $(LIBBITVALUTA_IPC_TEST)
+libbitvaluta_ipc_test_a_SOURCES = \
   test/ipc_test.cpp \
   test/ipc_test.h
-libparticl_ipc_test_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-libparticl_ipc_test_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) $(LIBMULTIPROCESS_CFLAGS)
+libbitvaluta_ipc_test_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+libbitvaluta_ipc_test_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS) $(LIBMULTIPROCESS_CFLAGS)
 
 # Generate various .c++/.h files from the ipc_test.capnp file
 include $(MPGEN_PREFIX)/include/mpgen.mk
 EXTRA_DIST += test/ipc_test.capnp
-libparticl_ipc_test_mpgen_output = \
+libbitvaluta_ipc_test_mpgen_output = \
   test/ipc_test.capnp.c++ \
   test/ipc_test.capnp.h \
   test/ipc_test.capnp.proxy-client.c++ \
@@ -268,39 +268,39 @@ libparticl_ipc_test_mpgen_output = \
   test/ipc_test.capnp.proxy-types.c++ \
   test/ipc_test.capnp.proxy-types.h \
   test/ipc_test.capnp.proxy.h
-nodist_libparticl_ipc_test_a_SOURCES = $(libparticl_ipc_test_mpgen_output)
-CLEANFILES += $(libparticl_ipc_test_mpgen_output)
+nodist_libbitvaluta_ipc_test_a_SOURCES = $(libbitvaluta_ipc_test_mpgen_output)
+CLEANFILES += $(libbitvaluta_ipc_test_mpgen_output)
 endif
 
 # Explicitly list dependencies on generated headers as described in
 # https://www.gnu.org/software/automake/manual/html_node/Built-Sources-Example.html#Recording-Dependencies-manually
-test/libparticl_ipc_test_a-ipc_test.$(OBJEXT): test/ipc_test.capnp.h
+test/libbitvaluta_ipc_test_a-ipc_test.$(OBJEXT): test/ipc_test.capnp.h
 
-test_test_particl_SOURCES = $(BITCOIN_TEST_SUITE) $(BITCOIN_TESTS) $(JSON_TEST_FILES) $(RAW_TEST_FILES)
-test_test_particl_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS) $(TESTDEFS) $(BOOST_CPPFLAGS) $(EVENT_CFLAGS)
-test_test_particl_LDADD = $(LIBTEST_UTIL)
+test_test_bitvaluta_SOURCES = $(BITCOIN_TEST_SUITE) $(BITCOIN_TESTS) $(JSON_TEST_FILES) $(RAW_TEST_FILES)
+test_test_bitvaluta_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LEVELDB_CPPFLAGS) $(TESTDEFS) $(BOOST_CPPFLAGS) $(EVENT_CFLAGS)
+test_test_bitvaluta_LDADD = $(LIBTEST_UTIL)
 if ENABLE_WALLET
-test_test_particl_LDADD += $(LIBPARTICL_WALLET)
-test_test_particl_CPPFLAGS += $(BDB_CPPFLAGS)
+test_test_bitvaluta_LDADD += $(LIBBITVALUTA_WALLET)
+test_test_bitvaluta_CPPFLAGS += $(BDB_CPPFLAGS)
 endif
 if BUILD_MULTIPROCESS
-test_test_particl_LDADD += $(LIBPARTICL_IPC_TEST) $(LIBMULTIPROCESS_LIBS)
+test_test_bitvaluta_LDADD += $(LIBBITVALUTA_IPC_TEST) $(LIBMULTIPROCESS_LIBS)
 endif
 
-test_test_particl_LDADD += $(LIBPARTICL_NODE) $(LIBPARTICL_CLI) $(LIBPARTICL_COMMON) $(LIBPARTICL_UTIL) $(LIBPARTICL_CONSENSUS) $(LIBPARTICL_CRYPTO) $(LIBPARTICL_SMSG) $(LIBPARTICL_MNEMONIC) $(LIBUNIVALUE) \
+test_test_bitvaluta_LDADD += $(LIBBITVALUTA_NODE) $(LIBBITVALUTA_CLI) $(LIBBITVALUTA_COMMON) $(LIBBITVALUTA_UTIL) $(LIBBITVALUTA_CONSENSUS) $(LIBBITVALUTA_CRYPTO) $(LIBBITVALUTA_SMSG) $(LIBBITVALUTA_MNEMONIC) $(LIBUNIVALUE) \
   $(LIBLEVELDB) $(LIBMEMENV) $(LIBSECP256K1) $(EVENT_LIBS) $(EVENT_PTHREADS_LIBS) $(MINISKETCH_LIBS)
-test_test_particl_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+test_test_bitvaluta_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 
-test_test_particl_LDADD += $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(SQLITE_LIBS)
-test_test_particl_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS) -static
+test_test_bitvaluta_LDADD += $(BDB_LIBS) $(MINIUPNPC_LIBS) $(NATPMP_LIBS) $(SQLITE_LIBS)
+test_test_bitvaluta_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS) -static
 
 if ENABLE_ZMQ
-test_test_particl_LDADD += $(LIBPARTICL_ZMQ) $(ZMQ_LIBS)
-FUZZ_SUITE_LD_COMMON += $(LIBPARTICL_ZMQ) $(ZMQ_LIBS)
+test_test_bitvaluta_LDADD += $(LIBBITVALUTA_ZMQ) $(ZMQ_LIBS)
+FUZZ_SUITE_LD_COMMON += $(LIBBITVALUTA_ZMQ) $(ZMQ_LIBS)
 endif
 
 if ENABLE_USBDEVICE
-test_test_particl_LDADD += $(LIBPARTICL_USBDEVICE) $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
+test_test_bitvaluta_LDADD += $(LIBBITVALUTA_USBDEVICE) $(USB_LIBS) $(HIDAPI_LIBS) $(PROTOBUF_LIBS)
 endif
 
 if ENABLE_FUZZ_BINARY
@@ -437,7 +437,7 @@ endif # USE_SQLITE
 
 endif # ENABLE_FUZZ_BINARY
 
-nodist_test_test_particl_SOURCES = $(GENERATED_TEST_FILES)
+nodist_test_test_bitvaluta_SOURCES = $(GENERATED_TEST_FILES)
 
 $(BITCOIN_TESTS): $(GENERATED_TEST_FILES)
 
@@ -459,7 +459,7 @@ bitcoin_test_check: $(TEST_BINARY) FORCE
 	$(MAKE) check-TESTS TESTS=$^
 
 bitcoin_test_clean : FORCE
-	rm -f $(CLEAN_BITCOIN_TEST) $(test_test_particl_OBJECTS) $(TEST_BINARY)
+	rm -f $(CLEAN_BITCOIN_TEST) $(test_test_bitvaluta_OBJECTS) $(TEST_BINARY)
 
 check-unit: $(BITCOIN_TESTS:.cpp=.cpp.test)
 
@@ -473,7 +473,7 @@ endif
 if TARGET_WINDOWS
 else
 if ENABLE_BENCH
-	@echo "Running bench/bench_particl (one iteration sanity check, only high priority)..."
+	@echo "Running bench/bench_bitvaluta (one iteration sanity check, only high priority)..."
 	$(BENCH_BINARY) -sanity-check -priority-level=high
 endif
 endif

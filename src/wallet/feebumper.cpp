@@ -198,8 +198,8 @@ namespace feebumper {
 bool TransactionCanBeBumped(const CWallet& wallet, const uint256& txid)
 {
     LOCK(wallet.cs_wallet);
-    if (fParticlMode) {
-        const CHDWallet *pw = GetParticlWallet(&wallet);
+    if (true) {
+        const CHDWallet *pw = GetBitvalutaWallet(&wallet);
         if (!pw) {
             return false;
         }
@@ -232,14 +232,14 @@ bool TransactionCanBeBumped(const CWallet& wallet, const uint256& txid)
 Result CreateTotalBumpTransaction(const CWallet* wallet, const uint256& txid, const CCoinControl& coin_control, std::vector<bilingual_str>& errors,
                                   CAmount& old_fee, CAmount& new_fee, CMutableTransaction& mtx)
 {
-    // Particl TODO: Remove CreateTotalBumpTransaction, convert CreateRateBumpTransaction
+    // Bitvaluta TODO: Remove CreateTotalBumpTransaction, convert CreateRateBumpTransaction
     new_fee = 0;
     errors.clear();
 
-    if (!IsParticlWallet(wallet)) {
+    if (!IsBitvalutaWallet(wallet)) {
         return Result::WALLET_ERROR;
     }
-    const CHDWallet *pw = GetParticlWallet(wallet);
+    const CHDWallet *pw = GetBitvalutaWallet(wallet);
     LOCK(pw->cs_wallet);
     auto it = pw->mapWallet.find(txid);
     if (it != pw->mapWallet.end()) {
@@ -337,7 +337,7 @@ Result CreateTotalBumpTransaction(const CWallet* wallet, const uint256& txid, co
 
         // If the output would become dust, discard it (converting the dust to fee)
         poutput->SetValue(poutput->GetValue() - nDelta);
-        if (poutput->GetValue() <= particl::GetDustThreshold((CTxOutStandard*)poutput, GetDiscardRate(*wallet))) {
+        if (poutput->GetValue() <= bitvaluta::GetDustThreshold((CTxOutStandard*)poutput, GetDiscardRate(*wallet))) {
             LogPrint(BCLog::RPC, "Bumping fee and discarding dust output\n");
             new_fee += poutput->GetValue();
             mtx.vpout.erase(mtx.vpout.begin() + nOutput);
@@ -437,7 +437,7 @@ Result CreateRateBumpTransaction(CWallet& wallet, const uint256& txid, const CCo
 
     // Calculate the old output amount.
     CAmount output_value = 0;
-    if (IsParticlWallet(&wallet)) {
+    if (IsBitvalutaWallet(&wallet)) {
         assert(false);
     }
     for (const auto& old_output : wtx.tx->vout) {

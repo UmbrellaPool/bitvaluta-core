@@ -32,7 +32,7 @@
 #include <vector>
 
 struct SmsgTestingSetup : public TestingSetup {
-    SmsgTestingSetup() : TestingSetup(ChainType::MAIN, {}, true, true, true /* fParticlMode */) {
+    SmsgTestingSetup() : TestingSetup(ChainType::MAIN, {}, true, true, true /* true */) {
         smsgModule.m_node = &m_node;
     }
     ~SmsgTestingSetup() {

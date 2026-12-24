@@ -4,14 +4,14 @@
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 import random
-from test_framework.test_particl import ParticlTestFramework, isclose
+from test_framework.test_bitvaluta import BitvalutaTestFramework, isclose
 from test_framework.util import assert_raises_rpc_error
 from test_framework.address import base58_to_byte
 from test_framework.key import ECPubKey
 from test_framework.messages import COIN, sha256
 
 
-class AnonTest(ParticlTestFramework):
+class AnonTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 3

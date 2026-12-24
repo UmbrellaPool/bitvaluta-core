@@ -22,7 +22,7 @@ namespace wallet {
 RPCHelpMan getnewaddress()
 {
     return RPCHelpMan{"getnewaddress",
-                "\nReturns a new Particl address for receiving payments.\n"
+                "\nReturns a new Bitvaluta address for receiving payments.\n"
                 "If 'label' is specified, it is added to the address book \n"
                 "so payments received with the address will be associated with 'label'.\n",
                 {
@@ -33,7 +33,7 @@ RPCHelpMan getnewaddress()
                     {"address_type", RPCArg::Type::STR, RPCArg::DefaultHint{"set by -addresstype"}, "The address type to use. Options are \"legacy\", \"p2sh-segwit\", and \"bech32\", and \"bech32m\"."},
                 },
                 RPCResult{
-                    RPCResult::Type::STR, "address", "The new particl address"
+                    RPCResult::Type::STR, "address", "The new bitvaluta address"
                 },
                 RPCExamples{
                     HelpExampleCli("getnewaddress", "")
@@ -46,7 +46,7 @@ RPCHelpMan getnewaddress()
 
     //LOCK(pwallet->cs_wallet);
 
-    if (!pwallet->IsParticlWallet()) {
+    if (!pwallet->IsBitvalutaWallet()) {
         LOCK(pwallet->cs_wallet);
         if (!pwallet->CanGetAddresses()) {
             throw JSONRPCError(RPC_WALLET_ERROR, "Error: This wallet has no available keys");
@@ -57,7 +57,7 @@ RPCHelpMan getnewaddress()
     const std::string label{LabelFromValue(request.params[0])};
 
     OutputType output_type = pwallet->m_default_address_type;
-    size_t type_ofs = fParticlMode ? 4 : 1;
+    size_t type_ofs = 4;
     if (!request.params[type_ofs].isNull()) {
         std::optional<OutputType> parsed = ParseOutputType(request.params[type_ofs].get_str());
         if (!parsed) {
@@ -68,7 +68,7 @@ RPCHelpMan getnewaddress()
         output_type = parsed.value();
     }
 
-    if (pwallet->IsParticlWallet()) {
+    if (pwallet->IsBitvalutaWallet()) {
         CKeyID keyID;
 
         bool fBech32 = request.params.size() > 1 ? GetBool(request.params[1]) : false;
@@ -83,7 +83,7 @@ RPCHelpMan getnewaddress()
         }
 
         CPubKey newKey;
-        CHDWallet *phdw = GetParticlWallet(pwallet.get());
+        CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
         {
             LOCK(phdw->cs_wallet);
             if (pwallet->IsWalletFlagSet(WALLET_FLAG_DISABLE_PRIVATE_KEYS)) {
@@ -131,7 +131,7 @@ RPCHelpMan getnewaddress()
 RPCHelpMan getrawchangeaddress()
 {
     return RPCHelpMan{"getrawchangeaddress",
-                "\nReturns a new Particl address, for receiving change.\n"
+                "\nReturns a new Bitvaluta address, for receiving change.\n"
                 "This is for use with raw transactions, NOT normal use.\n",
                 {
                     {"address_type", RPCArg::Type::STR, RPCArg::DefaultHint{"set by -changetype"}, "The address type to use. Options are \"legacy\", \"p2sh-segwit\", \"bech32\", and \"bech32m\"."},
@@ -150,8 +150,8 @@ RPCHelpMan getrawchangeaddress()
 
     LOCK(pwallet->cs_wallet);
 
-    if (pwallet->IsParticlWallet()) {
-        CHDWallet *phdw = GetParticlWallet(pwallet.get());
+    if (pwallet->IsBitvalutaWallet()) {
+        CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
         CPubKey pkOut;
 
         if (0 != phdw->NewKeyFromAccount(pkOut, true)) {
@@ -190,7 +190,7 @@ RPCHelpMan setlabel()
     return RPCHelpMan{"setlabel",
                 "\nSets the label associated with the given address.\n",
                 {
-                    {"address", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "The particl address to be associated with a label."},
+                    {"address", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "The bitvaluta address to be associated with a label."},
                     {"label", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "The label to assign to the address."},
                 },
                 RPCResult{RPCResult::Type::NONE, "", ""},
@@ -207,7 +207,7 @@ RPCHelpMan setlabel()
 
     CTxDestination dest = DecodeDestination(request.params[0].get_str());
     if (!IsValidDestination(dest)) {
-        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Particl address");
+        throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Invalid Bitvaluta address");
     }
 
     const std::string label{LabelFromValue(request.params[1])};
@@ -237,7 +237,7 @@ RPCHelpMan listaddressgroupings()
                         {
                             {RPCResult::Type::ARR_FIXED, "", "",
                             {
-                                {RPCResult::Type::STR, "address", "The particl address"},
+                                {RPCResult::Type::STR, "address", "The bitvaluta address"},
                                 {RPCResult::Type::STR_AMOUNT, "amount", "The amount in " + CURRENCY_UNIT},
                                 {RPCResult::Type::STR, "label", /*optional=*/true, "The label"},
                             }},
@@ -287,16 +287,16 @@ RPCHelpMan addmultisigaddress()
 {
     return RPCHelpMan{"addmultisigaddress",
                 "\nAdd an nrequired-to-sign multisignature address to the wallet. Requires a new wallet backup.\n"
-                "Each key is a Particl address or hex-encoded public key.\n"
+                "Each key is a Bitvaluta address or hex-encoded public key.\n"
                 "This functionality is only intended for use with non-watchonly addresses.\n"
                 "See `importaddress` for watchonly p2sh address support.\n"
                 "If 'label' is specified, assign address to that label.\n"
                 "Note: This command is only compatible with legacy wallets.\n",
                 {
                     {"nrequired", RPCArg::Type::NUM, RPCArg::Optional::NO, "The number of required signatures out of the n keys or addresses."},
-                    {"keys", RPCArg::Type::ARR, RPCArg::Optional::NO, "The particl addresses or hex-encoded public keys",
+                    {"keys", RPCArg::Type::ARR, RPCArg::Optional::NO, "The bitvaluta addresses or hex-encoded public keys",
                         {
-                            {"key", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "particl address or hex-encoded public key"},
+                            {"key", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "bitvaluta address or hex-encoded public key"},
                         },
                         },
                     {"label", RPCArg::Type::STR, RPCArg::Optional::OMITTED, "A label to assign the addresses to."},
@@ -347,7 +347,7 @@ RPCHelpMan addmultisigaddress()
     }
 
     OutputType output_type = pwallet->m_default_address_type;
-    size_t type_ofs = fParticlMode ? 5 : 3;
+    size_t type_ofs = 5;
     if (!request.params[type_ofs].isNull()) {
         std::optional<OutputType> parsed = ParseOutputType(request.params[type_ofs].get_str());
         if (!parsed) {
@@ -388,8 +388,8 @@ RPCHelpMan addmultisigaddress()
     std::unique_ptr<Descriptor> descriptor = InferDescriptor(GetScriptForDestination(dest), spk_man);
 
     UniValue result(UniValue::VOBJ);
-    bool fbech32 = fParticlMode && request.params.size() > 3 ? request.params[3].get_bool() : false;
-    bool f256Hash = fParticlMode && request.params.size() > 4 ? request.params[4].get_bool() : false;
+    bool fbech32 = true && request.params.size() > 3 ? request.params[3].get_bool() : false;
+    bool f256Hash = true && request.params.size() > 4 ? request.params[4].get_bool() : false;
 
     if (f256Hash) {
         CScriptID256 innerID;
@@ -640,14 +640,14 @@ static UniValue DescribeWalletAddress(const CWallet& wallet, const CTxDestinatio
 RPCHelpMan getaddressinfo()
 {
     return RPCHelpMan{"getaddressinfo",
-                "\nReturn information about the given particl address.\n"
+                "\nReturn information about the given bitvaluta address.\n"
                 "Some of the information will only be present if the address is in the active wallet.\n",                {
-                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The particl address to get the information of."},
+                    {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "The bitvaluta address to get the information of."},
                 },
                 RPCResult{
                     RPCResult::Type::OBJ, "", "",
                     {
-                        {RPCResult::Type::STR, "address", "The particl address validated."},
+                        {RPCResult::Type::STR, "address", "The bitvaluta address validated."},
                         {RPCResult::Type::STR_HEX, "scriptPubKey", "The hex-encoded scriptPubKey generated by the address."},
                         {RPCResult::Type::BOOL, "ismine", "If the address is yours."},
                         {RPCResult::Type::BOOL, "iswatchonly", "If the address is watchonly."},
@@ -742,8 +742,8 @@ RPCHelpMan getaddressinfo()
     std::unique_ptr<SigningProvider> provider = pwallet->GetSolvingProvider(scriptPubKey);
 
     isminetype mine = ISMINE_NO;
-    if (IsParticlWallet(pwallet.get())) {
-        const CHDWallet *phdw = GetParticlWallet(pwallet.get());
+    if (IsBitvalutaWallet(pwallet.get())) {
+        const CHDWallet *phdw = GetBitvalutaWallet(pwallet.get());
         LOCK_ASSERTION(phdw->cs_wallet);
         if (dest.index() == DI::_CExtPubKey) {
             CExtPubKey ek = std::get<CExtPubKey>(dest);
@@ -1017,7 +1017,7 @@ RPCHelpMan walletdisplayaddress()
         "walletdisplayaddress",
         "Display address on an external signer for verification.",
         {
-            {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "particl address to display"},
+            {"address", RPCArg::Type::STR, RPCArg::Optional::NO, "bitvaluta address to display"},
         },
         RPCResult{
             RPCResult::Type::OBJ,"","",

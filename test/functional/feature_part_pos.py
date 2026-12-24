@@ -3,7 +3,7 @@
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-from test_framework.test_particl import ParticlTestFramework, isclose
+from test_framework.test_bitvaluta import BitvalutaTestFramework, isclose
 from test_framework.authproxy import JSONRPCException
 from test_framework.script import (
     CScript,
@@ -12,7 +12,7 @@ from test_framework.script import (
 import decimal
 
 
-class PosTest(ParticlTestFramework):
+class PosTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 4

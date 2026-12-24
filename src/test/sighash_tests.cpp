@@ -93,7 +93,7 @@ void static RandomScript(CScript &script) {
 
 void static RandomTransaction(CMutableTransaction& tx, bool fSingle)
 {
-    tx.version = ((uint32_t)InsecureRand32()) % (PARTICL_TXN_VERSION-1);
+    tx.version = ((uint32_t)InsecureRand32()) % (BITVALUTA_TXN_VERSION-1);
     tx.vin.clear();
     tx.vout.clear();
     tx.nLockTime = (InsecureRandBool()) ? InsecureRand32() : 0;
@@ -184,7 +184,7 @@ BOOST_AUTO_TEST_CASE(sighash_from_data)
         CTransactionRef tx;
         CScript scriptCode = CScript();
 
-        bool fExpectHashFailure = false; // adjusting test vectors >= PARTICL_TXN_VERSION
+        bool fExpectHashFailure = false; // adjusting test vectors >= BITVALUTA_TXN_VERSION
         try {
           // deserialize test data
           raw_tx = test[0].get_str();
@@ -196,7 +196,7 @@ BOOST_AUTO_TEST_CASE(sighash_from_data)
             char strHex[2];
             strHex[0] = raw_tx[0];
             strHex[1] = raw_tx[1];
-            if (std::strtoul(strHex, nullptr, 16) >= PARTICL_TXN_VERSION) {
+            if (std::strtoul(strHex, nullptr, 16) >= BITVALUTA_TXN_VERSION) {
                 raw_tx[0] = '0';
                 raw_tx[1] = '0';
                 fExpectHashFailure = true;

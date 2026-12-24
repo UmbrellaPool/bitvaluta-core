@@ -31,12 +31,6 @@ bool HaveParams();
 void SelectParams(const ChainType chain);
 
 /**
- * Toggle old parameters for unit tests
- */
-void SetOldParams(std::unique_ptr<CChainParams> &params);
-void ResetParams(const ChainType chain, bool fParticlModeIn);
-
-/**
  * mutable handle to regtest params
  */
 CChainParams &RegtestParams();

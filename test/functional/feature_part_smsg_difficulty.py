@@ -5,7 +5,7 @@
 
 """Test free messages are accepted at an SMSG difficulty where adding the verify tolerance carries into the exponent."""
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.util import assert_equal, assert_raises_rpc_error
 
 SMSG_MIN_DIFFICULTY = 0x1f0fffff  # regtest
@@ -15,7 +15,7 @@ CARRY_DIFFICULTY = SMSG_MIN_DIFFICULTY - 17 * SMSG_DIFFICULTY_MAX_DELTA
 NUM_MESSAGES = 8
 
 
-class SmsgDifficultyTest(ParticlTestFramework):
+class SmsgDifficultyTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2

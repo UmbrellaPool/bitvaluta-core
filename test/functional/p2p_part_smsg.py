@@ -11,7 +11,7 @@ import time
 from collections import defaultdict
 from io import BytesIO
 
-from test_framework.test_particl import ParticlTestFramework
+from test_framework.test_bitvaluta import BitvalutaTestFramework
 from test_framework.messages import deser_string, ser_string
 from test_framework.p2p import MESSAGEMAP, P2PInterface, p2p_lock
 from test_framework.util import assert_equal
@@ -120,7 +120,7 @@ class SmsgPeer(P2PInterface):
             return list(self.smsg_received[name])
 
 
-class SmsgSyncTest(ParticlTestFramework):
+class SmsgSyncTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2
@@ -235,7 +235,7 @@ class SmsgSyncTest(ParticlTestFramework):
         self.restart_node(0, extra_args=self.extra_args[0] + ['-smsgmaxreceive=8'])
         peer = nodes[0].add_p2p_connection(SmsgPeer())
         self.wait_until(lambda: len(nodes[0].smsgpeers()) == 1 and nodes[0].smsgpeers()[0]['version'] == SMSG_VERSION)
-        # One batch answers a request, as particld answers a smsgWant: three rounds make nine messages, three of them counted
+        # One batch answers a request, as bitvalutad answers a smsgWant: three rounds make nine messages, three of them counted
         with nodes[0].assert_debug_log(expected_msgs=[], unexpected_msgs=['exceeded rate limit']):
             for i, raw in enumerate(answers):
                 self.request(nodes[0], peer, bucket_time, [raw], [raw], claimed=self.num_active(nodes[0], bucket_time) + 1)

@@ -4,8 +4,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_RPC_RPCUTIL_H
-#define PARTICL_RPC_RPCUTIL_H
+#ifndef BITVALUTA_RPC_RPCUTIL_H
+#define BITVALUTA_RPC_RPCUTIL_H
 
 #include <rpc/request.h>
 #include <univalue.h>
@@ -18,5 +18,5 @@ UniValue CallRPC(std::string args, const std::any& context, std::string wallet="
 void AddUri(JSONRPCRequest &request, std::string wallet, bool force_wallet=false);
 void CallRPC(UniValue &rv, const JSONRPCRequest &request);
 
-#endif // PARTICL_RPC_RPCUTIL_H
+#endif // BITVALUTA_RPC_RPCUTIL_H
 

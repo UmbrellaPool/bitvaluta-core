@@ -116,9 +116,9 @@ GlobalMutex g_maplocalhost_mutex;
 std::map<CNetAddr, LocalServiceInfo> mapLocalHost GUARDED_BY(g_maplocalhost_mutex);
 std::string strSubVersion;
 
-namespace particl {
+namespace bitvaluta {
 extern void UpdateNumPeers(int num_peers);
-} // namespace particl
+} // namespace bitvaluta
 
 size_t CSerializedNetMsg::GetMemoryUsage() const noexcept
 {
@@ -1953,7 +1953,7 @@ void CConnman::NotifyNumConnectionsChanged()
         if (m_client_interface) {
             m_client_interface->NotifyNumConnectionsChanged(nodes_size);
         }
-        particl::UpdateNumPeers(nodes_size);
+        bitvaluta::UpdateNumPeers(nodes_size);
     }
 }
 

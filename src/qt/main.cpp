@@ -14,7 +14,7 @@
 
 /** Translate string to current locale using Qt. */
 extern const std::function<std::string(const char*)> G_TRANSLATION_FUN = [](const char* psz) {
-    return QCoreApplication::translate("particl-core", psz).toStdString();
+    return QCoreApplication::translate("bitvaluta-core", psz).toStdString();
 };
 
 const std::function<std::string()> G_TEST_GET_FULL_NAME{};

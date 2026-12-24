@@ -67,7 +67,7 @@ class HelpRpcTest(BitcoinTestFramework):
         # Filter all RPCs whether they need conversion
         mapping_server_conversion = [tuple(m[:3]) for m in mapping_server if not m[3]]
 
-        # Particl: Some arguments are converted internally and can be multiple types.
+        # Bitvaluta: Some arguments are converted internally and can be multiple types.
         mapping_client += [
             ('getnewaddress', 1, 'bech32'),
             ('getnewaddress', 2, 'hardened'),

@@ -2,7 +2,7 @@
 
 **Updated for OpenBSD [7.5](https://www.openbsd.org/75.html)**
 
-This guide describes how to build particld, command-line utilities, and GUI on OpenBSD.
+This guide describes how to build bitvalutad, command-line utilities, and GUI on OpenBSD.
 
 ## Preparation
 
@@ -17,17 +17,17 @@ pkg_add autoconf automake python
 
 See [dependencies.md](dependencies.md) for a complete overview.
 
-### 2. Clone Particl Repo
-Clone the Particl Core repository to a directory. All build scripts and commands will run from this directory.
+### 2. Clone Bitvaluta Repo
+Clone the Bitvaluta Core repository to a directory. All build scripts and commands will run from this directory.
 ``` bash
-git clone https://github.com/particl/particl-core.git
+git clone https://github.com/bitvaluta/bitvaluta-core.git
 ```
 
 ### 3. Install Optional Dependencies
 
 #### Wallet Dependencies
 
-It is not necessary to build wallet functionality to run either `particld` or `particl-qt`.
+It is not necessary to build wallet functionality to run either `bitvalutad` or `bitvaluta-qt`.
 
 ###### Descriptor Wallet Support
 
@@ -60,13 +60,13 @@ export BDB_PREFIX="/path/to/bitcoin/depends/x86_64-unknown-openbsd"
 #### GUI Dependencies
 ###### Qt5
 
-Particl Core includes a GUI built with the cross-platform Qt Framework. To compile the GUI, Qt 5 is required.
+Bitvaluta Core includes a GUI built with the cross-platform Qt Framework. To compile the GUI, Qt 5 is required.
 
 ```bash
 pkg_add qtbase qttools
 ```
 
-## Building Particl Core
+## Building Bitvaluta Core
 
 **Important**: Use `gmake` (the non-GNU `make` will exit with an error).
 
@@ -82,7 +82,7 @@ export AUTOMAKE_VERSION=1.16
 
 ### 1. Configuration
 
-There are many ways to configure Particl Core, here are a few common examples:
+There are many ways to configure Bitvaluta Core, here are a few common examples:
 
 ##### Descriptor Wallet and GUI:
 This enables the GUI and descriptor wallet support, assuming `sqlite` and `qt5` are installed.

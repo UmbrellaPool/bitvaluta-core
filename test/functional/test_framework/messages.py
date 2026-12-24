@@ -82,9 +82,9 @@ MAGIC_BYTES = {
     "signet": b"\x0a\x03\xcf\x40",    # signet
 }
 
-PARTICL_BLOCK_VERSION = 0xa0
-PARTICL_TX_VERSION = 0xa0
-PARTICL_TX_ANON_MARKER = 0xffffffa0
+BITVALUTA_BLOCK_VERSION = 0xa0
+BITVALUTA_TX_VERSION = 0xa0
+BITVALUTA_TX_ANON_MARKER = 0xffffffa0
 OUTPUT_TYPE_STANDARD = 1
 OUTPUT_TYPE_CT = 2
 OUTPUT_TYPE_RINGCT = 3
@@ -640,7 +640,7 @@ class CTransaction:
 
     def deserialize(self, f):
         self.version = int.from_bytes(f.read(1), "little")
-        if self.version == PARTICL_TX_VERSION:
+        if self.version == BITVALUTA_TX_VERSION:
             self.version |= int.from_bytes(f.read(1), "little") << 8
             self.nLockTime = int.from_bytes(f.read(4), "little")
             self.vin = deser_vector(f, CTxIn)
@@ -685,7 +685,7 @@ class CTransaction:
         self.hash = None
 
     def serialize_without_witness(self, include_rangeproof=False):
-        if self.version & 0xff == PARTICL_TX_VERSION:
+        if self.version & 0xff == BITVALUTA_TX_VERSION:
             r = self.version.to_bytes(2, "little")
             r += self.nLockTime.to_bytes(4, "little")
             r += ser_vector(self.vin)
@@ -703,7 +703,7 @@ class CTransaction:
 
     # Only serialize with witness when explicitly called for
     def serialize_with_witness(self):
-        if self.version & 0xff == PARTICL_TX_VERSION:
+        if self.version & 0xff == BITVALUTA_TX_VERSION:
             r = self.serialize_without_witness(include_rangeproof=True)
             while len(self.wit.vtxinwit) < len(self.vin):
                 self.wit.vtxinwit.append(CTxInWitness())
@@ -816,7 +816,7 @@ class CBlockHeader:
         self.nVersion = int.from_bytes(f.read(4), "little", signed=True)
         self.hashPrevBlock = deser_uint256(f)
         self.hashMerkleRoot = deser_uint256(f)
-        self.is_part = self.is_part or self.nVersion == PARTICL_BLOCK_VERSION
+        self.is_part = self.is_part or self.nVersion == BITVALUTA_BLOCK_VERSION
         if self.is_part:
             self.hashWitnessMerkleRoot = deser_uint256(f)
         self.nTime = int.from_bytes(f.read(4), "little")
@@ -876,7 +876,7 @@ class CBlock(CBlockHeader):
         super().deserialize(f)
         self.vtx = deser_vector(f, CTransaction)
 
-        if self.nVersion == PARTICL_BLOCK_VERSION:
+        if self.nVersion == BITVALUTA_BLOCK_VERSION:
             self.blocksig = deser_string(f)
 
     def serialize(self, with_witness=True, with_pos_sig=True):
@@ -888,7 +888,7 @@ class CBlock(CBlockHeader):
             r += ser_vector(self.vtx, "serialize_without_witness")
 
         # Block with no txns is likely being sent as a header
-        if len(self.vtx) > 0 and with_pos_sig and self.nVersion == PARTICL_BLOCK_VERSION:
+        if len(self.vtx) > 0 and with_pos_sig and self.nVersion == BITVALUTA_BLOCK_VERSION:
             r += ser_string(self.blocksig)
         return r
 

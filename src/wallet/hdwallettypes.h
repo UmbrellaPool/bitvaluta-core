@@ -2,8 +2,8 @@
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
-#ifndef PARTICL_WALLET_HDWALLETTYPES_H
-#define PARTICL_WALLET_HDWALLETTYPES_H
+#ifndef BITVALUTA_WALLET_HDWALLETTYPES_H
+#define BITVALUTA_WALLET_HDWALLETTYPES_H
 
 #include <key_io.h>
 #include <key/extkey.h>
@@ -316,4 +316,4 @@ public:
     }
 };
 
-#endif // PARTICL_WALLET_HDWALLETTYPES_H
+#endif // BITVALUTA_WALLET_HDWALLETTYPES_H

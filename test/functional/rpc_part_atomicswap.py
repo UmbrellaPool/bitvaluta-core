@@ -10,8 +10,8 @@ import time
 from random import random
 from decimal import Decimal
 
-from test_framework.test_particl import (
-    ParticlTestFramework,
+from test_framework.test_bitvaluta import (
+    BitvalutaTestFramework,
     isclose,
     getIndexAtProperty,
 )
@@ -363,7 +363,7 @@ def getRandomAmount():
     return round(Decimal(random()) * 9 + Decimal(1.2), 8)
 
 
-class AtomicSwapTest(ParticlTestFramework):
+class AtomicSwapTest(BitvalutaTestFramework):
     def set_test_params(self):
         self.setup_clean_chain = True
         self.num_nodes = 2
