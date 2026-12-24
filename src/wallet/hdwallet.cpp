@@ -322,17 +322,6 @@ bool CHDWallet::ProcessStakingSettings(std::string &sError)
         nStakeSplitThreshold = nStakeCombineThreshold * 2;
     }
 
-    if (nWalletTreasuryFundCedePercent < 0) {
-        WalletLogPrintf("%s: Warning \"treasurydonationpercent\" out of range %d, clamped to %d\n", __func__, nWalletTreasuryFundCedePercent, 0);
-        nWalletTreasuryFundCedePercent = 0;
-    } else
-    if (nWalletTreasuryFundCedePercent > 100) {
-    // Set defaults
-    m_collapse_spent_mode = 0;
-    m_min_collapse_depth = 3;
-    m_mixin_selection_mode_default = MIXIN_SEL_RECENT;
-    m_min_owned_value = 0;
-
     UniValue json;
     if (GetSetting("unloadspent", json)) {
         if (!json["mode"].isNull()) {

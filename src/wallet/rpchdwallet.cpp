@@ -4566,16 +4566,6 @@ static RPCHelpMan getstakinginfo()
         obj.pushKV("reserve", ValueFromAmount(pwallet->nReserveBalance));
     }
 
-    if (pwallet->nWalletTreasuryFundCedePercent > 0) {
-        obj.pushKV("wallettreasurydonationpercent", pwallet->nWalletTreasuryFundCedePercent);
-    }
-
-    const bitvaluta::TreasuryFundSettings *pTreasuryFundSettings = Params().GetTreasuryFundSettings(nTipTime);
-    if (pTreasuryFundSettings && pTreasuryFundSettings->nMinTreasuryStakePercent > 0) {
-        obj.pushKV("treasurydonationpercent", pTreasuryFundSettings->nMinTreasuryStakePercent);
-        obj.pushKV("treasurydonationminpayout", ValueFromAmount(pTreasuryFundSettings->nMinPayoutAmount));
-    }
-
     obj.pushKV("minstakeablevalue", ValueFromAmount(pwallet->m_min_stakeable_value));
 
     int nHeight = pwallet->chain().getHeightInt();
