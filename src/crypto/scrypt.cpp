@@ -107,9 +107,6 @@ PBKDF2_SHA256(const uint8_t *passwd, size_t passwdlen, const uint8_t *salt,
 			clen = 32;
 		memcpy(&buf[i * 32], T, clen);
 	}
-
-	/* Clean PShctx, since we never called _Final on it. */
-	PShctx.Reset();
 }
 
 #define ROTL(a, b) (((a) << (b)) | ((a) >> (32 - (b))))

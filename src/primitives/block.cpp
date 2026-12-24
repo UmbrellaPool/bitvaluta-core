@@ -11,6 +11,9 @@
 #include <tinyformat.h>
 #include <arith_uint256.h>
 
+#define BEGIN(a) ((char*)&(a))
+#define END(a) ((char*)&((&(a))[1]))
+
 int WITNESS_SCALE_FACTOR = WITNESS_SCALE_FACTOR_PART;
 
 uint256 CBlockHeader::GetHash() const
@@ -26,6 +29,8 @@ int CBlockHeader::GetAlgo() const
             return ALGO_SCRYPT;
         case BLOCK_VERSION_SHA256D:
             return ALGO_SHA256D;
+        case BLOCK_VERSION_GHOSTRIDER:
+            return ALGO_GHOSTRIDER;
     }
     return ALGO_UNKNOWN;
 }
@@ -43,6 +48,10 @@ uint256 CBlockHeader::GetPoWAlgoHash(const Consensus::Params& params) const
             uint256 thash;
             scrypt_1024_1_1_256(reinterpret_cast<const char*>(ss.data()), reinterpret_cast<char*>(thash.data()));
             return thash;
+        }
+        case ALGO_GHOSTRIDER:
+        {
+            return HashGR(BEGIN(nVersion), END(nNonce), hashPrevBlock);
         }
         case ALGO_UNKNOWN:
             return ArithToUint256(~arith_uint256(0));
@@ -77,6 +86,8 @@ std::string GetAlgoName(int Algo)
             return std::string("sha256d");
         case ALGO_SCRYPT:
             return std::string("scrypt");
+        case ALGO_GHOSTRIDER:
+            return std::string("ghostrider");
     }
     return std::string("unknown");
 }
@@ -88,6 +99,8 @@ int GetAlgoByName(std::string strAlgo, int fallback)
         return ALGO_SHA256D;
     else if (strAlgo == "scrypt")
         return ALGO_SCRYPT;
+    else if (strAlgo == "ghostrider" || strAlgo == "ghost" || strAlgo == "gr")
+        return ALGO_GHOSTRIDER;
     else
         return fallback;
 }

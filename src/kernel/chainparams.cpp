@@ -173,6 +173,7 @@ public:
         // DigiByte MultiShield multi-algo parameters
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -193,15 +194,15 @@ public:
 
         consensus.nMaxAdjustDown = 50;
         consensus.nMaxAdjustUp = 100;
-        consensus.nMaxAdjustDownV3 = 50;
-        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
         consensus.nMaxAdjustDownV4 = 50;
         consensus.nMaxAdjustUpV4 = 100;
 
         consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
         consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
-        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
-        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
         consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
         consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
 
@@ -336,6 +337,7 @@ public:
         // DigiByte MultiShield multi-algo parameters
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -356,15 +358,15 @@ public:
 
         consensus.nMaxAdjustDown = 50;
         consensus.nMaxAdjustUp = 100;
-        consensus.nMaxAdjustDownV3 = 50;
-        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
         consensus.nMaxAdjustDownV4 = 50;
         consensus.nMaxAdjustUpV4 = 100;
 
         consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
         consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
-        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
-        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
         consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
         consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
 
@@ -508,6 +510,7 @@ public:
         // DigiByte MultiShield multi-algo parameters
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
+        consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -528,15 +531,15 @@ public:
 
         consensus.nMaxAdjustDown = 50;
         consensus.nMaxAdjustUp = 100;
-        consensus.nMaxAdjustDownV3 = 50;
-        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
         consensus.nMaxAdjustDownV4 = 50;
         consensus.nMaxAdjustUpV4 = 100;
 
         consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
         consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
-        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
-        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
         consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
         consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
 
@@ -630,6 +633,7 @@ public:
         // DigiByte MultiShield multi-algo parameters
         consensus.initialTarget[ALGO_SHA256D] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = true;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -650,15 +654,15 @@ public:
 
         consensus.nMaxAdjustDown = 50;
         consensus.nMaxAdjustUp = 100;
-        consensus.nMaxAdjustDownV3 = 50;
-        consensus.nMaxAdjustUpV3 = 100;
+        consensus.nMaxAdjustDown = 50;
+        consensus.nMaxAdjustUp = 100;
         consensus.nMaxAdjustDownV4 = 50;
         consensus.nMaxAdjustUpV4 = 100;
 
         consensus.nMinActualTimespan = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
         consensus.nMaxActualTimespan = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
-        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 - consensus.nMaxAdjustUpV3) / 100;
-        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespanV3 * (100 + consensus.nMaxAdjustDownV3) / 100;
+        consensus.nMinActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 - consensus.nMaxAdjustUp) / 100;
+        consensus.nMaxActualTimespanV3 = consensus.nAveragingTargetTimespan * (100 + consensus.nMaxAdjustDown) / 100;
         consensus.nMinActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 - consensus.nMaxAdjustUpV4) / 100;
         consensus.nMaxActualTimespanV4 = consensus.nAveragingTargetTimespanV4 * (100 + consensus.nMaxAdjustDownV4) / 100;
 

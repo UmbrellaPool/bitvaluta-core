@@ -708,6 +708,37 @@ crypto_libbitvaluta_crypto_base_la_SOURCES = \
   crypto/scrypt.cpp \
   crypto/scrypt.h \
   crypto/scrypt-sse2.cpp \
+  hash_selection.cpp \
+  crypto/sph_fugue.c \
+  crypto/sph_hamsi.c \
+  crypto/sph_hamsi_helper.c \
+  crypto/sph_sha2.c \
+  crypto/sph_sha512.c \
+  crypto/sph_shabal.c \
+  crypto/blake.c \
+  crypto/bmw.c \
+  crypto/cubehash.c \
+  crypto/echo.c \
+  crypto/groestl.c \
+  crypto/jh.c \
+  crypto/keccak.c \
+  crypto/luffa.c \
+  crypto/shavite.c \
+  crypto/simd.c \
+  crypto/skein.c \
+  crypto/sph_whirlpool.c \
+  crypto/aes_helper.c \
+  cryptonote/slow-hash.c \
+  cryptonote/slow-hash.h \
+  cryptonote/aesb.c \
+  cryptonote/c_blake256.c \
+  cryptonote/c_keccak.c \
+  cryptonote/c_groestl.c \
+  cryptonote/c_jh.c \
+  cryptonote/c_skein.c \
+  cryptonote/oaes_lib.c \
+  cryptonote/hash-ops.c \
+  cryptonote/wild_keccak.cpp \
   support/cleanse.cpp
 
 # See explanation for -static in crypto_libbitcoin_crypto_base_la's LDFLAGS and

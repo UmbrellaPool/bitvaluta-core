@@ -13,19 +13,21 @@
 
 namespace Consensus { struct Params; }
 
-enum {
+enum { 
     ALGO_UNKNOWN = -1,
     ALGO_SHA256D  = 0,
     ALGO_SCRYPT   = 1,
-    NUM_ALGOS_IMPL = 2 };
+    ALGO_GHOSTRIDER = 2,
+    NUM_ALGOS_IMPL = 3 };
 
-const int NUM_ALGOS = 2;
+const int NUM_ALGOS = 3;
 
 enum {
     BLOCK_VERSION_DEFAULT        = 2,
     BLOCK_VERSION_ALGO           = (15 << 8),
     BLOCK_VERSION_SCRYPT         = (0 << 8),
     BLOCK_VERSION_SHA256D        = (2 << 8),
+    BLOCK_VERSION_GHOSTRIDER     = (14 << 8),
 };
 
 std::string GetAlgoName(int Algo);
@@ -39,6 +41,8 @@ inline int GetVersionForAlgo(int algo)
             return BLOCK_VERSION_SHA256D;
         case ALGO_SCRYPT:
             return BLOCK_VERSION_SCRYPT;
+        case ALGO_GHOSTRIDER:
+            return BLOCK_VERSION_GHOSTRIDER;
         default:
             assert(false);
             return 0;

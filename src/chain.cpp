@@ -28,6 +28,7 @@ int CBlockIndex::GetAlgo() const
     switch (nVersion & BLOCK_VERSION_ALGO) {
         case BLOCK_VERSION_SCRYPT:   return ALGO_SCRYPT;
         case BLOCK_VERSION_SHA256D:  return ALGO_SHA256D;
+        case BLOCK_VERSION_GHOSTRIDER: return ALGO_GHOSTRIDER;
     }
     return ALGO_UNKNOWN;
 }
@@ -46,6 +47,7 @@ int GetAlgoForBlockIndex(const CBlockIndex* blockindex, const Consensus::Params&
     switch (blockindex->nVersion & BLOCK_VERSION_ALGO) {
         case BLOCK_VERSION_SCRYPT:   return ALGO_SCRYPT;
         case BLOCK_VERSION_SHA256D:  return ALGO_SHA256D;
+        case BLOCK_VERSION_GHOSTRIDER: return ALGO_GHOSTRIDER;
     }
 
     LogPrintf("Warning: block at height=%d has unrecognized nVersion=0x%08x\n", blockindex->nHeight, blockindex->nVersion);
