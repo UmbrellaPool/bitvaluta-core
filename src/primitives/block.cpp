@@ -6,6 +6,7 @@
 #include <primitives/block.h>
 
 #include <crypto/scrypt.h>
+#include <crypto/verthash.h>
 #include <hash.h>
 #include <streams.h>
 #include <tinyformat.h>
@@ -31,6 +32,8 @@ int CBlockHeader::GetAlgo() const
             return ALGO_SHA256D;
         case BLOCK_VERSION_GHOSTRIDER:
             return ALGO_GHOSTRIDER;
+        case BLOCK_VERSION_VERTHASH:
+            return ALGO_VERTHASH;
     }
     return ALGO_UNKNOWN;
 }
@@ -52,6 +55,14 @@ uint256 CBlockHeader::GetPoWAlgoHash(const Consensus::Params& params) const
         case ALGO_GHOSTRIDER:
         {
             return HashGR(BEGIN(nVersion), END(nNonce), hashPrevBlock);
+        }
+        case ALGO_VERTHASH:
+        {
+            DataStream ss{};
+            ss << *this;
+            uint256 thash;
+            Verthash::Hash(reinterpret_cast<const char*>(ss.data()), reinterpret_cast<char*>(thash.data()));
+            return thash;
         }
         case ALGO_UNKNOWN:
             return ArithToUint256(~arith_uint256(0));
@@ -88,6 +99,8 @@ std::string GetAlgoName(int Algo)
             return std::string("scrypt");
         case ALGO_GHOSTRIDER:
             return std::string("ghostrider");
+        case ALGO_VERTHASH:
+            return std::string("verthash");
     }
     return std::string("unknown");
 }
@@ -101,6 +114,8 @@ int GetAlgoByName(std::string strAlgo, int fallback)
         return ALGO_SCRYPT;
     else if (strAlgo == "ghostrider" || strAlgo == "ghost" || strAlgo == "gr")
         return ALGO_GHOSTRIDER;
+    else if (strAlgo == "verthash" || strAlgo == "vert")
+        return ALGO_VERTHASH;
     else
         return fallback;
 }

@@ -18,9 +18,10 @@ enum {
     ALGO_SHA256D  = 0,
     ALGO_SCRYPT   = 1,
     ALGO_GHOSTRIDER = 2,
-    NUM_ALGOS_IMPL = 3 };
+    ALGO_VERTHASH = 3,
+    NUM_ALGOS_IMPL = 4 };
 
-const int NUM_ALGOS = 3;
+const int NUM_ALGOS = 4;
 
 enum {
     BLOCK_VERSION_DEFAULT        = 2,
@@ -28,6 +29,7 @@ enum {
     BLOCK_VERSION_SCRYPT         = (0 << 8),
     BLOCK_VERSION_SHA256D        = (2 << 8),
     BLOCK_VERSION_GHOSTRIDER     = (14 << 8),
+    BLOCK_VERSION_VERTHASH        = (15 << 8),
 };
 
 std::string GetAlgoName(int Algo);
@@ -43,6 +45,8 @@ inline int GetVersionForAlgo(int algo)
             return BLOCK_VERSION_SCRYPT;
         case ALGO_GHOSTRIDER:
             return BLOCK_VERSION_GHOSTRIDER;
+        case ALGO_VERTHASH:
+            return BLOCK_VERSION_VERTHASH;
         default:
             assert(false);
             return 0;

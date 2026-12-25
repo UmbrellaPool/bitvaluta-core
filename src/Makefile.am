@@ -709,6 +709,9 @@ crypto_libbitvaluta_crypto_base_la_SOURCES = \
   crypto/scrypt.h \
   crypto/scrypt-sse2.cpp \
   hash_selection.cpp \
+  crypto/verthash.cpp \
+  crypto/verthash_datfile.cpp \
+  crypto/tiny_sha3/sha3.c \
   crypto/sph_fugue.c \
   crypto/sph_hamsi.c \
   crypto/sph_hamsi_helper.c \

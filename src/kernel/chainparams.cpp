@@ -174,6 +174,7 @@ public:
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_VERTHASH] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -338,6 +339,7 @@ public:
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_VERTHASH] = uint256S("00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -511,6 +513,7 @@ public:
         consensus.initialTarget[ALGO_SHA256D] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
         consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
+        consensus.initialTarget[ALGO_VERTHASH] = uint256S("00000377ae000000000000000000000000000000000000000000000000000000");
         consensus.fEasyPow = false;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
@@ -634,6 +637,7 @@ public:
         consensus.initialTarget[ALGO_SHA256D] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_SCRYPT] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.initialTarget[ALGO_GHOSTRIDER] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.initialTarget[ALGO_VERTHASH] = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.fEasyPow = true;
 
         consensus.nTargetTimespan = 14 * 24 * 60 * 60;
