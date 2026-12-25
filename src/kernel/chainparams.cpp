@@ -247,7 +247,7 @@ public:
         nTargetTimespan = 24 * 60;
 
         // Genesis block - simple coinbase with single output
-        genesis = CreateGenesisBlock(1700000000, 1, 0x1f00ffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock(1700000000, 1, 0x207fffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
 
         // No seeds, no fixed seeds, no checkpoints for a clean fork
@@ -409,7 +409,7 @@ public:
         nTargetSpacing = 120;
         nTargetTimespan = 24 * 60;
 
-        genesis = CreateGenesisBlock(1700000000, 1, 0x1f00ffff, 1, 50 * COIN);
+        genesis = CreateGenesisBlock(1700000000, 1, 0x207fffff, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
 
         vFixedSeeds.clear();
